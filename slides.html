@@ -8228,18 +8228,21 @@ function H_medalha() {
     setup() { this.sp = []; this.reset(); },
     reset() { this.streak = 0; this.st = 0; this.next(); },
     // fácil no começo; a partir de 3 acertos seguidos entram os temas difíceis; com 6+ só difíceis
-    next() { const bad = this.bad || (this.bad = new Set()), hard = this.streak >= 6 ? 1 : this.streak >= 3 ? (Math.random() < .55 ? 1 : 0) : 0;
+    pick() { const bad = this.bad || (this.bad = new Set()), hard = this.streak >= 6 ? 1 : this.streak >= 3 ? (Math.random() < .55 ? 1 : 0) : 0;
       const ok0 = i => { const e = NJ_RA[i]; return [e[1], e[2]].some(c => c && !bad.has(c)) && [e[3], e[4]].some(c => c && !bad.has(c)); };
       let i = njPick('cgSeen_realia', NJ_RA.length, 1, j => ok0(j) && !!NJ_RA[j][5] === !!hard)[0]; if (i == null) i = njPick('cgSeen_realia', NJ_RA.length, 1, ok0)[0]; if (i == null) { this.bad.clear(); i = Math.floor(Math.random() * NJ_RA.length); }
-      const e = NJ_RA[i]; this.hard = !!e[5];
-      const r = [e[1], e[2]].filter(c => c && !bad.has(c)), a = [e[3], e[4]].filter(c => c && !bad.has(c)), rc = r[Math.floor(Math.random() * r.length)], ac = a[Math.floor(Math.random() * a.length)];
-      this.nm = e[0]; this.side = Math.random() < .5 ? 0 : 1; this.C = this.side ? [rc, ac] : [ac, rc]; this.why = NJ_RAW[ac] || 'detalhes perfeitos demais para uma foto de verdade'; this.ans = null; this.pt = this.T || 0; this.w0 = performance.now(); this.C.forEach(fzImg); },
+      const e = NJ_RA[i], r = [e[1], e[2]].filter(c => c && !bad.has(c)), a = [e[3], e[4]].filter(c => c && !bad.has(c)), rc = r[Math.floor(Math.random() * r.length)], ac = a[Math.floor(Math.random() * a.length)], side = Math.random() < .5 ? 0 : 1;
+      return { nm: e[0], hard: !!e[5], side, C: side ? [rc, ac] : [ac, rc], why: NJ_RAW[ac] || 'detalhes perfeitos demais para uma foto de verdade' }; },
+    // já deixa a próxima dupla baixando enquanto a pessoa vê o resultado
+    prep() { this.nx = this.pick(); this.nx.C.forEach(fzImg); },
+    next() { const p = this.nx && this.nx.C.every(c => !(this.bad && this.bad.has(c))) ? this.nx : this.pick(); this.nx = null;
+      this.nm = p.nm; this.hard = p.hard; this.side = p.side; this.C = p.C; this.why = p.why; this.ans = null; this.pt = this.T || 0; this.w0 = performance.now(); this.C.forEach(fzImg); },
     cards() { const w = W * .36, h = w * .75, y = H * .3; return [{ x: W / 2 - W * .015 - w, y, w, h }, { x: W / 2 + W * .015, y, w, h }]; },
     tap(x, y) { if (NE.tap(x, y)) return; const T = this.T || 0;
       if (this.st === 2) { if (T - this.end > 1.2) this.reset(); return; }
       if (this.ans || T - this.pt < .4) return; const k = njHit(this.cards(), x, y); if (k < 0) return;
       const ok = k === this.side; this.ans = { t: T, k, ok }; const c = this.cards()[k];
-      if (ok) { this.streak++; burst(this.sp, c.x + c.w / 2, c.y + c.h / 2, 30, ['#9fd8a8', '#f2c46d', '#fff'], 260); setTimeout(() => { if (this.st !== 2) this.next(); }, 3400); }
+      if (ok) { this.streak++; burst(this.sp, c.x + c.w / 2, c.y + c.h / 2, 30, ['#9fd8a8', '#f2c46d', '#fff'], 260); this.prep(); setTimeout(() => { if (this.st !== 2) this.next(); }, 3400); }
       else setTimeout(() => njOver(this, 'realia', this.streak, this.streak + (this.streak === 1 ? ' acerto seguido' : ' acertos seguidos')), 4200); },
     frame(t, dt) {
       const T = this.T = Math.max(0, T3(this, t) || 0), u = UU(), C = this.cards(), A = this.ans;
@@ -13619,8 +13622,15 @@ function H_medalha() {
 </script>
 <script>
 /* app instalável + atualização automática de madrugada */
+// baixa as fotos dos jogos aos poucos para funcionarem sem internet (pausa enquanto um jogo de foto está aberto)
+(() => { const FOTO = /^(realia|linha|onde|detalhe|preco|peso|intruso)$/; let tries = 0;
+  const warm = () => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw || !navigator.onLine) return setTimeout(warm, 60000);
+    const on = document.querySelector('.scene.on'), sc = on && on.dataset.scene; if (sc && (FOTO.test(sc) || (window.__GAR && window.__GAR[sc]))) return setTimeout(warm, 20000);
+    const ch = new MessageChannel(); let got = 0; ch.port1.onmessage = e => { got = 1; const l = e.data && e.data.left; if (l > 0) setTimeout(warm, 3000); }; setTimeout(() => { if (!got && ++tries < 30) warm(); }, 60000);
+    try { sw.postMessage({ t: 'warm', n: 15 }, [ch.port2]); } catch (e) {} };
+  setTimeout(warm, 25000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1796064701';
+window.__VER = '1796156601';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
