@@ -2130,6 +2130,7 @@ html,body,#stage{background:#18050c}
  <section data-tab="sis"><h5>☁️ Backup na nuvem</h5><div id="cl-st" class="ah"></div><label>Projeto e chave do Firebase (projectId:apiKey)</label><input id="cl-k" placeholder="meu-projeto:AIza..." autocomplete="off"><button id="cl-on" type="button">Conectar</button><button id="cl-off" type="button">Desligar</button><label>Quem envia para a nuvem</label><button id="cl-of" type="button">📡 Este é o painel oficial</button><button id="cl-rd" type="button">👀 Só leitura</button><button id="cl-au" type="button">Automático (tablet)</button></section>
  <section data-tab="sis"><h5>🏆 Recordes</h5><div id="rc-st" class="ah"></div><button id="rc-dl" type="button">⬇️ Baixar cópia dos recordes</button> <button id="rc-up" type="button">⬆️ Restaurar de um arquivo</button><label>Cópias automáticas deste aparelho</label><div id="rc-bk"></div><div class="ah">O painel guarda sozinho uma cópia por dia (últimos 10 dias). Restaurar junta a cópia com os recordes atuais, sem apagar nenhum. Para não perder nada se o tablet for formatado, baixe uma cópia de vez em quando ou ligue o backup na nuvem acima.</div><label>Apagar um recorde errado</label><select id="rc-g"></select><div id="rc-ls" class="gal2"></div><button class="dng" id="rc-zero" type="button">Zerar todos os recordes</button><div class="ah">Pede confirmação com um segundo toque. Antes de zerar, o painel guarda uma cópia (dá para desfazer pela lista acima).</div></section>
   <section data-tab="sis"><h5>🧹 Zerar murais e telas coletivas</h5><div id="zr-l" class="zr"></div><button class="dng" id="zr-all" type="button">Zerar TUDO acima</button><div class="ah">Cada botão pede confirmação com um segundo toque. Com a nuvem ligada, o zerar também vale para a nuvem.</div></section>
+ <section data-tab="sis"><h5>📷 Fotos dos jogos (sem internet)</h5><div id="wm-st" class="ah">verificando…</div><button id="wm-go" type="button">⬇️ Baixar todas agora</button><div class="ah">Com as fotos guardadas no tablet, os jogos de foto abrem na hora, mesmo sem internet.</div></section>
  <section data-tab="sis"><h5>🔒 Segurança</h5><button id="pin-new" type="button">Trocar PIN</button><div class="ah">Recados do muro só podem ser apagados com o modo administrador aberto.</div></section>
 </div></div>
 <div id="sx-zones" hidden><div id="sx-l"></div><div id="sx-c"></div><div id="sx-r"></div></div>
@@ -13399,7 +13400,7 @@ function H_medalha() {
       /* ---- admin v2 ---- */
       const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       let tabCur = 'geral';
-      const tab = tb => { tabCur = tb; A.querySelectorAll('#adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tb)); A.querySelectorAll('.in > section').forEach(s => { s.hidden = s.dataset.tab !== tb; }); if (tb === 'num') statsR(); if (tb === 'mod') muroR(); if (tb === 'sis' && typeof rcR === 'function') { rcR(); rcG(); } A.scrollTop = 0; };
+      const tab = tb => { tabCur = tb; A.querySelectorAll('#adm-tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tb)); A.querySelectorAll('.in > section').forEach(s => { s.hidden = s.dataset.tab !== tb; }); if (tb === 'num') statsR(); if (tb === 'mod') muroR(); if (tb === 'sis' && typeof rcR === 'function') { rcR(); rcG(); if (window.__warmShow) window.__warmShow(); } A.scrollTop = 0; };
       A.querySelectorAll('#adm-tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
       const twoTap = (b, label, fn) => { let ask = 0; b.onclick = () => { if (!ask) { ask = 1; b.textContent = 'toque de novo'; b.classList.add('dng'); setTimeout(() => { ask = 0; b.textContent = label; }, 3500); return; } ask = 0; fn(); }; };
       // fotos: escolhe, reduz e guarda
@@ -13569,7 +13570,7 @@ function H_medalha() {
           try { const o = JSON.parse(localStorage.getItem('cgRecordes') || '{}'), K = String(e.n || '').trim().toUpperCase(); o[g] = (o[g] || []).filter(x => !(String(x.n || '').trim().toUpperCase() === K && x.s === e.s)); o.z = Date.now(); localStorage.setItem('cgRecordes', JSON.stringify(o));
             const r = JSON.parse(localStorage.getItem('cgNovoRec') || 'null'); if (r && r.g === g && String(r.n || '').trim().toUpperCase() === K) localStorage.removeItem('cgNovoRec'); } catch (er) {}
           const c = window.__cloud; msg(c && c.on && !c.writer ? `Apagado só neste aparelho. Para valer no painel, apague no tablet.` : `Recorde de ${e.n} apagado.`); rcR(); rcG(); }); box.appendChild(b); }); };
-      $('#rc-g').onchange = rcL;
+      $('#rc-g').onchange = rcL; $('#wm-go').onclick = () => { if (window.__warmNow) window.__warmNow(); };
       rcR(); rcG();
       let zeroAsk = 0; $('#rc-zero').onclick = () => { if (!zeroAsk) { zeroAsk = 1; $('#rc-zero').textContent = 'Toque de novo para confirmar'; setTimeout(() => { zeroAsk = 0; $('#rc-zero').textContent = 'Zerar todos os recordes'; }, 4000); return; }
         try { const L = RB.list(); L.push({ d: 'antes de zerar', t: Date.now(), o: JSON.parse(localStorage.getItem('cgRecordes') || '{}') }); while (L.length > 11) L.shift(); localStorage.setItem(RB.key, JSON.stringify(L)); localStorage.setItem('cgRecordes', JSON.stringify({ __seed1: 1, z: Date.now() })); } catch (e) {} zeroAsk = 0; rcR(); $('#rc-zero').textContent = 'Zerar todos os recordes'; msg('Recordes zerados.'); };
@@ -13622,15 +13623,18 @@ function H_medalha() {
 </script>
 <script>
 /* app instalável + atualização automática de madrugada */
-// baixa as fotos dos jogos aos poucos para funcionarem sem internet (pausa enquanto um jogo de foto está aberto)
-(() => { const FOTO = /^(realia|linha|onde|detalhe|preco|peso|intruso)$/; let tries = 0;
-  const warm = () => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw || !navigator.onLine) return setTimeout(warm, 60000);
-    const on = document.querySelector('.scene.on'), sc = on && on.dataset.scene; if (sc && (FOTO.test(sc) || (window.__GAR && window.__GAR[sc]))) return setTimeout(warm, 20000);
-    const ch = new MessageChannel(); let got = 0; ch.port1.onmessage = e => { got = 1; const l = e.data && e.data.left; if (l > 0) setTimeout(warm, 3000); }; setTimeout(() => { if (!got && ++tries < 30) warm(); }, 60000);
-    try { sw.postMessage({ t: 'warm', n: 15 }, [ch.port2]); } catch (e) {} };
-  setTimeout(warm, 25000); })();
+// baixa as fotos dos jogos para funcionarem sem internet e abrirem na hora (pausa enquanto um jogo de foto está aberto, a não ser no modo "agora")
+(() => { const FOTO = /^(realia|linha|onde|detalhe|preco|peso|intruso)$/; let tries = 0, run = 0, now = 0; window.__warm = { left: null, total: null };
+  const show = () => { const el = document.getElementById('wm-st'); if (!el) return; const w = window.__warm; el.textContent = w.left == null ? (navigator.serviceWorker && navigator.serviceWorker.controller ? 'verificando…' : 'o modo sem internet ainda não está ativo neste aparelho (abra o painel de novo com internet)') : w.left === 0 ? `✅ Todas as ${w.total} fotos estão guardadas neste aparelho.` : `⏳ ${w.total - w.left} de ${w.total} fotos guardadas (${Math.floor((w.total - w.left) / w.total * 100)}%)` + (now ? ' · baixando agora…' : ''); };
+  const warm = () => { if (run) return; const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw || !navigator.onLine) { show(); return setTimeout(warm, 30000); }
+    const on = document.querySelector('.scene.on'), sc = on && on.dataset.scene; if (!now && sc && FOTO.test(sc)) return setTimeout(warm, 15000);
+    const ch = new MessageChannel(); let got = 0; run = 1; ch.port1.onmessage = e => { got = 1; run = 0; const d = e.data || {}; const st = window.__warm.left === d.left ? (window.__wst = (window.__wst || 0) + 1) : (window.__wst = 0); window.__warm = { left: d.left, total: d.total }; if (!d.left || st >= 3) now = 0; show(); if (d.left > 0) setTimeout(warm, st >= 3 ? 300000 : now ? 50 : 700); else setTimeout(warm, 600000); };
+    setTimeout(() => { if (!got) { run = 0; if (++tries < 60) warm(); } }, 60000);
+    try { sw.postMessage({ t: 'warm', n: now ? 40 : 24, k: now ? 6 : 4 }, [ch.port2]); } catch (e) { run = 0; } };
+  window.__warmNow = () => { now = 1; show(); warm(); }; window.__warmShow = show;
+  setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1796156601';
+window.__VER = '1796422460';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
