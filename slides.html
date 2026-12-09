@@ -442,7 +442,7 @@
 
   /* ---- retrospectiva (fotos do livreto) ---- */
   [data-scene=retro]{background:#05060c}
-  [data-scene=retro] .cam{animation:none!important;transform:none!important}
+  [data-scene=retro] .cam,[data-scene=contanatal] .cam,[data-scene=historia] .cam,[data-scene=cidade] .cam,[data-scene=logopart] .cam,[data-scene=logoradar] .cam,[data-scene=logoneon] .cam,[data-scene=logomoeda] .cam{animation:none!important;transform:none!important}
   .rt2-bg,.rt2-bg i{position:absolute;inset:0}
   .rt2-bg i{background-size:cover;background-position:center;filter:blur(3vmin) brightness(.32) saturate(1.2);transform:scale(1.15);opacity:0;transition:opacity 1.4s ease}
   .rt2-bg i.on{opacity:1}
@@ -943,6 +943,7 @@
   #sx-adm #adm-tabs button{margin:0;padding:9px 13px;font-size:14px}#sx-adm #adm-tabs button.on,#sx-adm .flt button.on{background:#e2b04a;color:#140d02;border-color:#e2b04a}
   #sx-adm .flt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}#sx-adm .flt button{margin:0;padding:7px 12px;font-size:13px}
   #sx-adm .slr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(241,232,214,.08)}
+  #sx-adm .slr .rg{min-width:3.4em;padding:4px 6px;font-size:12px}#sx-adm .slr .rg.g-F{opacity:.55}
   #sx-adm .slr[hidden]{display:none}#sx-adm .slr.off{opacity:.42}
   #sx-adm .slr img{width:60px;height:38px;object-fit:cover;border-radius:6px;flex:none;background:#151a26}
   #sx-adm .slr .nm2{flex:1;min-width:0;font-size:14px;line-height:1.2}#sx-adm .slr .nm2 small{display:block;color:rgba(241,232,214,.45);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
@@ -1859,6 +1860,14 @@ html,body,#stage{background:#18050c}
       <div class="game-top copy"><div class="label">● Agora</div><h1 class="title"><span>Goiânia</span><em>hoje</em></h1></div>
     </div></section>
     <section class="scene" data-scene="novorec"><div class="cam"></div></section>
+    <section class="scene" data-scene="contanatal"><div class="cam"></div></section>
+    <section class="scene" data-scene="historia"><div class="cam"></div></section>
+    <section class="scene" data-scene="cidade"><div class="cam"></div></section>
+    <section class="scene" data-scene="logopart"><div class="cam"></div></section>
+    <section class="scene" data-scene="logoradar"><div class="cam"></div></section>
+    <section class="scene" data-scene="logoneon"><div class="cam"></div></section>
+    <section class="scene" data-scene="logomoeda"><div class="cam"></div></section>
+
     <section class="scene" data-scene="desafio"><div class="cam">
       <div class="game-top copy"><div class="label">● Desafio</div><h1 class="title"><span>Quem tira</span><em>ele(a) daí?</em></h1></div>
     </div></section>
@@ -2119,7 +2128,7 @@ html,body,#stage{background:#18050c}
   <div class="ah" id="hr-st"></div><div class="ah">Fora do horário o painel para de animar (gasta menos bateria). Um toque na tela acorda o painel por 5 minutos.</div></section>
  <section data-tab="geral"><h5>🖥️ Painel</h5><label class="chk"><input type="checkbox" id="pn-auto"> avançar os slides automaticamente</label><div class="ah">Desligado, o painel fica parado no slide atual.</div></section>
  <section data-tab="slides"><h5>🎞️ Slides e jogos</h5><label>Tempo padrão de cada slide (segundos)</label><input id="sl-pad" type="number" min="5" max="120">
-  <label>Filtrar</label><input id="sl-q" type="search" placeholder="🔎 nome do slide ou jogo"><div id="sl-f" class="flt"><button type="button" data-f="all" class="on">Todos</button><button type="button" data-f="slide">Slides</button><button type="button" data-f="jogo">Jogos</button><button type="button" data-f="mural">Murais</button><button type="button" data-f="off">Desligados</button></div>
+  <label class="chk"><input type="checkbox" id="sl-rod"> 🔁 rodízio semanal: a cada semana entra um grupo (A, B ou C) e os outros descansam</label><div class="ah" id="sl-rod-i"></div><label>Filtrar</label><input id="sl-q" type="search" placeholder="🔎 nome do slide ou jogo"><div id="sl-f" class="flt"><button type="button" data-f="all" class="on">Todos</button><button type="button" data-f="slide">Slides</button><button type="button" data-f="jogo">Jogos</button><button type="button" data-f="mural">Murais</button><button type="button" data-f="off">Desligados</button></div>
   <div id="sl-l"></div><button id="sl-reset" type="button">Restaurar ordem e tempos padrão</button>
   <div class="ah">Desmarcado = some da rotação, do menu e dos convites. ↑ ↓ mudam a ordem. O tempo vale para slides e murais (jogos não passam sozinhos). Ao salvar, o painel recarrega.</div></section>
  <section data-tab="avisos"><h5>📢 Avisos em tela cheia</h5><div id="avs-l"></div><button id="avs-add" type="button">+ novo aviso</button><div class="ah">Cada aviso vira um slide próprio entre as datas escolhidas (em branco = sempre). Pode ter uma foto.</div></section>
@@ -2145,7 +2154,7 @@ html,body,#stage{background:#18050c}
 const CONFIG = {
   segundosPorCena: 18,            // tempo padrão de cada cena
   duracaoEspecial: {              // cenas que precisam de mais tempo (segundos)
-      clima: 15, novorec: 9, podio: 17, atuacao: 26, gaecofotos: 26, gaeconum: 16, gaeco15: 18, gaeco2026: 18, frentes: 16, medibr: 22, medinovo: 14,
+      clima: 15, novorec: 9, contanatal: 12, historia: 16, cidade: 14, logopart: 11, logoradar: 12, logoneon: 10, logomoeda: 10, podio: 17, atuacao: 26, gaecofotos: 26, gaeconum: 16, gaeco15: 18, gaeco2026: 18, frentes: 16, medibr: 22, medinovo: 14,
     avisos: 18, galeria: 14, arvore: 22, pixel: 18, estrelas: 22, amados: 11, obrigado: 16, escava: 22, milhao: 18, terminal: 36, decripta: 18,
     chuva: 10, hash: 12, circuito: 22, atena: 22, sged: 24, tor: 20, consulta: 24, inst: 12, medi: 12, ops: 22, coordenadora: 11, contagem: 24,
     retro: 42, phishing: 16, senha: 16, golpe: 16, particulas: 10, lareira2: 20, soc: 22, virada: 24, floco: 10, estrela: 10, desejos: 22, warp: 10,
@@ -2156,7 +2165,7 @@ const CONFIG = {
     convite: 12, logoluzes: 10, logoholo: 10, logocodigo: 10, espiral: 10, guirlanda: 10, binaria: 10, desafio: 12
   },
   // ordem das cenas (remova as que não quiser)
-  cenas: ['logoluzes', 'binaria', 'inst', 'atuacao', 'gaecofotos', 'gaeconum', 'gaeco15', 'gaeco2026', 'frentes', 'clima', 'novorec', 'avisos', 'muro', 'puzzle', 'hash', 'cofre', 'logoholo', 'phishing', 'warp', 'medi', 'medibr', 'medinovo', 'pisca', 'decripta', 'guirlanda', 'palavras', 'presentes', 'senha', 'memoria', 'floco', 'terminal2', 'aniver', 'galeria', 'coordenadora', 'reacoes', 'arvore', 'milhao', 'estrelas', 'rena', 'logocodigo', 'enquete', 'recordes', 'podio', 'desafio', 'amados', 'fabricio', 'carlos', 'quizpp', 'corrida', 'globoneve', 'particulas', 'teclado', 'forca', 'quiz', 'golpe', 'caca', 'consulta3', 'difs', 'desejos', 'empilha', 'velha', 'retro', 'obrigado', 'naval', 'fogos', 'chuva', 'tempo', 'reflexo', 'd2048', 'basquete', 'tubos', 'corte', 'intruso', 'explode', 'penalti', 'peso', 'zoom', 'revela', 'realia', 'linha', 'onde', 'detalhe', 'preco', 'pacote', 'corre', 'lado', 'pula', 'pinball', 'tetris', 'cobra', 'carro', 'tanque', 'tijolos', 'comecome', 'atravessa', 'estilingue', 'boliche', 'arco', 'tower', 'airhockey', 'plataforma', 'patos', 'duelo', 'estrada', 'missil', 'cores', 'disputa', 'bomba', 'andaime', 'sinuca', 'combina', 'esqd', 'rampa', 'pin3d', 'espiral', 'estrela', 'virada', 'convite'],
+  cenas: ['logoluzes', 'binaria', 'logopart', 'inst', 'atuacao', 'gaecofotos', 'gaeconum', 'gaeco15', 'gaeco2026', 'frentes', 'cidade', 'clima', 'historia', 'contanatal', 'novorec', 'avisos', 'muro', 'puzzle', 'hash', 'cofre', 'logoholo', 'phishing', 'warp', 'logoradar', 'medi', 'medibr', 'medinovo', 'pisca', 'decripta', 'guirlanda', 'palavras', 'presentes', 'senha', 'memoria', 'floco', 'terminal2', 'logoneon', 'aniver', 'galeria', 'coordenadora', 'reacoes', 'arvore', 'milhao', 'estrelas', 'rena', 'logocodigo', 'enquete', 'recordes', 'podio', 'desafio', 'amados', 'fabricio', 'carlos', 'quizpp', 'corrida', 'globoneve', 'particulas', 'logomoeda', 'teclado', 'forca', 'quiz', 'golpe', 'caca', 'consulta3', 'difs', 'desejos', 'empilha', 'velha', 'retro', 'obrigado', 'naval', 'fogos', 'chuva', 'tempo', 'reflexo', 'd2048', 'basquete', 'tubos', 'corte', 'intruso', 'explode', 'penalti', 'peso', 'zoom', 'revela', 'realia', 'linha', 'onde', 'detalhe', 'preco', 'pacote', 'corre', 'lado', 'pula', 'pinball', 'tetris', 'cobra', 'carro', 'tanque', 'tijolos', 'comecome', 'atravessa', 'estilingue', 'boliche', 'arco', 'tower', 'airhockey', 'plataforma', 'patos', 'duelo', 'estrada', 'missil', 'cores', 'disputa', 'bomba', 'andaime', 'sinuca', 'combina', 'esqd', 'rampa', 'pin3d', 'espiral', 'estrela', 'virada', 'convite'],
   equipe3d: false,               // a equipe do hardware (3D) liga cada tela entre as cenas
   vitrine: true,                 // jogos saem da rotação automática (ficam na central e nos convites)
   convidarACada: 0,              // convite para jogar (desligado: são muitos jogos)
@@ -12408,6 +12417,226 @@ function H_medalha() {
   const stK = s => { const [y, m, d] = String(s).split('-').map(Number); return y * 10000 + m * 100 + d; };
   window.__stat = (k, id) => { try { const D = LS.get('cgStats', null) || { d: {} }, h = hojeKey(), o = D.d[h] = D.d[h] || { t: 0, g: {} }; if (k === 't') o.t++; else if (k === 'g') o.g[id] = (o.g[id] || 0) + 1; const ks = Object.keys(D.d); if (ks.length > 45) ks.sort((a, b) => stK(a) - stK(b)).slice(0, ks.length - 45).forEach(x => delete D.d[x]); LS.set('cgStats', D); } catch (e) {} };
 
+  /* ---------- slides novos: contagem regressiva, hoje na história, cidade cyberpunk e 4 logos ---------- */
+  const xT = (s, t) => { if (s.t0 == null) s.t0 = t; return t - s.t0; };
+  const xBg = (a, b) => { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(1, b); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); };
+  const xCan = (w, h, fn) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); fn && fn(c.getContext('2d'), c.width, c.height); return c; };
+  const xEase = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 - Math.pow(1 - k, 3);
+  const xLogoOk = () => CGL.complete && CGL.naturalWidth > 0;
+  const X_DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], X_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  // 6 · contagem regressiva para o Natal e para o Ano-Novo
+  const contAlvo = () => { const n = new Date(), y = n.getFullYear(), nat = new Date(y, 11, 25); if (n < nat) return { d: nat, t: 'NATAL', em: '🎄', sub: 'faltam para o', c: '#ff6b6b' }; return { d: new Date(y + 1, 0, 1), t: String(y + 1), em: '🎆', sub: 'faltam para', c: '#ffd36b' }; };
+  const contaNatal = { id: 'contanatal', name: 'contagem regressiva · Natal e Ano-Novo', el: $('[data-scene=contanatal]'),
+    setup() { const r = seedR(9); this.sn = Array.from({ length: 140 }, () => ({ x: r(), y: r(), s: .5 + r() * 1.6, v: .015 + r() * .04, w: r() * TAU })); },
+    skip() { const n = new Date(); return !(n.getMonth() === 11 || (n.getMonth() === 10 && n.getDate() >= 25)); },
+    enter() { this.t0 = null; this.lv = []; this.ch = []; },
+    frame(t, dt) { const T = xT(this, t), u = UU(), A = contAlvo(), ms = Math.max(0, A.d - Date.now()), sec = Math.floor(ms / 1000);
+      xBg('#06122a', '#1b0a2e'); const gl = ctx.createRadialGradient(W / 2, H * .55, 10, W / 2, H * .55, W * .6); gl.addColorStop(0, A.t === 'NATAL' ? 'rgba(255,80,80,.18)' : 'rgba(255,211,107,.18)'); gl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fff'; this.sn.forEach(p => { p.y += p.v * dt * (1 + p.s * .3); if (p.y > 1.02) { p.y = -.02; } const x = (p.x + Math.sin(T * .6 + p.w) * .01) * W; ctx.globalAlpha = .35 + p.s * .25; ctx.beginPath(); ctx.arc(x, p.y * H, p.s * u * .18, 0, TAU); ctx.fill(); }); ctx.globalAlpha = 1;
+      const a0 = xEase(T / .8); ctx.globalAlpha = a0; T2(A.sub.toUpperCase(), W / 2, H * .17, u * 1.25, 'rgba(255,255,255,.75)', 800, 'center', 'sans-serif'); T2(A.em + ' ' + A.t, W / 2, H * .28, u * 4.2, A.c, 400, 'center', SERIF); ctx.globalAlpha = 1;
+      const v = [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60], lb = ['DIAS', 'HORAS', 'MINUTOS', 'SEGUNDOS'], cw = Math.min(W * .17, u * 15), gap = cw * .16, x0 = W / 2 - (cw * 4 + gap * 3) / 2, y = H * .4, ch = cw * 1.05;
+      v.forEach((n, i) => { if (this.lv[i] !== n) { this.lv[i] = n; this.ch[i] = T; } const k = xEase(Math.min(1, (T - (this.ch[i] || -9)) / .35)), x = x0 + i * (cw + gap), ap = xEase((T - .3 - i * .12) / .6);
+        if (ap <= 0) return; ctx.globalAlpha = ap; glass(x, y + (1 - ap) * u * 3, cw, ch, u * 1.6, .55); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(x + u, y + ch / 2 - 1, cw - u * 2, 2);
+        ctx.save(); ctx.translate(x + cw / 2, y + ch * .45); ctx.scale(1, .2 + .8 * k); T2(String(n).padStart(2, '0'), 0, 0, cw * (String(n).length > 2 ? .42 : .55), '#fff', 300, 'center', 'sans-serif'); ctx.restore();
+        T2(lb[i], x + cw / 2, y + ch * .86, cw * .1, A.c, 800, 'center', 'sans-serif'); ctx.globalAlpha = 1; });
+      const d = A.d, ds = `${X_DIAS[d.getDay()]}, ${d.getDate()} de ${X_MES[d.getMonth()]}`; T2(ds, W / 2, y + ch + u * 3, u * 1.3, 'rgba(255,255,255,.7)', 600, 'center', 'sans-serif');
+    } };
+
+  // 8 · hoje na história da tecnologia
+  const TECH_H = [
+    ['01-01', 1983, '🌐', 'A internet moderna nasce', 'A ARPANET passa a usar o TCP/IP, a mesma base da internet de hoje.'],
+    ['01-09', 2007, '📱', 'Apresentado o primeiro iPhone', 'Steve Jobs mostra o celular com tela sensível ao toque que mudou os smartphones.'],
+    ['01-15', 2001, '📚', 'Nasce a Wikipédia', 'A enciclopédia que qualquer pessoa pode editar entra no ar.'],
+    ['01-24', 1984, '🖥️', 'Chega o Macintosh', 'A Apple lança o computador pessoal com mouse e janelas na tela.'],
+    ['02-04', 2004, '👥', 'O Facebook é lançado', 'A rede social começa como um site para estudantes de Harvard.'],
+    ['02-14', 2005, '▶️', 'Nasce o YouTube', 'É criado o site que popularizou os vídeos na internet.'],
+    ['02-15', 1946, '🧮', 'O ENIAC é apresentado', 'Um dos primeiros computadores eletrônicos ocupava uma sala inteira.'],
+    ['03-10', 1876, '☎️', 'A primeira ligação telefônica', 'Alexander Graham Bell fala ao telefone com seu assistente.'],
+    ['03-12', 1989, '🕸️', 'A proposta da World Wide Web', 'Tim Berners-Lee propõe no CERN o sistema que viraria a web.'],
+    ['03-21', 2006, '🐦', 'O primeiro tweet', 'Jack Dorsey publica a primeira mensagem do Twitter.'],
+    ['04-01', 2004, '✉️', 'O Gmail é anunciado', 'O Google lança seu e-mail com espaço muito maior que os da época.'],
+    ['04-03', 1973, '📞', 'A primeira ligação de celular', 'Martin Cooper, da Motorola, liga de um telefone portátil em Nova York.'],
+    ['04-04', 1975, '🪟', 'Nasce a Microsoft', 'Bill Gates e Paul Allen fundam a empresa de software.'],
+    ['04-12', 1961, '🚀', 'O primeiro humano no espaço', 'Yuri Gagarin dá uma volta completa na Terra a bordo da Vostok 1.'],
+    ['04-23', 2005, '🐘', 'O primeiro vídeo do YouTube', '"Me at the zoo", de 19 segundos, é publicado.'],
+    ['04-23', 2014, '⚖️', 'Marco Civil da Internet', 'É sancionada a lei que define direitos e deveres no uso da internet no Brasil.'],
+    ['04-30', 1993, '🔓', 'A web fica livre para todos', 'O CERN libera a tecnologia da web em domínio público.'],
+    ['05-04', 2000, '💌', 'O vírus "ILOVEYOU"', 'Um e-mail de "carta de amor" infecta milhões de computadores no mundo.'],
+    ['05-11', 1997, '♟️', 'Computador vence campeão de xadrez', 'O Deep Blue, da IBM, derrota Garry Kasparov.'],
+    ['06-19', 1623, '➕', 'Nasce Blaise Pascal', 'Ele criou uma das primeiras calculadoras mecânicas, a Pascalina.'],
+    ['06-23', 1912, '🧠', 'Nasce Alan Turing', 'Pai da ciência da computação, ajudou a decifrar a máquina Enigma.'],
+    ['06-29', 2007, '🛍️', 'O iPhone chega às lojas', 'Filas enormes marcam o início da venda nos Estados Unidos.'],
+    ['07-01', 1979, '🎧', 'Chega o Walkman', 'A Sony lança o toca-fitas portátil que levou a música para a rua.'],
+    ['07-15', 2006, '💬', 'O Twitter abre ao público', 'A rede de mensagens curtas é lançada para todos.'],
+    ['07-20', 1969, '🌕', 'O homem pisa na Lua', 'A Apollo 11 pousa guiada por um computador de bordo menos potente que um celular.'],
+    ['08-06', 1991, '🔗', 'O primeiro site da web', 'Tim Berners-Lee publica a página que explicava o que era a web.'],
+    ['08-12', 1981, '💾', 'Lançado o IBM PC', 'O computador pessoal da IBM vira padrão nos escritórios.'],
+    ['08-24', 1995, '🪟', 'Chega o Windows 95', 'Estreiam o botão Iniciar e a barra de tarefas.'],
+    ['08-25', 1991, '🐧', 'O Linux é anunciado', 'Linus Torvalds conta que está criando um sistema operacional livre.'],
+    ['09-04', 1998, '🔎', 'Nasce o Google', 'Larry Page e Sergey Brin fundam a empresa de buscas.'],
+    ['09-09', 1947, '🐞', 'O primeiro "bug" de computador', 'Uma mariposa presa no computador Mark II é colada no caderno de registros.'],
+    ['09-18', 1950, '📺', 'A TV chega ao Brasil', 'A TV Tupi faz a primeira transmissão de televisão do país.'],
+    ['09-18', 2020, '🛡️', 'LGPD entra em vigor', 'A lei de proteção de dados pessoais passa a valer no Brasil.'],
+    ['09-23', 2008, '🤖', 'O primeiro celular Android', 'É anunciado o T-Mobile G1, o primeiro aparelho com Android.'],
+    ['10-03', 1996, '🗳️', 'A urna eletrônica estreia', 'O Brasil usa urnas eletrônicas pela primeira vez numa eleição.'],
+    ['10-04', 1957, '🛰️', 'O Sputnik vai ao espaço', 'A União Soviética lança o primeiro satélite artificial.'],
+    ['10-06', 2010, '📸', 'Nasce o Instagram', 'O aplicativo de fotos é lançado para iPhone.'],
+    ['10-29', 1969, '📡', 'A primeira mensagem entre computadores', 'A ARPANET transmite "LO" antes de travar, o começo da internet.'],
+    ['11-02', 1988, '🪱', 'O worm de Morris', 'Um dos primeiros vírus da internet deixa milhares de computadores lentos.'],
+    ['11-16', 2020, '⚡', 'O Pix começa a funcionar', 'O pagamento instantâneo do Banco Central chega a todos os brasileiros.'],
+    ['11-20', 1985, '🪟', 'Lançado o Windows 1.0', 'A primeira versão do Windows chega aos computadores.'],
+    ['11-30', 2012, '⚖️', 'Lei Carolina Dieckmann', 'É sancionada a lei que tornou crime invadir dispositivos no Brasil.'],
+    ['11-30', 2022, '🤖', 'O ChatGPT é lançado', 'A inteligência artificial de conversa fica aberta ao público.'],
+    ['12-03', 1992, '💬', 'O primeiro SMS', 'Uma mensagem de texto com "Merry Christmas" é enviada a um celular.'],
+    ['12-09', 1968, '🖱️', 'O mouse é apresentado', 'Douglas Engelbart mostra o mouse na apresentação chamada de "mãe de todas as demos".'],
+    ['12-10', 1815, '👩‍💻', 'Nasce Ada Lovelace', 'Considerada a primeira programadora da história.'],
+    ['12-23', 1947, '🔌', 'O transistor é demonstrado', 'Nos Laboratórios Bell nasce a peça que está em todo chip eletrônico.'],
+    ['12-25', 1990, '🌍', 'A web funciona pela primeira vez', 'Tim Berners-Lee faz um navegador conversar com um servidor web.']];
+  const historia = { id: 'historia', name: 'hoje na história da tecnologia', el: $('[data-scene=historia]'),
+    pick() { const n = new Date(), y = n.getFullYear(), doy = (m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5, td = doy(n.getMonth() + 1, n.getDate()); let bd = 1e9, cand = [];
+      TECH_H.forEach(f => { const [m, d] = f[0].split('-').map(Number); let k = doy(m, d) - td; if (k > 182) k -= 365; if (k < -182) k += 365; const sc = Math.abs(k) + (k > 0 ? .5 : 0); if (sc < bd - .01) { bd = sc; cand = [{ f, k }]; } else if (Math.abs(sc - bd) < .01) cand.push({ f, k }); });
+      const c = cand[Math.floor(Math.random() * cand.length)]; this.f = c.f; this.k = c.k; const mm = c.f[0].slice(0, 2); this.mes = TECH_H.filter(f => f[0].slice(0, 2) === mm); },
+    enter() { this.t0 = null; this.pick(); },
+    frame(t, dt) { const T = xT(this, t), u = UU(), [md, yr, em, tit, txt] = this.f, [m, d] = md.split('-').map(Number), k = this.k, now = new Date();
+      xBg('#0a0f24', '#140a28'); ctx.strokeStyle = 'rgba(120,180,255,.06)'; ctx.lineWidth = 1; for (let x = (T * 12) % 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      const hd = k === 0 ? 'HOJE NA HISTÓRIA DA TECNOLOGIA' : Math.abs(k) <= 7 ? (k < 0 ? `HÁ ${-k} ${-k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA` : `DAQUI A ${k} ${k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA`) : 'NESTA ÉPOCA, NA HISTÓRIA DA TECNOLOGIA';
+      ctx.globalAlpha = xEase(T / .6); T2(hd, W / 2, H * .1, njFit(hd, W * .9, u * 1.3), '#7fe3ff', 800, 'center', 'sans-serif'); ctx.globalAlpha = 1;
+      // ano contando
+      const cx = W * .3, cy = H * .47, R = Math.min(W * .17, H * .27), ky = xEase((T - .3) / 1.6), ys = Math.round(yr - 60 * (1 - ky));
+      ctx.strokeStyle = 'rgba(127,227,255,.35)'; ctx.lineWidth = u * .35; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + TAU * ky); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,211,107,.5)'; ctx.lineWidth = u * .2; ctx.setLineDash([u * .6, u * .9]); ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, T * .3, T * .3 + TAU); ctx.stroke(); ctx.setLineDash([]);
+      glass(cx - R * .82, cy - R * .82, R * 1.64, R * 1.64, R * .82, .5);
+      T2(em, cx, cy - R * .3, R * .5, '#fff', 400, 'center', 'sans-serif'); T2(String(ys), cx, cy + R * .28, R * .42, '#ffd36b', 300, 'center', 'sans-serif');
+      const anos = now.getFullYear() - yr - ((now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) ? 1 : 0);
+      const dl = `${d} de ${X_MES[m - 1]} de ${yr} · há ${anos} anos`;
+      // título e texto digitando
+      const tx = W * .52, tw = W * .42, a1 = xEase((T - 1.1) / .6);
+      ctx.globalAlpha = a1; T2(dl, tx, H * .28, njFit(dl, tw, u * 1.1), '#ffd36b', 700, 'left', 'sans-serif'); const ts = njFit(tit, tw, u * 2.6); T2(tit, tx + (1 - a1) * u * 4, H * .36, ts, '#fff', 400, 'left', SERIF); ctx.globalAlpha = 1;
+      const nch = Math.max(0, Math.floor((T - 1.8) * 38)), sh = txt.slice(0, nch), ls = wrapTxt(sh, tw, u * 1.35, 500, SANS); ls.forEach((l, i) => T2(l, tx, H * .47 + i * u * 2.1, u * 1.35, 'rgba(255,255,255,.82)', 500, 'left', 'sans-serif'));
+      if (nch < txt.length && Math.sin(T * 12) > 0) { const last = ls[ls.length - 1] || ''; ctx.font = `500 ${u * 1.35}px ${SANS}`; ctx.fillStyle = '#7fe3ff'; ctx.fillRect(tx + ctx.measureText(last).width + 3, H * .47 + (ls.length - 1) * u * 2.1 - u * .7, u * .5, u * 1.4); }
+      // linha do mês
+      const lx = W * .08, lw = W * .84, ly = H * .86, nd = new Date(now.getFullYear(), m, 0).getDate(); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(lx, ly - 1, lw, 2);
+      T2(X_MES[m - 1].toUpperCase(), lx, ly - u * 1.6, u * .9, 'rgba(255,255,255,.5)', 800, 'left', 'sans-serif');
+      this.mes.forEach(f => { const dd = +f[0].slice(3), x = lx + (dd - .5) / nd * lw, me = f === this.f; ctx.fillStyle = me ? '#ffd36b' : 'rgba(127,227,255,.7)'; ctx.beginPath(); ctx.arc(x, ly, me ? u * .7 + Math.sin(T * 4) * u * .15 : u * .4, 0, TAU); ctx.fill(); if (me) T2(String(dd), x, ly + u * 1.6, u * .9, '#ffd36b', 800, 'center', 'sans-serif'); });
+      if (now.getMonth() + 1 === m) { const x = lx + (now.getDate() - .5) / nd * lw; ctx.strokeStyle = '#ff6b9b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, ly - u * 1.1); ctx.lineTo(x, ly + u * 1.1); ctx.stroke(); T2('hoje', x, ly - u * 1.7, u * .8, '#ff6b9b', 800, 'center', 'sans-serif'); }
+    } };
+
+  // 10 · cidade cyberpunk à noite com o logo em holograma
+  const cidade = { id: 'cidade', name: 'cidade cyberpunk', el: $('[data-scene=cidade]'),
+    setup() { const r = seedR(31), base = H * .7;
+      this.sky = xCan(W, H, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, base); gr.addColorStop(0, '#05010f'); gr.addColorStop(.55, '#1c0634'); gr.addColorStop(1, '#5a0f4e'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#04020a'; g.fillRect(0, base, w, h - base);
+        for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(255,255,255,${.2 + r() * .5})`; g.fillRect(r() * w, r() * base * .6, 1.5, 1.5); }
+        const m = g.createRadialGradient(w * .78, h * .18, 2, w * .78, h * .18, h * .14); m.addColorStop(0, 'rgba(255,220,240,.95)'); m.addColorStop(.25, 'rgba(255,170,220,.5)'); m.addColorStop(1, 'rgba(255,120,200,0)'); g.fillStyle = m; g.fillRect(0, 0, w, h); });
+      const layer = (hMin, hMax, col, win, neon) => xCan(W * 2, H, (g, w, h) => { let x = 0; while (x < w) { const bw = W * (.04 + r() * .07), bh = H * (hMin + r() * (hMax - hMin)); g.fillStyle = col; g.fillRect(x, base - bh, bw, bh + 2);
+          if (r() < .3) { g.fillRect(x + bw * .45, base - bh - H * .04, 2, H * .04); }
+          for (let yy = base - bh + 6; yy < base - 4; yy += 7) for (let xx = x + 4; xx < x + bw - 4; xx += 6) if (r() < win) { g.fillStyle = r() < .5 ? 'rgba(120,230,255,.55)' : 'rgba(255,120,210,.5)'; g.fillRect(xx, yy, 2.5, 3); }
+          g.fillStyle = col;
+          if (neon && r() < .35) { const words = ['BAR', 'HOTEL', 'DADOS', 'REDE', '24H', 'CAFÉ', 'NEON'], wd = words[Math.floor(r() * words.length)], fs = Math.min(bw * .3, H * .04), c = r() < .5 ? '#ff3df0' : '#3dfcff'; g.save(); g.font = `800 ${fs}px ${SANS}`; g.textAlign = 'center'; g.shadowColor = c; g.shadowBlur = 14; g.fillStyle = c; g.fillText(wd, x + bw / 2, base - bh + fs * 1.6); g.restore(); }
+          x += bw + W * (.003 + r() * .01); } });
+      this.far = layer(.12, .3, '#1a0d36', .05, 0); this.mid = layer(.2, .42, '#110726', .1, 1); this.near = layer(.08, .2, '#07030f', .14, 1);
+      this.holo = null; this.cars = Array.from({ length: 12 }, () => ({ y: H * (.2 + r() * .4), v: (r() < .5 ? -1 : 1) * W * (.08 + r() * .14), x: r() * W, c: r() < .5 ? '#ff4d6d' : '#fff3c4', l: W * (.03 + r() * .05) }));
+      this.rain = Array.from({ length: 110 }, () => ({ x: r() * W, y: r() * H, v: H * (.9 + r() * .6), l: H * (.02 + r() * .03) })); },
+    mkHolo() { if (!xLogoOk()) return; const h = H * .3, w = h * CGL.naturalWidth / CGL.naturalHeight; this.holo = xCan(w, h, (g, cw, chh) => { g.drawImage(CGL, 0, 0, cw, chh); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(80,230,255,.55)'; g.fillRect(0, 0, cw, chh); g.globalCompositeOperation = 'destination-out'; for (let y = 0; y < chh; y += 4) g.fillRect(0, y, cw, 1.4); }); },
+    enter() { this.t0 = null; },
+    frame(t, dt) { const T = xT(this, t), u = UU(), base = H * .7; if (!this.holo) this.mkHolo();
+      ctx.drawImage(this.sky, 0, 0);
+      const par = (c, sp, y0) => { const o = (T * sp) % W; ctx.drawImage(c, -o, y0 || 0); ctx.drawImage(c, W * 2 - o, y0 || 0); };
+      par(this.far, W * .006);
+      // torre central com o holograma
+      const tw = W * .07, tx = W / 2 - tw / 2, top = H * .36; ctx.fillStyle = '#0d0620'; ctx.fillRect(tx, top, tw, base - top); ctx.fillStyle = 'rgba(61,252,255,.5)'; for (let y = top + 10; y < base; y += 14) ctx.fillRect(tx + 4, y, tw - 8, 2);
+      const cone = ctx.createLinearGradient(0, top, 0, H * .05); cone.addColorStop(0, 'rgba(61,252,255,.35)'); cone.addColorStop(1, 'rgba(61,252,255,0)'); ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(tx + tw * .3, top); ctx.lineTo(tx + tw * .7, top); ctx.lineTo(W / 2 + H * .2, H * .04); ctx.lineTo(W / 2 - H * .2, H * .04); ctx.closePath(); ctx.fill();
+      par(this.mid, W * .014);
+      if (this.holo) { const fl = Math.random() < .04 ? .35 : 1, hw = this.holo.width, hh = this.holo.height, hy = H * .07 + Math.sin(T * 1.3) * u * .5; ctx.globalAlpha = (.75 + .2 * Math.sin(T * 7)) * fl; ctx.globalCompositeOperation = 'lighter';
+        if (Math.random() < .06) { const sy = Math.random() * hh, sh2 = hh * .08; ctx.drawImage(this.holo, 0, 0, hw, sy, W / 2 - hw / 2, hy, hw, sy); ctx.drawImage(this.holo, 0, sy, hw, sh2, W / 2 - hw / 2 + u * 1.5, hy + sy, hw, sh2); ctx.drawImage(this.holo, 0, sy + sh2, hw, hh - sy - sh2, W / 2 - hw / 2, hy + sy + sh2, hw, hh - sy - sh2); }
+        else ctx.drawImage(this.holo, W / 2 - hw / 2, hy); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+      // carros voadores
+      this.cars.forEach(c => { c.x += c.v * dt; if (c.x > W + c.l) c.x = -c.l; if (c.x < -c.l) c.x = W + c.l; const g = ctx.createLinearGradient(c.x, 0, c.x - Math.sign(c.v) * c.l, 0); g.addColorStop(0, c.c); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(c.x - Math.sign(c.v) * c.l, c.y); ctx.stroke(); ctx.fillStyle = c.c; ctx.fillRect(c.x - 2, c.y - 1.5, 4, 3); });
+      par(this.near, W * .03);
+      // rua molhada refletindo
+      ctx.save(); ctx.globalAlpha = .22; ctx.translate(0, base * 2); ctx.scale(1, -1); ctx.drawImage(this.sky, 0, 0, W, base, 0, base - base * .55, W, base * .55); ctx.restore(); ctx.globalAlpha = 1;
+      const st = ctx.createLinearGradient(0, base, 0, H); st.addColorStop(0, 'rgba(4,2,10,.4)'); st.addColorStop(1, 'rgba(4,2,10,.95)'); ctx.fillStyle = st; ctx.fillRect(0, base, W, H - base);
+      // letreiro principal
+      const on = Math.sin(T * 23) > -.9 || T < 1 ? 1 : .3, fs = u * 2.6; ctx.save(); ctx.font = `900 ${fs}px ${SANS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = '#ff3df0'; ctx.shadowBlur = 22 * on; ctx.fillStyle = on > .5 ? '#ffd6fb' : '#7a2a72'; ctx.fillText('CYBERGAECO', W / 2, base + H * .07); ctx.restore();
+      // chuva
+      ctx.strokeStyle = 'rgba(180,200,255,.28)'; ctx.lineWidth = 1; ctx.beginPath(); this.rain.forEach(p => { p.y += p.v * dt; p.x -= p.v * dt * .15; if (p.y > H) { p.y = -p.l; p.x = Math.random() * W * 1.15; } ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + p.l * .15, p.y - p.l); }); ctx.stroke();
+    } };
+
+  // logos novos: partículas, radar, neon e moeda
+  const logoPart = { id: 'logopart', name: 'logo · partículas', el: $('[data-scene=logopart]'),
+    setup() { this.P = null; },
+    build() { if (!xLogoOk()) return; const sw = 150, sh = Math.round(sw * CGL.naturalHeight / CGL.naturalWidth), c = xCan(sw, sh, g => g.drawImage(CGL, 0, 0, sw, sh)), d = c.getContext('2d').getImageData(0, 0, sw, sh).data, B = new Map(), r = seedR(4);
+      const lh = H * .78, s = lh / sh, ox = W / 2 - sw * s / 2, oy = H / 2 - lh / 2;
+      for (let y = 0; y < sh; y += 2) for (let x = 0; x < sw; x += 2) { const i = (y * sw + x) * 4; if (d[i + 3] < 140) continue; const k = `rgb(${d[i] >> 5 << 5},${d[i + 1] >> 5 << 5},${d[i + 2] >> 5 << 5})`; if (!B.has(k)) B.set(k, []); const a = r() * TAU, rr = Math.max(W, H) * (.4 + r() * .5); B.get(k).push({ tx: ox + x * s, ty: oy + y * s, sx: W / 2 + Math.cos(a) * rr, sy: H / 2 + Math.sin(a) * rr, a, d: r() * .8 }); }
+      this.P = [...B.entries()]; this.sz = Math.max(2, s * 1.9); },
+    enter() { this.t0 = null; },
+    frame(t) { const T = xT(this, t), u = UU(); xBg('#05040c', '#120a24'); if (!this.P) { this.build(); if (!this.P) return; }
+      const L = 11, tt = T % L, sz = this.sz;
+      for (const [col, arr] of this.P) { ctx.fillStyle = col; for (const p of arr) { let x, y;
+        if (tt < 3.2) { const k = xEase((tt - p.d) / 2.4), sw = (1 - k) * 2.4; const bx = p.sx + (p.tx - p.sx) * k, by = p.sy + (p.ty - p.sy) * k, dx = bx - W / 2, dy = by - H / 2; x = W / 2 + dx * Math.cos(sw) - dy * Math.sin(sw); y = H / 2 + dx * Math.sin(sw) + dy * Math.cos(sw); }
+        else if (tt < 7.5) { x = p.tx + Math.sin(T * 2 + p.ty * .02) * 1.2; y = p.ty + Math.cos(T * 1.7 + p.tx * .02) * 1.2; }
+        else { const k = xEase((tt - 7.5 - p.d * .5) / 2.2), dx = p.tx - W / 2, dy = p.ty - H / 2, dd = Math.hypot(dx, dy) || 1; x = p.tx + dx / dd * k * W * .6 + Math.cos(p.a) * k * W * .15; y = p.ty + dy / dd * k * H * .6 + Math.sin(p.a) * k * H * .15; }
+        ctx.fillRect(x, y, sz, sz); } }
+      if (tt > 3.4 && tt < 7.3) { const a = Math.min(1, (tt - 3.4) * 2, (7.3 - tt) * 2), gx = W / 2 + ((tt - 3.4) / 3.9 * 2 - 1) * W * .4, g = ctx.createLinearGradient(gx - W * .1, 0, gx + W * .1, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, `rgba(255,255,255,${.22 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.globalCompositeOperation = 'lighter'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; }
+    } };
+
+  const logoRadar = { id: 'logoradar', name: 'logo · radar', el: $('[data-scene=logoradar]'),
+    setup() { this.lg = null; const r = seedR(12); this.bl = Array.from({ length: 9 }, () => ({ a: r() * TAU, d: .3 + r() * .6, id: 'ALVO ' + String(10 + Math.floor(r() * 89)) })); },
+    mk() { if (!xLogoOk()) return; const R = Math.min(W, H) * .42, h = R * 1.25, w = h * CGL.naturalWidth / CGL.naturalHeight; this.lgw = w; this.lgh = h; this.lg = xCan(w, h, (g, cw, chh) => { g.drawImage(CGL, 0, 0, cw, chh); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(60,255,140,.85)'; g.fillRect(0, 0, cw, chh); }); },
+    enter() { this.t0 = null; },
+    frame(t) { const T = xT(this, t), u = UU(), cx = W / 2, cy = H * .5, R = Math.min(W, H) * .42, sp = 1.5, a = T * sp - Math.PI / 2; if (!this.lg) this.mk();
+      ctx.fillStyle = '#020a05'; ctx.fillRect(0, 0, W, H); const vg = ctx.createRadialGradient(cx, cy, R * .2, cx, cy, R * 1.3); vg.addColorStop(0, 'rgba(20,80,40,.35)'); vg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(60,255,140,.25)'; ctx.lineWidth = 1; for (let i = 1; i <= 4; i++) { ctx.beginPath(); ctx.arc(cx, cy, R * i / 4, 0, TAU); ctx.stroke(); } for (let i = 0; i < 12; i++) { const q = i / 12 * TAU; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(q) * R, cy + Math.sin(q) * R); ctx.stroke(); }
+      const full = xEase((T - 8.5) / 1.5);
+      if (this.lg) { const N = 36, lw = this.lgw, lh = this.lgh; for (let i = 0; i < N; i++) { const q0 = i / N * TAU - Math.PI / 2, mid = q0 + TAU / N / 2; let behind = ((a - mid) % TAU + TAU) % TAU; const pass = T * sp - (mid + Math.PI / 2) >= 0, al = pass ? Math.max(0, 1 - behind / (TAU * .8)) : 0; const A = Math.max(al * .9, T > 4.2 ? .25 : 0) * (1 - full); if (A <= .01) continue;
+          ctx.save(); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R * 1.2, q0, q0 + TAU / N + .01); ctx.closePath(); ctx.clip(); ctx.globalAlpha = A; ctx.drawImage(this.lg, cx - lw / 2, cy - lh / 2); ctx.restore(); }
+        if (full > 0) cgLogo(cx, cy, this.lgh, full); }
+      for (let i = 0; i < 26; i++) { const q = a - i * .045; ctx.fillStyle = `rgba(60,255,140,${.32 * (1 - i / 26)})`; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, q - .046, q); ctx.closePath(); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(160,255,200,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();
+      if (full < .9) this.bl.forEach(b => { const q = b.a - Math.PI / 2, bh = ((a - q) % TAU + TAU) % TAU, k = 1 - bh / (TAU * .7); if (k <= 0 || T * sp < b.a) return; const x = cx + Math.cos(q) * R * b.d * 1.05, y = cy + Math.sin(q) * R * b.d * 1.05; ctx.fillStyle = `rgba(160,255,200,${k})`; ctx.beginPath(); ctx.arc(x, y, u * .45, 0, TAU); ctx.fill(); ctx.globalAlpha = k * .8; T2(b.id, x + u, y - u * .8, u * .75, '#9cffc4', 700, 'left', MONO); ctx.globalAlpha = 1; });
+      T2('VARREDURA · SETOR GO-62', W * .09, H * .07, u * .95, 'rgba(120,255,170,.75)', 700, 'left', MONO); T2(`AZIMUTE ${String(Math.floor(((a + Math.PI / 2) * 180 / Math.PI) % 360)).padStart(3, '0')}°`, W * .96, H * .07, u * .95, 'rgba(120,255,170,.75)', 700, 'right', MONO);
+      if (T > 9) { const s = 'ALVO IDENTIFICADO: CYBERGAECO', n = Math.floor((T - 9) * 22); T2(s.slice(0, n), W / 2, H * .94, u * 1.3, '#b6ffd2', 800, 'center', MONO); }
+    } };
+
+  const logoNeon = { id: 'logoneon', name: 'logo · letreiro neon', el: $('[data-scene=logoneon]'),
+    setup() { const r = seedR(77); this.wall = xCan(W, H, (g, w, h) => { g.fillStyle = '#2a1414'; g.fillRect(0, 0, w, h); const bh = Math.max(14, h / 26), bw = bh * 2.6; for (let y = 0, row = 0; y < h; y += bh, row++) for (let x = (row % 2) * -bw / 2; x < w; x += bw) { const v = 32 + r() * 22; g.fillStyle = `rgb(${v + 18},${v * .55},${v * .5})`; g.fillRect(x + 2, y + 2, bw - 4, bh - 4); }
+        const vg = g.createRadialGradient(w / 2, h / 2, h * .2, w / 2, h / 2, w * .75); vg.addColorStop(0, 'rgba(0,0,0,.1)'); vg.addColorStop(1, 'rgba(0,0,0,.8)'); g.fillStyle = vg; g.fillRect(0, 0, w, h); }); this.sig = null; },
+    mk() { if (!xLogoOk()) return; const lh = H * .56, lw = lh * CGL.naturalWidth / CGL.naturalHeight, pad = 40;
+      const sil = xCan(lw, lh, (g, w, h) => g.drawImage(CGL, 0, 0, w, h)), out = xCan(lw, lh, (g, w, h) => { const o = Math.max(2, lh / 160); [[o, 0], [-o, 0], [0, o], [0, -o], [o, o], [-o, -o], [o, -o], [-o, o]].forEach(([dx, dy]) => g.drawImage(sil, dx, dy)); g.globalCompositeOperation = 'destination-out'; g.drawImage(sil, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#ffe9a8'; g.fillRect(0, 0, w, h); });
+      this.sig = xCan(lw + pad * 2, lh + pad * 2, (g) => { g.shadowColor = '#ffb32e'; for (const b of [26, 12, 4]) { g.shadowBlur = b; g.drawImage(out, pad, pad); } g.shadowBlur = 0; g.globalAlpha = .18; g.drawImage(sil, pad, pad); });
+      const fs = H * .1; this.txt = xCan(W * .8, fs * 1.8, (g, w, h) => { g.font = `italic 700 ${fs}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#3dfcff'; for (const b of [28, 12, 4]) { g.shadowBlur = b; g.strokeStyle = '#c9ffff'; g.lineWidth = fs * .06; g.strokeText('CyberGaeco', w / 2, h / 2); } }); },
+    enter() { this.t0 = null; },
+    frame(t) { const T = xT(this, t), u = UU(); if (!this.sig) this.mk(); ctx.drawImage(this.wall, 0, 0);
+      const ign = (s, seed) => { if (T < s) return 0; if (T < s + 1.4) return Math.sin(T * 40 + seed) > .2 ? 1 : .08; return (Math.sin(T * 31 + seed) > .985) ? .25 : 1; }, a1 = ign(.4, 1), a2 = ign(1.6, 3);
+      const glow = ctx.createRadialGradient(W / 2, H * .42, 10, W / 2, H * .42, W * .5); glow.addColorStop(0, `rgba(255,170,60,${.22 * a1})`); glow.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(W / 2, H * .79, 10, W / 2, H * .79, W * .4); g2.addColorStop(0, `rgba(61,252,255,${.18 * a2})`); g2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      if (this.sig) { ctx.globalAlpha = .12 + a1 * .88; ctx.drawImage(this.sig, W / 2 - this.sig.width / 2, H * .38 - this.sig.height / 2); ctx.globalAlpha = .12 + a2 * .88; ctx.drawImage(this.txt, W / 2 - this.txt.width / 2, H * .79 - this.txt.height / 2); ctx.globalAlpha = 1; }
+      ctx.strokeStyle = 'rgba(30,30,30,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W * .3, 0); ctx.lineTo(W * .36, H * .12); ctx.moveTo(W * .7, 0); ctx.lineTo(W * .64, H * .12); ctx.stroke();
+    } };
+
+  const logoMoeda = { id: 'logomoeda', name: 'logo · medalha de ouro', el: $('[data-scene=logomoeda]'),
+    setup() { this.face = null; const r = seedR(5); this.sp = Array.from({ length: 26 }, () => ({ a: r() * TAU, d: .9 + r() * .5, s: r() * TAU })); },
+    mk() { if (!xLogoOk()) return; const R = Math.min(W, H) * .32, S = R * 2; this.R = R;
+      this.face = xCan(S, S, (g) => { const gr = g.createRadialGradient(R * .7, R * .6, R * .1, R, R, R); gr.addColorStop(0, '#fff3c0'); gr.addColorStop(.45, '#e9b949'); gr.addColorStop(1, '#8a5a12'); g.fillStyle = gr; g.beginPath(); g.arc(R, R, R, 0, TAU); g.fill();
+        g.strokeStyle = 'rgba(90,55,10,.6)'; g.lineWidth = R * .03; g.beginPath(); g.arc(R, R, R * .97, 0, TAU); g.stroke(); for (let i = 0; i < 120; i++) { const q = i / 120 * TAU; g.beginPath(); g.moveTo(R + Math.cos(q) * R * .94, R + Math.sin(q) * R * .94); g.lineTo(R + Math.cos(q) * R * .99, R + Math.sin(q) * R * .99); g.stroke(); }
+        g.lineWidth = R * .012; g.beginPath(); g.arc(R, R, R * .78, 0, TAU); g.stroke();
+        const txt = 'CYBERGAECO · MINISTÉRIO PÚBLICO DE GOIÁS · ', fs = R * .085; g.font = `800 ${fs}px ${SANS}`; g.fillStyle = 'rgba(90,55,10,.85)'; g.textAlign = 'center'; g.textBaseline = 'middle'; const step = TAU / txt.length; for (let i = 0; i < txt.length; i++) { const q = -Math.PI / 2 + i * step; g.save(); g.translate(R + Math.cos(q) * R * .86, R + Math.sin(q) * R * .86); g.rotate(q + Math.PI / 2); g.fillText(txt[i], 0, 0); g.restore(); }
+        const lh = R * 1.22, lw = lh * CGL.naturalWidth / CGL.naturalHeight, em = xCan(lw, lh, (q, w, h) => { q.drawImage(CGL, 0, 0, w, h); q.globalCompositeOperation = 'source-atop'; const gg = q.createLinearGradient(0, 0, w, h); gg.addColorStop(0, '#fff1b8'); gg.addColorStop(1, '#a8741c'); q.fillStyle = gg; q.fillRect(0, 0, w, h); });
+        const ix = R - lw / 2, iy = R - lh / 2; g.globalAlpha = .7; g.filter = 'brightness(0.25)'; g.drawImage(em, ix + R * .02, iy + R * .025); g.filter = 'none'; g.globalAlpha = 1; g.drawImage(em, ix - R * .006, iy - R * .006); g.globalAlpha = .92; g.drawImage(CGL, ix, iy, lw, lh); g.globalAlpha = 1; }); },
+    enter() { this.t0 = null; },
+    frame(t) { const T = xT(this, t), u = UU(); xBg('#0b0614', '#1d1208'); if (!this.face) { this.mk(); if (!this.face) return; }
+      const R = this.R, cx = W / 2, cy = H * .42, ang = T * 1.1, sx = Math.cos(ang), th = R * .09, side = Math.sin(ang) >= 0 ? 1 : -1, ws = Math.max(.02, Math.abs(sx));
+      const sp = ctx.createRadialGradient(cx, cy, R * .3, cx, cy, R * 2); sp.addColorStop(0, 'rgba(255,200,90,.18)'); sp.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = sp; ctx.fillRect(0, 0, W, H);
+      // reflexo no chão
+      ctx.save(); ctx.globalAlpha = .18; ctx.translate(cx, cy + R * 2.05); ctx.scale(ws, -.42); ctx.drawImage(this.face, -R, -R); ctx.restore();
+      // espessura da borda
+      for (let i = 6; i >= 1; i--) { ctx.save(); ctx.translate(cx + side * (1 - ws) * th * i / 6, cy); ctx.scale(ws, 1); ctx.fillStyle = i % 2 ? '#7a4d10' : '#9a6a1c'; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill(); ctx.restore(); }
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(ws, 1); ctx.drawImage(this.face, -R, -R);
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip(); const bx = (((ang * .5) % 1 + 1) % 1) * R * 4 - R * 2, gs = ctx.createLinearGradient(bx - R * .3, -R, bx + R * .3, R); gs.addColorStop(0, 'rgba(255,255,255,0)'); gs.addColorStop(.5, 'rgba(255,255,255,.3)'); gs.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gs; ctx.globalCompositeOperation = 'lighter'; ctx.fillRect(-R, -R, R * 2, R * 2); ctx.restore(); ctx.globalCompositeOperation = 'source-over';
+      this.sp.forEach(p => { const k = Math.max(0, Math.sin(T * 2.2 + p.s)); if (k < .6) return; const x = cx + Math.cos(p.a) * R * p.d * 1.3, y = cy + Math.sin(p.a) * R * p.d, s = u * (k - .6) * 2.2; ctx.fillStyle = '#fff4c8'; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s * .25, y - s * .25); ctx.lineTo(x + s, y); ctx.lineTo(x + s * .25, y + s * .25); ctx.lineTo(x, y + s); ctx.lineTo(x - s * .25, y + s * .25); ctx.lineTo(x - s, y); ctx.lineTo(x - s * .25, y - s * .25); ctx.closePath(); ctx.fill(); });
+      T2('CYBERGAECO', cx, H * .84, u * 2.2, '#ffd36b', 400, 'center', SERIF);
+    } };
+
   /* ---------- clima em Goiânia (Open-Meteo, grátis e sem chave) ---------- */
   const CL_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-16.6869&longitude=-49.2648&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=6';
   const CL_DESC = c => c === 0 ? 'Céu limpo' : c === 1 ? 'Predomínio de sol' : c === 2 ? 'Parcialmente nublado' : c === 3 ? 'Nublado' : c === 45 || c === 48 ? 'Neblina' : c >= 51 && c <= 57 ? 'Garoa' : c === 61 ? 'Chuva fraca' : c === 63 ? 'Chuva moderada' : c === 65 ? 'Chuva forte' : c >= 66 && c <= 67 ? 'Chuva congelante' : c >= 71 && c <= 77 ? 'Neve' : c === 80 ? 'Pancadas fracas' : c === 81 ? 'Pancadas de chuva' : c === 82 ? 'Pancadas fortes' : c >= 95 ? 'Trovoadas' : '—';
@@ -12784,8 +13013,8 @@ function H_medalha() {
   const GAECO_OPS = ["Impostura", "Snotra", "Penalidade Máxima", "Escola Régia III", "Penalidade Máxima II", "Sintonia Goiás", "Consilium", "Anúbis", "Houdini S/A", "Mão Invisível", "Família", "Perséfone", "Grilhões", "Engenho", "Sintonia do Crime", "Honoris Criminis", "Irmandade do Crime", "Aborto.com", "Rei do Gado", "Darkholme", "Insider", "Mensageiro", "White Book", "Cabala", "Desafino", "Ephedra", "Sintonia do Entorno", "Escola de Papel", "Abstersio", "Poltergeist", "Regra Três", "Carbono Oculto", "Anjo da Guarda", "Laço Oculto", "Logout", "Vigília", "Cifra Vermelha", "Reset", "Rasante", "Tarja Preta", "Convergência Nacional", "Anjo da Guarda II", "Safra Oculta", "Anjo da Guarda III", "Sucata 0 km", "Sem Recreio", "Legado", "Strike Back", "Firewall", "Darkholme II"];
   const gaecofotos = atuMk('gaecofotos', 'atuação GAECO', GAECO_F, GAECO_OPS, [[50, '', 'operações', 'de 2023 a 2026'], [591, '', 'mandados de busca', 'operações e apoios'], [223, '', 'prisões', 'operações e apoios'], [520.6, '', 'R$ mi bloqueados', 'em 12 operações'], [324, '', 'registros na imprensa', 'sobre as operações'], [171, '', 'notícias no portal', 'do MPGO'], ], { bg: 'g' });
   frentes.fotos = ["as/becf002fee98.webp", "as/89849001e150.webp", "as/31e8b93e6cc0.webp"];
-  const ALL = [binaria, espiral, guirlanda, radar, terminal, rede, chuva, globo, lareira, decripta, hashScn, tunel, circuito, holo, atena, sged, tor, consulta, logoHolo, logoCodigo, logoLuzes, inst, medi, ops, coordenadora, contagem, retro, phishing, senha, golpe, particulas, lareira2, soc, virada, floco, estrela, desejos, warp, consulta2, teclado, aurora, fabricio, terminal2, consulta3, presentes, globoneve, fogos, treno, bolas, boneco, pisca, raspa, caca, pegue, memoria, rena, velha, quiz, sinos, palavras, puzzle, difs, labirinto, corrida, carlos, memlogos, memequipe, empilha, cofre, cifra, quizpp, campo, detetive, lig4, muro, pixel, reacoes, naval, tempo, reflexo, g2048, basquete, tubos, corte, intruso, explode, penalti, peso, zoom, revela, realia, linha, onde, detalhe, preco, pacote, corre, lado, heli, pula, pinball, tetris, cobra, carro, tanque, tijolos, invasores, asteroides, comecome, atravessa, estilingue, boliche, arco, tower, airhockey, plataforma, moto, patos, duelo, estrada, missil, cores, disputa, labir, mina, andaime, sinuca, combina, esqd, rampa, pin3d, arvore, estrelas, amados, escava, milhao, obrigado, forca, recordes, podio, atuacao, gaecofotos, gaeconum, gaeco15, gaeco2026, frentes, medibr, medinovo, desafio, enquete, hoje, aniver, convite, avisos, galeria, clima, novorec];
-  const CANVAS = new Set(['atuacao', 'gaecofotos', 'gaeconum', 'gaeco15', 'gaeco2026', 'frentes', 'medibr', 'medinovo', 'podio', 'clima', 'novorec', 'avisos', 'galeria', 'logoholo', 'logocodigo', 'logoluzes', 'binaria', 'espiral', 'guirlanda', 'radar', 'rede', 'chuva', 'globo', 'lareira', 'decripta', 'hash', 'circuito', 'atena', 'sged', 'tor', 'consulta', 'contagem', 'particulas', 'lareira2', 'soc', 'virada', 'floco', 'estrela', 'desejos', 'warp', 'teclado', 'aurora', 'presentes', 'globoneve', 'fogos', 'treno', 'bolas', 'boneco', 'pisca', 'raspa', 'caca', 'pegue', 'memoria', 'rena', 'velha', 'quiz', 'sinos', 'palavras', 'puzzle', 'difs', 'labirinto', 'corrida', 'memlogos', 'memequipe', 'empilha', 'cofre', 'cifra', 'quizpp', 'campo', 'detetive', 'lig4', 'muro', 'pixel', 'reacoes', 'naval', 'tempo', 'reflexo', 'd2048', 'basquete', 'tubos', 'corte', 'intruso', 'explode', 'penalti', 'peso', 'zoom', 'revela', 'realia', 'linha', 'onde', 'detalhe', 'preco', 'pacote', 'corre', 'lado', 'heli', 'pula', 'pinball', 'tetris', 'cobra', 'carro', 'tanque', 'tijolos', 'invasores', 'asteroides', 'comecome', 'atravessa', 'estilingue', 'boliche', 'arco', 'tower', 'airhockey', 'plataforma', 'moto', 'patos', 'duelo', 'estrada', 'missil', 'cores', 'disputa', 'bomba', 'mina', 'andaime', 'sinuca', 'combina', 'esqd', 'rampa', 'pin3d', 'arvore', 'estrelas', 'amados', 'escava', 'milhao', 'obrigado', 'forca', 'recordes', 'desafio', 'enquete', 'hoje', 'aniver', 'convite']);
+  const ALL = [binaria, espiral, guirlanda, radar, terminal, rede, chuva, globo, lareira, decripta, hashScn, tunel, circuito, holo, atena, sged, tor, consulta, logoHolo, logoCodigo, logoLuzes, inst, medi, ops, coordenadora, contagem, retro, phishing, senha, golpe, particulas, lareira2, soc, virada, floco, estrela, desejos, warp, consulta2, teclado, aurora, fabricio, terminal2, consulta3, presentes, globoneve, fogos, treno, bolas, boneco, pisca, raspa, caca, pegue, memoria, rena, velha, quiz, sinos, palavras, puzzle, difs, labirinto, corrida, carlos, memlogos, memequipe, empilha, cofre, cifra, quizpp, campo, detetive, lig4, muro, pixel, reacoes, naval, tempo, reflexo, g2048, basquete, tubos, corte, intruso, explode, penalti, peso, zoom, revela, realia, linha, onde, detalhe, preco, pacote, corre, lado, heli, pula, pinball, tetris, cobra, carro, tanque, tijolos, invasores, asteroides, comecome, atravessa, estilingue, boliche, arco, tower, airhockey, plataforma, moto, patos, duelo, estrada, missil, cores, disputa, labir, mina, andaime, sinuca, combina, esqd, rampa, pin3d, arvore, estrelas, amados, escava, milhao, obrigado, forca, recordes, podio, atuacao, gaecofotos, gaeconum, gaeco15, gaeco2026, frentes, medibr, medinovo, desafio, enquete, hoje, aniver, convite, avisos, galeria, clima, novorec, contaNatal, historia, cidade, logoPart, logoRadar, logoNeon, logoMoeda];
+  const CANVAS = new Set(['contanatal', 'historia', 'cidade', 'logopart', 'logoradar', 'logoneon', 'logomoeda', 'atuacao', 'gaecofotos', 'gaeconum', 'gaeco15', 'gaeco2026', 'frentes', 'medibr', 'medinovo', 'podio', 'clima', 'novorec', 'avisos', 'galeria', 'logoholo', 'logocodigo', 'logoluzes', 'binaria', 'espiral', 'guirlanda', 'radar', 'rede', 'chuva', 'globo', 'lareira', 'decripta', 'hash', 'circuito', 'atena', 'sged', 'tor', 'consulta', 'contagem', 'particulas', 'lareira2', 'soc', 'virada', 'floco', 'estrela', 'desejos', 'warp', 'teclado', 'aurora', 'presentes', 'globoneve', 'fogos', 'treno', 'bolas', 'boneco', 'pisca', 'raspa', 'caca', 'pegue', 'memoria', 'rena', 'velha', 'quiz', 'sinos', 'palavras', 'puzzle', 'difs', 'labirinto', 'corrida', 'memlogos', 'memequipe', 'empilha', 'cofre', 'cifra', 'quizpp', 'campo', 'detetive', 'lig4', 'muro', 'pixel', 'reacoes', 'naval', 'tempo', 'reflexo', 'd2048', 'basquete', 'tubos', 'corte', 'intruso', 'explode', 'penalti', 'peso', 'zoom', 'revela', 'realia', 'linha', 'onde', 'detalhe', 'preco', 'pacote', 'corre', 'lado', 'heli', 'pula', 'pinball', 'tetris', 'cobra', 'carro', 'tanque', 'tijolos', 'invasores', 'asteroides', 'comecome', 'atravessa', 'estilingue', 'boliche', 'arco', 'tower', 'airhockey', 'plataforma', 'moto', 'patos', 'duelo', 'estrada', 'missil', 'cores', 'disputa', 'bomba', 'mina', 'andaime', 'sinuca', 'combina', 'esqd', 'rampa', 'pin3d', 'arvore', 'estrelas', 'amados', 'escava', 'milhao', 'obrigado', 'forca', 'recordes', 'desafio', 'enquete', 'hoje', 'aniver', 'convite']);
   ALL.forEach(s => { s.cam = s.el.querySelector('.cam'); s.canvas = CANVAS.has(s.id); });
 
   /* ---------- jogos: botão "Iniciar jogo" e espera de até 2 min sem toque ---------- */
@@ -12865,6 +13094,14 @@ function H_medalha() {
   window.__gameHold = () => !!(cur && ((cur._gs && cur._gs.on && (performance.now() - cur._gs.last < GAME_IDLE || (window.__NE && window.__NE.on))) || (cur.holding && cur.holding())));
   window.__INTER_IDS = new Set(['muro', 'reacoes', 'enquete', 'arvore', 'estrelas', 'milhao']);
   window.__mergeOrd = (orig, saved) => { const set = new Set(orig), r = (saved || []).filter((id, i, a) => set.has(id) && a.indexOf(id) === i); orig.forEach((id, i) => { if (r.includes(id)) return; const prev = orig.slice(0, i).reverse().find(x => r.includes(x)); r.splice(prev ? r.indexOf(prev) + 1 : 0, 0, id); }); return r; };
+  // rodízio semanal: slides em grupos A, B e C; a cada semana (troca na segunda) só o grupo da vez entra na rotação. 'F' ou sem grupo = sempre.
+  window.__RODDEF = { logoluzes: 'A', logopart: 'A', binaria: 'A', pisca: 'A', guirlanda: 'A', globoneve: 'A', chuva: 'A', senha: 'A', hash: 'A', teclado: 'A',
+    logoholo: 'B', logoradar: 'B', warp: 'B', decripta: 'B', floco: 'B', particulas: 'B', espiral: 'B', phishing: 'B', golpe: 'B',
+    logocodigo: 'C', logoneon: 'C', logomoeda: 'C', terminal2: 'C', estrela: 'C', presentes: 'C', consulta3: 'C' };
+  window.__rodW = () => 'ABC'[(((Math.floor((Date.now() - new Date(2026, 0, 5).getTime()) / 6048e5)) % 3) + 3) % 3];
+  window.__rod = { on: true, g: Object.assign({}, window.__RODDEF) };
+  try { const R = ((JSON.parse(localStorage.getItem('cgConteudo') || 'null') || {}).sl || {}).rod; if (R) { if (R.on === false) window.__rod.on = false; Object.assign(window.__rod.g, R.g || {}); } } catch (e) {}
+  const rodOff = id => { const R = window.__rod; if (!R.on) return false; const g = R.g[id]; return !!g && g !== 'F' && g !== window.__rodW(); };
   window.__CENAS_ALL = CONFIG.cenas.slice(); window.__SCN = ALL.map(s => ({ id: s.id, name: s.name }));
   (() => { try { const S = (JSON.parse(localStorage.getItem('cgConteudo') || 'null') || {}).sl; window.__slBoot = JSON.stringify(S || null); if (!S) return;
     if (S.ord && S.ord.length) CONFIG.cenas = window.__mergeOrd(CONFIG.cenas, S.ord);
@@ -13142,7 +13379,7 @@ function H_medalha() {
   }
   // verificação do tempo independente da animação: não "trava" a troca
   const isGameS = s => !!(s && window.__GAME_IDS && window.__GAME_IDS.has(s.id));
-  const inVitrine = s => s && !isGameS(s) && s.id !== 'convite' && s.id !== 'desafio' && s.id !== 'novorec' && (su(s), !(s.skip && s.skip()));
+  const inVitrine = s => s && !isGameS(s) && s.id !== 'convite' && s.id !== 'desafio' && s.id !== 'novorec' && !rodOff(s.id) && (su(s), !(s.skip && s.skip()));
   let vitIdx = 0, sinceInv = 0, sinceDes = 0;
   function vitNext(dir) { let i = vitIdx; for (let k = 0; k < order.length; k++) { i = (i + dir + order.length) % order.length; if (inVitrine(order[i])) return i; } return (idx + dir + order.length) % order.length; }
   function step(dir) {
@@ -13425,11 +13662,13 @@ function H_medalha() {
       let slFilt = 'all';
       const slBuild = (S) => { S = S || {}; const L = $('#sl-l'); L.innerHTML = ''; const ord = window.__mergeOrd(ORIG, S.ord || []).filter(id => id !== 'convite'), off = new Set(S.off || []), dur = S.dur || {}, TH = (typeof THUMBS !== 'undefined' && THUMBS) || window.__THUMBS || {};
         ord.forEach(id => { const r = document.createElement('div'), kd = kind(id); r.className = 'slr' + (off.has(id) ? ' off' : ''); r.dataset.id = id; r.dataset.k = kd;
-          r.innerHTML = `<input type="checkbox" ${off.has(id) ? '' : 'checked'}>${TH[id] ? `<img src="${TH[id]}" loading="lazy">` : '<img>'}<div class="nm2">${esc(nomeBonito(id))}<small>${kd}</small></div>` + (kd === 'jogo' ? '<span class="sd"></span>' : `<input class="sd" type="number" min="5" max="300" placeholder="${(CONFIG.duracaoEspecial[id] || CONFIG.segundosPorCena)}" value="${dur[id] || ''}">`) + '<button type="button" class="up">↑</button><button type="button" class="dn">↓</button>';
+          r.innerHTML = `<input type="checkbox" ${off.has(id) ? '' : 'checked'}>${TH[id] ? `<img src="${TH[id]}" loading="lazy">` : '<img>'}<div class="nm2">${esc(nomeBonito(id))}<small>${kd}</small></div>` + (kd === 'jogo' ? '<span class="sd"></span>' : `<input class="sd" type="number" min="5" max="300" placeholder="${(CONFIG.duracaoEspecial[id] || CONFIG.segundosPorCena)}" value="${dur[id] || ''}">`) + `<button type="button" class="rg" title="grupo do rodízio"></button>` + '<button type="button" class="up">↑</button><button type="button" class="dn">↓</button>';
+          { const rg = r.querySelector('.rg'), RG = Object.assign({}, window.__RODDEF, (S.rod && S.rod.g) || {}), setG = g => { r.dataset.rg = g; rg.textContent = g === 'F' ? 'sempre' : 'grupo ' + g; rg.className = 'rg g-' + g; }; setG(RG[id] || 'F'); rg.onclick = () => setG({ F: 'A', A: 'B', B: 'C', C: 'F' }[r.dataset.rg] || 'F'); }
           r.querySelector('input[type=checkbox]').onchange = e => r.classList.toggle('off', !e.target.checked);
           r.querySelector('.up').onclick = () => { const p = r.previousElementSibling; if (p) L.insertBefore(r, p); };
           r.querySelector('.dn').onclick = () => { const nx = r.nextElementSibling; if (nx) L.insertBefore(nx, r); };
           L.appendChild(r); });
+        $('#sl-rod').checked = !(S.rod && S.rod.on === false); $('#sl-rod-i').textContent = `Esta semana está no ar o grupo ${window.__rodW()} (os slides marcados "sempre" passam toda semana). Toque no botão de grupo de cada slide para mudar.`;
         slApply(); };
       const slApply = () => { const q = ($('#sl-q').value || '').toLowerCase(); $('#sl-l').querySelectorAll('.slr').forEach(r => { const okF = slFilt === 'all' || (slFilt === 'off' ? r.classList.contains('off') : r.dataset.k === slFilt); r.hidden = !(okF && (!q || r.textContent.toLowerCase().includes(q))); }); };
       $('#sl-q').oninput = slApply; $('#sl-f').querySelectorAll('button').forEach(b => b.onclick = () => { slFilt = b.dataset.f; $('#sl-f').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); slApply(); });
@@ -13437,7 +13676,7 @@ function H_medalha() {
       const slRead = () => { const rows = [...$('#sl-l').querySelectorAll('.slr')], ord = rows.map(r => r.dataset.id), off = rows.filter(r => !r.querySelector('input[type=checkbox]').checked).map(r => r.dataset.id), dur = {};
         rows.forEach(r => { const v = +((r.querySelector('input.sd') || {}).value || 0); if (v >= 5 && v <= 300) dur[r.dataset.id] = v; });
         const conv = ORIG.indexOf('convite'); if (conv >= 0) ord.splice(Math.min(conv, ord.length), 0, 'convite');
-        const pad = +$('#sl-pad').value, S = {}; if (JSON.stringify(ord.filter(i => i !== 'convite')) !== JSON.stringify(ORIG.filter(i => i !== 'convite'))) S.ord = ord; if (off.length) S.off = off; if (Object.keys(dur).length) S.dur = dur; if (pad >= 5 && pad <= 120) S.padrao = pad; return Object.keys(S).length ? S : null; };
+        const pad = +$('#sl-pad').value, S = {}; { const on = $('#sl-rod').checked, g = {}; rows.forEach(r => { const v = r.dataset.rg || 'F'; if ((window.__RODDEF[r.dataset.id] || 'F') !== v) g[r.dataset.id] = v; }); if (!on || Object.keys(g).length) S.rod = { on, g }; } if (JSON.stringify(ord.filter(i => i !== 'convite')) !== JSON.stringify(ORIG.filter(i => i !== 'convite'))) S.ord = ord; if (off.length) S.off = off; if (Object.keys(dur).length) S.dur = dur; if (pad >= 5 && pad <= 120) S.padrao = pad; return Object.keys(S).length ? S : null; };
       // avisos em tela cheia
       const avRow = (a = {}) => { const c = document.createElement('div'); c.className = 'avc'; c._f = a.foto ? [a.foto] : [];
         c.innerHTML = '<div class="row"><input class="nm at" maxlength="80" placeholder="Título do aviso"><button class="x" type="button">✕</button></div><textarea class="ax" maxlength="320" placeholder="Texto (opcional)"></textarea><div class="dts"><div><label>de</label><input type="date" class="ai"></div><div><label>até</label><input type="date" class="af"></div></div><div class="fts"></div>';
@@ -13644,7 +13883,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1796830664';
+window.__VER = '1796833215';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
