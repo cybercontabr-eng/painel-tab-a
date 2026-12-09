@@ -13252,9 +13252,7 @@ function H_medalha() {
   window.__INTER_IDS = new Set(['muro', 'reacoes', 'enquete', 'arvore', 'estrelas', 'milhao']);
   window.__mergeOrd = (orig, saved) => { const set = new Set(orig), r = (saved || []).filter((id, i, a) => set.has(id) && a.indexOf(id) === i); orig.forEach((id, i) => { if (r.includes(id)) return; const prev = orig.slice(0, i).reverse().find(x => r.includes(x)); r.splice(prev ? r.indexOf(prev) + 1 : 0, 0, id); }); return r; };
   // rodízio semanal: slides em grupos A, B e C; a cada semana (troca na segunda) só o grupo da vez entra na rotação. 'F' ou sem grupo = sempre.
-  window.__RODDEF = { logoluzes: 'A', logopart: 'A', logofogos: 'A', logodossie: 'A', logodigital: 'B', logo3d: 'B', logocircuito: 'C', binaria: 'A', pisca: 'A', guirlanda: 'A', globoneve: 'A', chuva: 'A', senha: 'A', hash: 'A', teclado: 'A',
-    logoholo: 'B', logoradar: 'B', warp: 'B', decripta: 'B', floco: 'B', particulas: 'B', espiral: 'B', phishing: 'B', golpe: 'B',
-    logocodigo: 'C', logoneon: 'C', logomoeda: 'C', terminal2: 'C', estrela: 'C', presentes: 'C', consulta3: 'C' };
+  window.__RODDEF = { binaria: 'A', pisca: 'A', guirlanda: 'A', globoneve: 'A', chuva: 'A', senha: 'A', hash: 'A', teclado: 'A', warp: 'B', decripta: 'B', floco: 'B', particulas: 'B', espiral: 'B', phishing: 'B', golpe: 'B', terminal2: 'C', estrela: 'C', presentes: 'C', consulta3: 'C' };
   window.__rodW = () => 'ABC'[(((Math.floor((Date.now() - new Date(2026, 0, 5).getTime()) / 6048e5)) % 3) + 3) % 3];
   window.__rod = { on: true, g: Object.assign({}, window.__RODDEF) };
   try { const R = ((JSON.parse(localStorage.getItem('cgConteudo') || 'null') || {}).sl || {}).rod; if (R) { if (R.on === false) window.__rod.on = false; Object.assign(window.__rod.g, R.g || {}); } } catch (e) {}
@@ -14040,7 +14038,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1796833666';
+window.__VER = '1796834080';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
