@@ -13623,18 +13623,28 @@ function H_medalha() {
 </script>
 <script>
 /* app instalável + atualização automática de madrugada */
-// baixa as fotos dos jogos para funcionarem sem internet e abrirem na hora (pausa enquanto um jogo de foto está aberto, a não ser no modo "agora")
-(() => { const FOTO = /^(realia|linha|onde|detalhe|preco|peso|intruso)$/; let tries = 0, run = 0, now = 0; window.__warm = { left: null, total: null };
-  const show = () => { const el = document.getElementById('wm-st'); if (!el) return; const w = window.__warm; el.textContent = w.left == null ? (navigator.serviceWorker && navigator.serviceWorker.controller ? 'verificando…' : 'o modo sem internet ainda não está ativo neste aparelho (abra o painel de novo com internet)') : w.left === 0 ? `✅ Todas as ${w.total} fotos estão guardadas neste aparelho.` : `⏳ ${w.total - w.left} de ${w.total} fotos guardadas (${Math.floor((w.total - w.left) / w.total * 100)}%)` + (now ? ' · baixando agora…' : ''); };
-  const warm = () => { if (run) return; const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw || !navigator.onLine) { show(); return setTimeout(warm, 30000); }
-    const on = document.querySelector('.scene.on'), sc = on && on.dataset.scene; if (!now && sc && FOTO.test(sc)) return setTimeout(warm, 15000);
-    const ch = new MessageChannel(); let got = 0; run = 1; ch.port1.onmessage = e => { got = 1; run = 0; const d = e.data || {}; const st = window.__warm.left === d.left ? (window.__wst = (window.__wst || 0) + 1) : (window.__wst = 0); window.__warm = { left: d.left, total: d.total }; if (!d.left || st >= 3) now = 0; show(); if (d.left > 0) setTimeout(warm, st >= 3 ? 300000 : now ? 50 : 700); else setTimeout(warm, 600000); };
-    setTimeout(() => { if (!got) { run = 0; if (++tries < 60) warm(); } }, 60000);
-    try { sw.postMessage({ t: 'warm', n: now ? 40 : 24, k: now ? 6 : 4 }, [ch.port2]); } catch (e) { run = 0; } };
-  window.__warmNow = () => { now = 1; show(); warm(); }; window.__warmShow = show;
+// baixa as fotos dos jogos para funcionarem sem internet e abrirem na hora.
+// A própria página pede as fotos que faltam (o service worker guarda cada uma ao passar), 3 por vez, com novas tentativas.
+(() => { const FOTO = /^(realia|linha|onde|detalhe|preco|peso|intruso)$/; let run = 0, now = 0, list = null, cname = null; window.__warm = { left: null, total: null, err: 0 };
+  const show = () => { const el = document.getElementById('wm-st'); if (!el) return; const w = window.__warm; el.textContent = w.left == null ? (navigator.serviceWorker && navigator.serviceWorker.controller ? 'verificando…' : 'o modo sem internet ainda não está ativo neste aparelho (abra o painel de novo com internet)') : w.left === 0 ? `✅ Todas as ${w.total} fotos estão guardadas neste aparelho.` : `⏳ ${w.total - w.left} de ${w.total} fotos guardadas (${Math.floor((w.total - w.left) / w.total * 100)}%)` + (run ? ' · baixando…' : '') + (w.err ? ` · ${w.err} falharam, tentando de novo` : ''); };
+  const ask = (msg) => new Promise(ok => { const sw = navigator.serviceWorker && navigator.serviceWorker.controller; if (!sw) return ok(null); const ch = new MessageChannel(); const t = setTimeout(() => ok(null), 15000); ch.port1.onmessage = e => { clearTimeout(t); ok(e.data); }; try { sw.postMessage(msg, [ch.port2]); } catch (e) { ok(null); } });
+  const missing = async () => { const c = await caches.open(cname), have = new Set((await c.keys()).map(r => new URL(r.url).pathname)), base = new URL('.', location.href); return list.filter(u => !have.has(new URL(u, base).pathname)).sort((x, y) => (y.includes('/fz/') ? 1 : 0) - (x.includes('/fz/') ? 1 : 0)); };
+  const warm = async () => { if (run) return; if (!navigator.onLine) { show(); return setTimeout(warm, 60000); }
+    if (!list) { const d = await ask({ t: 'list' }); if (!d || !d.list) { show(); return setTimeout(warm, 30000); } list = d.list; cname = d.ci; }
+    run = 1; let miss; try { miss = await missing(); } catch (e) { run = 0; return setTimeout(warm, 30000); }
+    window.__warm = { left: miss.length, total: list.length, err: 0 }; show(); if (!miss.length) { run = 0; return setTimeout(warm, 3600000); }
+    const fails = {}; let i = 0;
+    const worker = async () => { while (i < miss.length) { const on = document.querySelector('.scene.on'), sc = on && on.dataset.scene; if (!now && sc && FOTO.test(sc)) { await new Promise(r => setTimeout(r, 5000)); continue; }
+        const u = miss[i++]; let ok = 0; try { const r = await fetch(u, { cache: 'no-store' }); ok = r.ok; } catch (e) {}
+        if (ok) window.__warm.left--; else { fails[u] = (fails[u] || 0) + 1; window.__warm.err++; await new Promise(r => setTimeout(r, 4000)); }
+        if (i % 10 === 0) show(); if (!now) await new Promise(r => setTimeout(r, 150)); } };
+    await Promise.all([worker(), worker(), worker()]); run = 0; now = 0;
+    try { miss = await missing(); window.__warm = { left: miss.length, total: list.length, err: 0 }; } catch (e) {} show(); setTimeout(warm, window.__warm.left ? 60000 : 3600000); };
+  window.__warmNow = () => { now = 1; show(); if (!run) warm(); }; window.__warmShow = show;
+  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1796422460';
+window.__VER = '1796830664';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
