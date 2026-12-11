@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-10T00:54:15Z",
+ "atualizado": "2026-12-11T03:24:40Z",
  "itens": [
   {
    "t": "CyberGaeco faz buscas após postagem criminosa em rede social",
@@ -11,12 +11,30 @@
    "img": ""
   },
   {
+   "t": "MPGO recomenda suspensão de operação voltada à população em situação de rua em Formosa",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPLXpTSkNyeFREblVPZWRnN0hfRmwxZkl3Vnp5czhBUUtqcHdfNDhSVkg1UUduZjdYUV84MHFtb0FQc3VkVTNheFFhTHVaUWhQc2x0MjN6ZEFKM190X1FYS3NteGhIZGVXVEsteno2MXJydE1Jd094X0ZoZUx3cHozdTNwa0JDdEoxdkdfSEdRVS05WUtPbEZ1aWlLb21mVlVnXzk3U3RMRTBmOVQ5ZHczTEI2SmhLWTh6?oc=5",
+   "sum": "",
+   "d": "2026-12-10",
+   "src": "Foca Lá",
+   "tag": "MPGO",
+   "img": ""
+  },
+  {
    "t": "MPGO barra operação policial para abordagem indiscriminada de pessoas em situação de rua em Formosa",
    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZHByVzNtU2FheUpGLWYxMktaUE9qY3liYjc1ZC15M2VkNXB2X1dWcGhxVDhIWVZDUHdLWnNqMld3Skc1SVN3OHZOdzhYLUljQUppSlVLcTNITnluZmRCa3NSZkc3MjNMZkVpUDkxZV8wOEZsSHJLQVRaa2dycGhyT1RR?oc=5",
    "sum": "",
    "d": "2026-12-08",
    "src": "Tribuna do Planalto",
    "tag": "MPGO",
+   "img": ""
+  },
+  {
+   "t": "Operação da CyberGaeco em parceria com o MPGO desarticula grupo que praticava o \"golpe do número novo\"",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNYmc5R1F4MVVmeXhUdHBUOGhHdHZBUGUzeEVXRjdobWthN0NFaGJ5NE15Y0lLYVZ1QkZ0NGhJbTl5R01MOGNLQ2d3VXZ6ZHptaUpFMDA2ZDM2SDFFQjc1R0NIWDU4bDhsQ09pRW5aYm1JRURnMGtLeTViTS1UdkpMNXdQelRiR0ExWm1yZ2NwWFh3TXE5TmVRbUhld2FwTDltdmF5ZGszOTdxNXE2bTd1bTNneF9aczdJZUkybTlKbm1XWTliVHF3a0dyQ2E0eWpBNzQw?oc=5",
+   "sum": "",
+   "d": "2026-11-18",
+   "src": "Diário de Goiás",
+   "tag": "CYBERGAECO",
    "img": ""
   },
   {
@@ -30,7 +48,7 @@
   },
   {
    "t": "Operação mira grupo de 47 empresas suspeito de fraudar licitações e desviar recursos em Goiás",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNkQ2cDRrejNaYUdzNHl5ZjZlcFVaYl9tdmZRMHU3WmhxMkRlRkM0ZFJZakdweG9BVk03Slh2MDVSb3VhTzFHWTBaNVVoT0pFZlQ4am92WVlFTnZWM29FY1ZYU2hTVTRvaDh2ZndOUDVnSnd0ZXhNTV9JMTlIMEN6VU95TGhMR01nWHVSVDF1bnRWQWczQ1hWOGlWb2dzODdPem1Ja1Aybnl0cExDb2dwZXRBcGxNNWxrUXlSNFhsc2xyaFdfS0RLZHE3Q0UwYXV1TDVN?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNMzhQQzdmZWZIdnRocHRZS0tnekFhYTJHSGFWWVphVWN1YXRST2RQLUVKOWRTNTI5RkFBQ3gtZFRqREtnMFRtZlRqVS1ZOVpuZWFLcm51MzlLZlY3UFYyb2NyekI1Y0gzOGlXRUVsX2w2aml5WVBFVnE3TEk1WHhBaUlhS3ZNdkxhQWlNcTk0WmhnV2dTNWJHVWRRTGlqcFZuVGNHRC0yc3U4TFBvR1RnQ0JOeDlWVXJwQzdVWkNnN2lQRkhVLUZMRmhZOTVYNjh4Y3dUTA?oc=5",
    "sum": "",
    "d": "2026-11-19",
    "src": "GYN Noticias",
@@ -52,24 +70,6 @@
    "sum": "",
    "d": "2026-12-01",
    "src": "Instagram",
-   "tag": "MPGO",
-   "img": ""
-  },
-  {
-   "t": "“Troquei de número”: operação mira golpe de falsos familiares em Goiânia",
-   "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM2hjNkQ0TndHSDA3NGQwVXNsalBTeVgtdExXOTlCTDE0al9ub3pNLW95YVNEMEtEai1uY0JtVzVxLXgxN1F4R3lDNzRqcVZTV05vYmhFV0oxaGJDdEhTc0pKczVwb1JHMDNIMmRBQ3lsYV84T3VYWDlRMTRIQUptZWJPNUp0NVhPOEg3SUxub2lMWTIzQU16bHdzajlLZzhNYmxnYmVUNndRRzZhOGs0bjZjcWdCMktGdjZPLWpEV2xHZ0lybzg4YmRQS05najU2d1JBSmh6Sm1hQUk?oc=5",
-   "sum": "",
-   "d": "2026-11-19",
-   "src": "Enquanto isso em Goias",
-   "tag": "MPGO",
-   "img": ""
-  },
-  {
-   "t": "Operação mira 47 empresas suspeitas de fraudes e aponta R$ 132 milhões em dívidas tributárias em Goiás",
-   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOX3ZpLWk3TEZRWHh2alE5aGs4Q1RmemFBS1ZxMnhKMnlIeEw2TlROUkFJY01TUEdlSlhlNXBaeW43QkpaNVZzaXh1bVBfaEtuMmRONUJsWWhqRWdoeS0tZkk5Yk51Sk50bHFVdDNnM2lrUkJVcXRMdkQ4bkdCSWc5MGRtZTFQby1STzR1RFo0eVZFUnBlbVpMcDg0eVlSTWlkNDNuV3NWOVJYZVNzb254TGxGM2dzSVlSSTVyemk3b2pPdE82NTQ0Vy1JVV9hN1p4cVlUZWx1eFctVXUwRmFHbnY4V0ZDTXViMmZYNEZB?oc=5",
-   "sum": "",
-   "d": "2026-11-19",
-   "src": "Jornal Opção",
    "tag": "MPGO",
    "img": ""
   }
