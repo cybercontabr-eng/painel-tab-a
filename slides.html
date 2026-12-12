@@ -12799,21 +12799,15 @@ function H_medalha() {
 
   /* ---------- raspadinha da sorte (raspar com o dedo) ---------- */
   const RS_SIM = ['🎄', '🎁', '⭐', '🔒', '🍀', '🛡️'];
-  const RS_TXT = {
-    p: ['Vale escolher a música da sala hoje 🎵', 'Vale furar a fila do café ☕', 'Você ganhou o título de Agente do Dia 🏅', 'Vale um elogio da equipe inteira 👏', 'Vale um abraço de Natal 🤗', 'Vale escolher o próximo jogo do painel 🎮', 'Vale ser o primeiro a se servir na confraternização 🍽️', 'Vale um docinho de quem estiver mais perto 🍫'],
-    m: ['Seu 2027 vai ter mais vitórias do que senhas esquecidas ✨', 'Você faz a diferença nesta equipe 💛', 'Que 2027 venha com muitas operações bem-sucedidas 🚀', 'Nenhum phishing vai passar por você em 2027 🛡️', 'A equipe é mais forte com você aqui 🤝', 'Feliz Natal! Que venha um ano leve e seguro 🎄', 'Seu backup vai te salvar quando mais precisar 💾'],
-    d: ['Elogie a pessoa mais perto de você 👏', 'Conte qual foi a melhor coisa do seu 2026 🗣️', 'Faça sua melhor imitação de alarme de antivírus 🚨', 'Indique um filme de hacker para a equipe 🎬', 'Dê um bom-dia animado para a próxima pessoa que entrar 😄', 'Desafie alguém para um jogo no painel 🎮', 'Diga em 5 segundos três golpes de WhatsApp 📱'],
-    t: ['Ative a verificação em duas etapas do WhatsApp hoje 🔐', 'Pix com pressa? Ligue antes de pagar 📞', 'Senha boa é frase longa: "cafe-quente-na-copa-2027" 🔑', 'Link encurtado de desconhecido? Não clique 🚫']
-  };
-  const RS_CAT = { p: ['🎁 PRÊMIO', '#ffd36b'], m: ['💌 MENSAGEM', '#ff9ec4'], d: ['🎯 DESAFIO', '#7fe3ff'], t: ['🔐 DICA DE OURO', '#5dff9b'] };
+  const RS_CAT = { '1': ['🏆 PRÊMIO', '#ffd36b'], '-1': ['💣 QUE AZAR', '#ff9a8a'], '0': ['🎁 BRINDE', '#7fe3ff'] };
   const raspaSorte = {
     id: 'raspasorte', name: 'raspadinha da sorte', el: $('[data-scene=raspasorte]'),
     setup() { this.sp = []; this.bag = {}; },
     lay() { const w = Math.min(W * .74, H * 1.26), h = w * .58, x = (W - w) / 2, y = H * .11, p = w * .04; return { x, y, w, h, rx: x + p, ry: y + h * .2, rw: w - p * 2, rh: h * .74 }; },
-    pick(k) { const b = this.bag[k] || (this.bag[k] = []); if (!b.length) b.push(...RS_TXT[k].map((_, i) => i).sort(() => Math.random() - .5)); return RS_TXT[k][b.pop()]; },
-    novo() { const L = this.L = this.lay(), win = Math.random() < .32, cat = win ? 'p' : ['m', 'm', 'd', 'd', 't'][Math.floor(rnd(0, 5))];
+    pick(v) { const b = this.bag[v] || (this.bag[v] = []); if (!b.length) b.push(...PR_PRE.filter(x => x[3] === v).sort(() => Math.random() - .5)); return b.pop(); },
+    novo() { const L = this.L = this.lay(), win = Math.random() < .32, cat = win ? 1 : (Math.random() < .5 ? -1 : 0);
       let s; if (win) { const a = RS_SIM[Math.floor(rnd(0, RS_SIM.length))]; s = [a, a, a]; } else { do { s = [0, 1, 2].map(() => RS_SIM[Math.floor(rnd(0, RS_SIM.length))]); } while (s[0] === s[1] && s[1] === s[2]); if (Math.random() < .5) s[1] = s[0]; }
-      this.res = { win, cat, s, txt: this.pick(cat) }; this.done = 0; this.cl = 0; this.G = [22, 12]; this.cells = new Uint8Array(22 * 12); this.lp = null; this.auto = 1;
+      this.res = { win, cat, s, it: this.pick(cat), txt: '' }; this.res.txt = this.res.it[1]; this.done = 0; this.cl = 0; this.G = [22, 12]; this.cells = new Uint8Array(22 * 12); this.lp = null; this.auto = 1;
       const c = this.cov = xCan(L.rw, L.rh, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#b9bfcc'); gr.addColorStop(.35, '#f1f3f8'); gr.addColorStop(.6, '#c4c9d6'); gr.addColorStop(1, '#9ca3b4'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
         g.fillStyle = 'rgba(70,80,100,.18)'; for (let i = 0; i < 600; i++) g.fillRect(Math.random() * w, Math.random() * h, 2, 2);
         g.font = `${h * .16}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha = .22; for (let yy = h * .15; yy < h; yy += h * .3) for (let xx = w * .08 + (yy / (h * .3) % 2) * w * .06; xx < w; xx += w * .16) g.fillText(['🍀', '⭐', '🎁'][Math.floor(xx + yy) % 3], xx, yy); g.globalAlpha = 1;
@@ -12846,10 +12840,12 @@ function H_medalha() {
       T2('Nº ' + String(1000 + Math.floor(Math.abs(Math.sin(R.txt.length * 7.3)) * 8999)), L.x + L.w * .95, L.y + L.h * .1, L.h * .04, 'rgba(255,233,168,.7)', 700, 'right', MONO);
       // o que está por baixo
       ctx.fillStyle = '#fff8ea'; rr2(L.rx, L.ry, L.rw, L.rh, u); ctx.fill();
-      R.s.forEach((s, i) => { const x = L.rx + L.rw * (.2 + i * .3), y = L.ry + L.rh * .27, rr = L.rh * .19, pop = this.done ? 1 + .12 * Math.max(0, Math.sin((T - this.done) * 6 - i)) * (R.win ? 1 : 0) : 1;
+      R.s.forEach((s, i) => { const x = L.rx + L.rw * (.2 + i * .3), y = L.ry + L.rh * .2, rr = L.rh * .15, pop = this.done ? 1 + .12 * Math.max(0, Math.sin((T - this.done) * 6 - i)) * (R.win ? 1 : 0) : 1;
         ctx.fillStyle = R.win && this.done ? '#ffe9a8' : '#f3e6cc'; ctx.beginPath(); ctx.arc(x, y, rr, 0, TAU); ctx.fill(); ctx.strokeStyle = '#d9b36a'; ctx.lineWidth = 2; ctx.stroke(); T2(s, x, y + rr * .05, rr * 1.05 * pop, '#000', 400, 'center', 'sans-serif'); });
-      const [cl, cc] = RS_CAT[R.cat]; ctx.fillStyle = cc; rr2(W / 2 - L.rw * .17, L.ry + L.rh * .52, L.rw * .34, L.rh * .11, L.rh * .055); ctx.fill(); T2(cl, W / 2, L.ry + L.rh * .575, L.rh * .06, '#2a1206', 800, 'center', SANS);
-      const fs = L.rh * .075, ln = wrapTxt(R.txt, L.rw * .9, fs, 700, SANS); ln.slice(0, 2).forEach((s, i) => T2(s, W / 2, L.ry + L.rh * (.75 + i * .12) - (ln.length > 1 ? L.rh * .05 : 0), fs, '#3a1a08', 700, 'center', SANS));
+      const [cl, cc] = RS_CAT[R.cat], it = R.it; ctx.fillStyle = cc; rr2(W / 2 - L.rw * .15, L.ry + L.rh * .39, L.rw * .3, L.rh * .1, L.rh * .05); ctx.fill(); T2(cl, W / 2, L.ry + L.rh * .44, L.rh * .055, '#2a1206', 800, 'center', SANS);
+      const tt = it[0] + '  ' + it[1]; T2(tt, W / 2, L.ry + L.rh * .6, njFit(tt, L.rw * .92, L.rh * .095), '#3a1a08', 800, 'center', SANS);
+      T2(it[2], W / 2, L.ry + L.rh * .72, njFit(it[2], L.rw * .9, L.rh * .06), '#6a4a2a', 600, 'center', SANS);
+      if (it[4] && this.done && T - this.done > 1.6) { const k = xEase((T - this.done - 1.6) / .5), fp = '* ' + it[4]; ctx.globalAlpha = k; T2(fp, W / 2, L.ry + L.rh * .87, njFit(fp, L.rw * .9, L.rh * .058), '#c1121f', 700, 'center', SANS); ctx.globalAlpha = 1; }
       // camada prateada
       if (!this.done) ctx.drawImage(this.cov, L.rx, L.ry);
       if (this.handP) hand(this.handP[0] + u, this.handP[1] + u * 2, T, u * 3);
@@ -12861,23 +12857,21 @@ function H_medalha() {
   };
 
   /* ---------- roleta da sorte (gira com o dedo) ---------- */
-  const RL_SORTE = [['☕', 'Pausa pro café', 'Pausa para o café com a equipe!'], ['🎵', 'Escolha a música', 'Você escolhe a próxima música da sala'], ['👏', 'Elogie alguém', 'Faça um elogio sincero a um colega'], ['🍀', 'Sorte do dia', 'Hoje é o seu dia de sorte!'],
-    ['🔁', 'Gire de novo', 'Mais uma chance: gire de novo!'], ['😄', 'Conte uma piada', 'Conte uma piada (pode ser das ruins)'], ['🏆', 'Destaque do dia', 'Você é o destaque do dia!'], ['🤝', 'Ajude um colega', 'Ofereça ajuda a alguém hoje'],
-    ['📸', 'Foto da equipe', 'Puxe uma foto com a equipe'], ['🔐', 'Dica de ouro', 'Ative a verificação em duas etapas hoje'], ['🎮', 'Escolha o jogo', 'Você escolhe o próximo jogo do painel'], ['🍫', 'Vale um doce', 'Vale um docinho!']];
-  const RL_TAREFA = ['escolhe a música de hoje 🎵', 'conta uma piada 😄', 'é o destaque do dia 🏆', 'ganha um elogio de todos 👏', 'escolhe o próximo jogo do painel 🎮', 'puxa a foto da equipe 📸', 'faz o brinde da confraternização 🥂', 'conta a melhor história de 2026 🗣️'];
+  const RL_NOMES = () => { const A = ((CT.get().aniv) || []).map(a => a && a.n && String(a.n).trim()).filter(Boolean), P = PR_PRE.map(x => (x[1].match(/ d[oa] ((?:Dr|Dra)\. [A-ZÀ-Ú][\wÀ-ú]+(?: [A-ZÀ-Ú][\wÀ-ú]+)?)/) || [])[1]).filter(Boolean); return [...new Set([...estrelas.EQ, ...P, ...A])].slice(0, 14); };
   const RL_COR = ['#e63946', '#ffb703', '#2a9d8f', '#8e5cff', '#ff7ab8', '#219ebc', '#f77f00', '#3dbb5a', '#d62f8a', '#4361ee', '#e9c46a', '#06d6a0'];
   const roleta = {
     id: 'roleta', name: 'roleta da sorte', el: $('[data-scene=roleta]'),
     setup() { this.sp = []; this.spr = {}; this.mode = 0; },
-    nomes() { const A = ((CT.get().aniv) || []).map(a => a && a.n && String(a.n).trim()).filter(Boolean); return [...new Set([...estrelas.EQ, ...A])].slice(0, 12); },
-    itens() { return this.mode ? this.nomes().map(n => ['', n, n]) : RL_SORTE; },
+    nomes() { return RL_NOMES(); },
+    sorte() { if (!this.sl) { const pk = (v, n) => PR_PRE.filter(x => x[3] === v && x[1].length <= 26 && !/abraço|sorriso|aperto|toca aqui|cafezinho com|café com/i.test(x[1])).sort(() => Math.random() - .5).slice(0, n); const a = pk(1, 5), b = pk(-1, 4), c = pk(0, 3), o = []; while (a.length || b.length || c.length) [a, b, c].forEach(q => q.length && o.push(q.pop())); this.sl = o.map(x => [x[0], x[1], x]); } return this.sl; },
+    itens() { return this.mode ? this.nomes().map(n => ['', n, n]) : this.sorte(); },
     geo() { const R = Math.min(H * .36, W * .26); return { cx: W * .32, cy: H * .53, R }; },
     wheel(R) { const it = this.itens(), key = this.mode + '|' + Math.round(R) + '|' + it.map(x => x[1]).join(); if (this.spr.k === key) return this.spr.c; const n = it.length, S = Math.ceil(R * 2 + 8);
       const c = xCan(S, S, (g) => { const o = S / 2; for (let i = 0; i < n; i++) { const a0 = i / n * TAU - Math.PI / 2 - Math.PI / n, a1 = a0 + TAU / n, col = RL_COR[i % RL_COR.length]; const gr = g.createRadialGradient(o, o, R * .1, o, o, R); gr.addColorStop(0, shade(col, .25)); gr.addColorStop(1, col); g.fillStyle = gr; g.beginPath(); g.moveTo(o, o); g.arc(o, o, R, a0, a1); g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.stroke();
           const am = (a0 + a1) / 2; g.save(); g.translate(o, o); g.rotate(am); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 4; const lb = it[i][1], e = it[i][0], x1 = e ? R * .76 : R * .9, mw = x1 - R * .25; let fs = R * .09; g.font = `800 ${fs}px ${SANS}`; const tw = g.measureText(lb).width; if (tw > mw) { fs *= mw / tw; g.font = `800 ${fs}px ${SANS}`; } g.fillText(lb, x1, 0); if (e) { g.font = `${R * .1}px sans-serif`; g.textAlign = 'center'; g.fillText(e, R * .86, 0); } g.restore(); }
         g.lineWidth = R * .045; g.strokeStyle = '#ffd36b'; g.beginPath(); g.arc(o, o, R - R * .02, 0, TAU); g.stroke(); });
       this.spr = { k: key, c }; return c; },
-    enter() { this.t0 = null; this.T = 0; this.ang = rnd(0, TAU); this.w = 0; this.res = null; this.touch = 0; this.autoAt = 2; this.drg = null; this.lastSeg = 0; this.flap = 0; },
+    enter() { this.t0 = null; this.T = 0; this.sl = null; this.ang = rnd(0, TAU); this.w = 0; this.res = null; this.touch = 0; this.autoAt = 2; this.drg = null; this.lastSeg = 0; this.flap = 0; },
     holding() { return Math.abs(this.w) > .05 || (this.touch && performance.now() - this.touch < 20000); },
     spin(w) { this.w = w; this.res = null; this.spinT = this.T; },
     chips() { const x = W * .64, y = H * .2, w = W * .14, h = H * .075; return [{ x, y, w, h, m: 0, t: '🎁 Sorte' }, { x: x + w + W * .015, y, w, h, m: 1, t: '👥 Quem vai?' }]; },
@@ -12892,7 +12886,7 @@ function H_medalha() {
     btn() { const w = W * .2, h = H * .1; return { x: W * .64, y: H * .78, w, h }; },
     frame(t, dt) { const T = this.T = xT(this, t), u = UU(), G = this.geo(), it = this.itens(), n = it.length, seg = TAU / n;
       if (T > this.autoAt) { this.autoAt = Infinity; this.spin(rnd(10, 14)); }
-      if (this.w) { this.ang += this.w * dt; this.w *= Math.exp(-dt * .55); if (Math.abs(this.w) < 1.2) this.w -= Math.sign(this.w) * dt * .6; if (Math.abs(this.w) < .05) { this.w = 0; const a = ((-this.ang) % TAU + TAU) % TAU, i = Math.round(a / seg) % n; this.res = { i, at: T, tarefa: RL_TAREFA[Math.floor(rnd(0, RL_TAREFA.length))] }; burst(this.sp, G.cx, G.cy - G.R, 60, ['#ffd36b', '#fff', RL_COR[i % RL_COR.length]], 380); } }
+      if (this.w) { this.ang += this.w * dt; this.w *= Math.exp(-dt * .55); if (Math.abs(this.w) < 1.2) this.w -= Math.sign(this.w) * dt * .6; if (Math.abs(this.w) < .05) { this.w = 0; const a = ((-this.ang) % TAU + TAU) % TAU, i = Math.round(a / seg) % n; const nm = it[i][1], ok = PR_PRE.filter(x => !x[1].includes(nm) && !(this.mode && /abraço coletivo/.test(x[1]))); this.res = { i, at: T, pr: ok[Math.floor(rnd(0, ok.length))] }; burst(this.sp, G.cx, G.cy - G.R, 60, ['#ffd36b', '#fff', RL_COR[i % RL_COR.length]], 380); } }
       const sg = Math.floor(this.ang / seg); if (sg !== this.lastSeg) { this.lastSeg = sg; this.flap = 1; } this.flap = Math.max(0, this.flap - dt * 6);
       xBg('#140a2a', '#06122a'); ga('#8e5cff', G.R * 1.8, G.cx, G.cy, .18);
       // luzes em volta
@@ -12907,9 +12901,13 @@ function H_medalha() {
       const px = W * .64; T2('ROLETA DA SORTE', px, H * .11, u * 2.3, '#ffe9a8', 800, 'left', SANS);
       this.chips().forEach(c => { const on = c.m === this.mode; ctx.fillStyle = on ? '#ffd36b' : 'rgba(255,255,255,.1)'; rr2(c.x, c.y, c.w, c.h, c.h / 2); ctx.fill(); T2(c.t, c.x + c.w / 2, c.y + c.h / 2, u * 1.15, on ? '#2a1206' : '#fff', 800, 'center', SANS); });
       const ry = H * .4, rw = W * .32;
-      if (this.res) { const r = it[this.res.i], k = xEase((T - this.res.at) / .5), col = RL_COR[this.res.i % RL_COR.length]; ctx.globalAlpha = k; glass(px, ry - H * .07, rw, H * .3, u * 1.4, .6); ctx.fillStyle = col; ctx.fillRect(px, ry - H * .07, u * .6, H * .3);
-        if (this.mode) { T2('🎯 SORTEADO', px + u * 2, ry - H * .02, u * 1.05, 'rgba(255,255,255,.65)', 800, 'left', SANS); T2(r[1], px + u * 2, ry + H * .06, njFit(r[1], rw - u * 4, u * 3), '#fff', 800, 'left', SANS); wrapTxt(this.res.tarefa, rw - u * 4, u * 1.4, 600, SANS).slice(0, 2).forEach((s, i) => T2(s, px + u * 2, ry + H * (.15 + i * .055), u * 1.4, '#ffe9a8', 600, 'left', SANS)); }
-        else { T2(r[0] + '  ' + r[1].toUpperCase(), px + u * 2, ry, njFit(r[0] + '  ' + r[1].toUpperCase(), rw - u * 4, u * 2), '#fff', 800, 'left', SANS); wrapTxt(r[2], rw - u * 4, u * 1.45, 600, SANS).slice(0, 3).forEach((s, i) => T2(s, px + u * 2, ry + H * (.08 + i * .055), u * 1.45, '#ffe9a8', 600, 'left', SANS)); }
+      if (this.res) { const r = it[this.res.i], k = xEase((T - this.res.at) / .5), col = RL_COR[this.res.i % RL_COR.length]; ctx.globalAlpha = k; glass(px, ry - H * .08, rw, H * .34, u * 1.4, .6); ctx.fillStyle = col; ctx.fillRect(px, ry - H * .08, u * .6, H * .34);
+        const P = this.mode ? this.res.pr : r[2], tag = P[3] === 1 ? '🏆 GANHOU' : P[3] === -1 ? '💣 QUE AZAR' : '🎁 BRINDE', x = px + u * 2, mw = rw - u * 4;
+        if (this.mode) { T2('🎯 ' + r[1], x, ry - H * .02, njFit('🎯 ' + r[1], mw, u * 2), '#fff', 800, 'left', SANS); T2(tag, x, ry + H * .045, u * 1, 'rgba(255,233,168,.75)', 800, 'left', SANS); }
+        else T2(tag, x, ry - H * .02, u * 1.1, 'rgba(255,233,168,.8)', 800, 'left', SANS);
+        const y0 = this.mode ? ry + H * .11 : ry + H * .05, tl = wrapTxt(P[0] + ' ' + P[1], mw, u * 1.75, 800, SANS).slice(0, 2); tl.forEach((s, i) => T2(s, x, y0 + i * u * 2.3, u * 1.75, '#fff', 800, 'left', SANS));
+        const y1 = y0 + tl.length * u * 2.3; T2(P[2], x, y1, njFit(P[2], mw, u * 1.3), '#ffe9a8', 600, 'left', SANS);
+        if (P[4] && T - this.res.at > 1.4) { ctx.globalAlpha = k * xEase((T - this.res.at - 1.4) / .5); wrapTxt('* ' + P[4], mw, u * 1.15, 700, SANS).slice(0, 2).forEach((s, i) => T2(s, x, y1 + u * (2.1 + i * 1.6), u * 1.15, '#ff8a8a', 700, 'left', SANS)); }
         ctx.globalAlpha = 1; }
       else T2(Math.abs(this.w) > .05 ? 'girando…' : this.mode ? 'Quem será o sorteado?' : 'O que a sorte reserva?', px, ry + H * .05, u * 1.7, 'rgba(255,255,255,.75)', 700, 'left', SANS);
       const b = this.btn(), busy = Math.abs(this.w) > .3; ctx.globalAlpha = busy ? .45 : 1; const bg = ctx.createLinearGradient(0, b.y, 0, b.y + b.h); bg.addColorStop(0, '#ff5a7a'); bg.addColorStop(1, '#c1121f'); ctx.fillStyle = bg; rr2(b.x, b.y, b.w, b.h, b.h / 2); ctx.fill(); ctx.strokeStyle = '#ffd36b'; ctx.lineWidth = 2; ctx.stroke(); T2('GIRAR', b.x + b.w / 2, b.y + b.h / 2, u * 1.8, '#fff', 900, 'center', SANS); ctx.globalAlpha = 1;
@@ -14162,7 +14160,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797026270';
+window.__VER = '1797055567';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
