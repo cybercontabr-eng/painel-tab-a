@@ -12447,8 +12447,9 @@ function H_medalha() {
   const contaNatal = { id: 'contanatal', name: 'contagem regressiva · Natal e Ano-Novo', el: $('[data-scene=contanatal]'),
     setup() { const r = seedR(9); this.sn = Array.from({ length: 140 }, () => ({ x: r(), y: r(), s: .5 + r() * 1.6, v: .015 + r() * .04, w: r() * TAU })); },
     skip() { const n = new Date(); return !(n.getMonth() === 11 || (n.getMonth() === 10 && n.getDate() >= 25)); },
-    enter() { this.t0 = null; this.lv = []; this.ch = []; },
-    frame(t, dt) { const T = xT(this, t), u = UU(), A = contAlvo(), ms = Math.max(0, A.d - Date.now()), sec = Math.floor(ms / 1000);
+    enter() { this.t0 = null; this.lv = []; this.ch = []; this.st = pvVar('contanatal', 3); },
+    frame(t, dt) { if (this.st) { const T = xT(this, t), A = contAlvo(), sec = Math.floor(Math.max(0, A.d - Date.now()) / 1000), v = [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60]; return CN_PRO[['', 'luxo', 'neve'][this.st]].call(this, T, dt, A, v); } return this.fClassic(t, dt); },
+    fClassic(t, dt) { const T = xT(this, t), u = UU(), A = contAlvo(), ms = Math.max(0, A.d - Date.now()), sec = Math.floor(ms / 1000);
       xBg('#06122a', '#1b0a2e'); const gl = ctx.createRadialGradient(W / 2, H * .55, 10, W / 2, H * .55, W * .6); gl.addColorStop(0, A.t === 'NATAL' ? 'rgba(255,80,80,.18)' : 'rgba(255,211,107,.18)'); gl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#fff'; this.sn.forEach(p => { p.y += p.v * dt * (1 + p.s * .3); if (p.y > 1.02) { p.y = -.02; } const x = (p.x + Math.sin(T * .6 + p.w) * .01) * W; ctx.globalAlpha = .35 + p.s * .25; ctx.beginPath(); ctx.arc(x, p.y * H, p.s * u * .18, 0, TAU); ctx.fill(); }); ctx.globalAlpha = 1;
       const a0 = xEase(T / .8); ctx.globalAlpha = a0; T2(A.sub.toUpperCase(), W / 2, H * .17, u * 1.25, 'rgba(255,255,255,.75)', 800, 'center', 'sans-serif'); T2(A.em + ' ' + A.t, W / 2, H * .28, u * 4.2, A.c, 400, 'center', SERIF); ctx.globalAlpha = 1;
@@ -12514,8 +12515,9 @@ function H_medalha() {
     pick() { const n = new Date(), y = n.getFullYear(), doy = (m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5, td = doy(n.getMonth() + 1, n.getDate()); let bd = 1e9, cand = [];
       TECH_H.forEach(f => { const [m, d] = f[0].split('-').map(Number); let k = doy(m, d) - td; if (k > 182) k -= 365; if (k < -182) k += 365; const sc = Math.abs(k) + (k > 0 ? .5 : 0); if (sc < bd - .01) { bd = sc; cand = [{ f, k }]; } else if (Math.abs(sc - bd) < .01) cand.push({ f, k }); });
       const c = cand[Math.floor(Math.random() * cand.length)]; this.f = c.f; this.k = c.k; const mm = c.f[0].slice(0, 2); this.mes = TECH_H.filter(f => f[0].slice(0, 2) === mm); },
-    enter() { this.t0 = null; this.pick(); },
-    frame(t, dt) { const T = xT(this, t), u = UU(), [md, yr, em, tit, txt] = this.f, [m, d] = md.split('-').map(Number), k = this.k, now = new Date();
+    enter() { this.t0 = null; this.pick(); this.st = pvVar('historia', 3); },
+    frame(t, dt) { if (this.st) { const T = xT(this, t); return HI_PRO[['', 'jornal', 'terminal'][this.st]].call(this, T, dt, this.f, this.k); } return this.fClassic(t, dt); },
+    fClassic(t, dt) { const T = xT(this, t), u = UU(), [md, yr, em, tit, txt] = this.f, [m, d] = md.split('-').map(Number), k = this.k, now = new Date();
       xBg('#0a0f24', '#140a28'); ctx.strokeStyle = 'rgba(120,180,255,.06)'; ctx.lineWidth = 1; for (let x = (T * 12) % 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
       const hd = k === 0 ? 'HOJE NA HISTÓRIA DA TECNOLOGIA' : Math.abs(k) <= 7 ? (k < 0 ? `HÁ ${-k} ${-k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA` : `DAQUI A ${k} ${k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA`) : 'NESTA ÉPOCA, NA HISTÓRIA DA TECNOLOGIA';
       ctx.globalAlpha = xEase(T / .6); T2(hd, W / 2, H * .1, njFit(hd, W * .9, u * 1.3), '#7fe3ff', 800, 'center', 'sans-serif'); ctx.globalAlpha = 1;
@@ -13182,11 +13184,180 @@ function H_medalha() {
       pvVig(.5, .3); pvGrain(.05); }
   };
 
-  const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro'];
+
+  /* ---------- lote 2: mais estilos (nós amamos, clima, história, contagem) ---------- */
+  Object.assign(PVX, { goiania: 'as/12bab9a9a3bb.jpg', brick: 'as/1eb2343d1a51.jpg', marble: 'as/2b2757cf6f03.jpg', nublado: 'as/9ec590c6fb06.jpg', chuva: 'as/d93e0fe3c1b7.jpg', raio: 'as/84205c26c241.jpg', noite: 'as/508219da985e.jpg', natal: 'as/a3dcb2ec96ca.jpg', neve: 'as/1001da0d2928.jpg' });
+  // texto preenchido com a foto de ouro (folha de ouro)
+  const pvFoil = (txt, size, font) => { const g0 = xCan(4, 4).getContext('2d'); g0.font = font.replace('$', size); const w = Math.ceil(g0.measureText(txt).width + size * .4), h = Math.ceil(size * 1.45), gd = pvImg('gold');
+    return xCan(w, h, (g) => { g.font = font.replace('$', size); g.textBaseline = 'middle'; g.fillStyle = '#c8962f'; g.fillText(txt, size * .2, h / 2); g.globalCompositeOperation = 'source-atop'; if (gd) { const s = Math.max(w / gd.naturalWidth, h / gd.naturalHeight) * 1.6; g.drawImage(gd, -w * .2, -h * .3, gd.naturalWidth * s, gd.naturalHeight * s); }
+      const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,250,220,.45)'); gr.addColorStop(.5, 'rgba(255,240,200,0)'); gr.addColorStop(1, 'rgba(90,50,0,.35)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); };
+  // letreiro neon pré-desenhado (aceso e apagado)
+  const pvNeon = (txt, size, font, col) => { const g0 = xCan(4, 4).getContext('2d'); g0.font = font.replace('$', size); const pad = size * .7, w = Math.ceil(g0.measureText(txt).width + pad * 2), h = Math.ceil(size * 1.4 + pad * 2);
+    const draw = on => xCan(w, h, g => { g.font = font.replace('$', size); g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineCap = 'round'; const x = pad, y = h / 2;
+      if (on) { g.shadowColor = col; g.shadowBlur = size * .55; g.strokeStyle = col; g.lineWidth = size * .07; g.strokeText(txt, x, y); g.shadowBlur = size * .25; g.strokeText(txt, x, y); g.shadowBlur = size * .08; g.strokeStyle = '#ffffff'; g.lineWidth = size * .028; g.strokeText(txt, x, y); }
+      else { g.strokeStyle = 'rgba(200,200,210,.28)'; g.lineWidth = size * .06; g.strokeText(txt, x, y); g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = size * .02; g.strokeText(txt, x, y - size * .015); } });
+    return { on: draw(1), off: draw(0) }; };
+  const pvFlick = (T, t0, seed = 1) => { if (T < t0) return 0; const e = T - t0; if (e > .9) { const q = (T + seed * 2.3) % 6.5; return q < .07 || (q > .15 && q < .2) ? 0 : 1; } return Math.sin(e * 41 * seed + seed * 3) > (e < .4 ? .3 : -.6) ? 1 : 0; };
+
+  Object.assign(amorPro, {
+    // 5. NEON numa parede de tijolos de verdade
+    fNeon(t, dt, o) { const T = xT(this, t), u = UU(), P = o.pal, br = pvImg('brick'), cx = W / 2;
+      ctx.fillStyle = '#0a0808'; ctx.fillRect(0, 0, W, H); if (br) pvCover(br, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(6,4,8,.62)'; ctx.fillRect(0, 0, W, H);
+      if (!this.ne) { const L = pvSplit(o.nome); let s = H * .15; const g0 = xCan(4, 4).getContext('2d'); g0.font = `italic 400 ${s}px 'Fraunces',${SERIF}`; const mw = Math.max(...L.map(l => g0.measureText(l).width)); if (mw > W * .74) s *= W * .74 / mw; this.ne = { n: L.map(l => pvNeon(l, s, `italic 400 $px 'Fraunces',${SERIF}`, P.neon)), p: pvNeon(o.pre, H * .055, `500 $px ${SANS}`, P.neon2), s }; }
+      const on1 = pvFlick(T, .6, 1.3), on2 = pvFlick(T, 1.4, 2.1), lit = (on1 + on2) / 2;
+      { const g = ctx.createRadialGradient(cx, H * .48, 0, cx, H * .48, W * .55); g.addColorStop(0, P.neon + '55'); g.addColorStop(1, P.neon + '00'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .35 + .65 * lit * (.92 + .08 * Math.sin(T * 9)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      const pc = this.ne.p, s = this.ne.s; ctx.drawImage(on1 ? pc.on : pc.off, cx - pc.on.width / 2, H * .2 - pc.on.height / 2);
+      this.ne.n.forEach((c, i) => { const y = H * .42 + i * s * 1.05 - (this.ne.n.length - 1) * s * .3; ctx.drawImage(on2 ? c.on : c.off, cx - c.on.width / 2, y - c.on.height / 2); });
+      // coração neon pulsando
+      const hb = pvFlick(T, 2.2, 3.7) * (1 + .08 * Math.sin(T * 5)), hy = H * .73; ctx.save(); ctx.translate(cx, hy); ctx.scale(u * .11 * (hb || 1), u * .11 * (hb || 1)); ctx.beginPath(); ctx.moveTo(0, 12); ctx.bezierCurveTo(-14, 2, -16, -6, -12, -11); ctx.bezierCurveTo(-8, -15, -2, -14, 0, -8); ctx.bezierCurveTo(2, -14, 8, -15, 12, -11); ctx.bezierCurveTo(16, -6, 14, 2, 0, 12);
+      if (hb) { ctx.shadowColor = '#ff3b6b'; ctx.shadowBlur = 25; ctx.strokeStyle = '#ff3b6b'; ctx.lineWidth = 2.6; ctx.stroke(); ctx.shadowBlur = 6; ctx.strokeStyle = '#ffe0e8'; ctx.lineWidth = 1; ctx.stroke(); } else { ctx.strokeStyle = 'rgba(200,200,210,.3)'; ctx.lineWidth = 2; ctx.stroke(); } ctx.restore();
+      ctx.globalAlpha = xEase((T - 2.8) / .8); pvTrack(o.cargo.toUpperCase(), cx, H * .83, Math.min(u * 1, W * .7 / (o.cargo.length * .72)), 'rgba(255,255,255,.75)', 500, SANS, u * .22, 'center'); ctx.globalAlpha = 1;
+      pvVig(.6); pvGrain(.07); },
+    // 6. MÁRMORE com letras em folha de ouro
+    fMarmore(t, dt, o) { const T = xT(this, t), u = UU(), mb = pvImg('marble'), cx = W / 2;
+      ctx.fillStyle = '#f2efe9'; ctx.fillRect(0, 0, W, H); if (mb) pvCover(mb, 0, 0, W, H, 1.08 + T * .003, .5, .5);
+      { const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(.55, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(120,100,80,.18)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+      // sombra de janela passando
+      ctx.save(); ctx.globalAlpha = .07; ctx.fillStyle = '#4a3a2a'; ctx.translate(W * (.1 + Math.sin(T * .05) * .05), 0); ctx.rotate(.35); for (let i = 0; i < 4; i++) ctx.fillRect(i * W * .2, -H, W * .06, H * 3); ctx.restore();
+      if (!this.mf) { const s = Math.min(H * .12, njFit(o.nome, W * .8, H * .12) * 1.05); this.mf = { n: pvFoil(o.nome, s, `300 $px 'Fraunces',${SERIF}`), t: pvFoil('CYBERGAECO', H * .04, `600 $px ${SANS}`) }; }
+      // moldura art déco dourada
+      const fx = W * .07, fy = H * .1, fw = W * .86, fh = H * .78, a0 = xEase(T / 1.2), gg = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh); [[0, '#e9c97a'], [.4, '#a87522'], [.6, '#f2d27a'], [1, '#9a6a1e']].forEach(([a, c]) => gg.addColorStop(a, c));
+      ctx.globalAlpha = a0; ctx.strokeStyle = gg; ctx.lineWidth = 2; ctx.strokeRect(fx, fy, fw, fh); ctx.lineWidth = 1; ctx.strokeRect(fx + u * .8, fy + u * .8, fw - u * 1.6, fh - u * 1.6);
+      [[fx, fy, 1, 1], [fx + fw, fy, -1, 1], [fx, fy + fh, 1, -1], [fx + fw, fy + fh, -1, -1]].forEach(([x, y, sx, sy]) => { ctx.beginPath(); for (let k = 1; k <= 3; k++) { ctx.moveTo(x + sx * u * (1.6 + k * 1.1), y + sy * u * .8); ctx.lineTo(x + sx * u * .8, y + sy * u * .8); ctx.lineTo(x + sx * u * .8, y + sy * u * (1.6 + k * 1.1)); } ctx.lineWidth = 1.2; ctx.stroke(); ctx.save(); ctx.translate(x + sx * u * 2.2, y + sy * u * 2.2); ctx.rotate(Math.PI / 4); ctx.fillStyle = gg; ctx.fillRect(-u * .35, -u * .35, u * .7, u * .7); ctx.restore(); });
+      ctx.globalAlpha = 1; const tt = this.mf.t; ctx.globalAlpha = xEase((T - .5) / .8); ctx.drawImage(tt, cx - tt.width / 2, H * .22 - tt.height / 2); ctx.globalAlpha = 1;
+      ctx.globalAlpha = xEase((T - 1) / .8); T2(o.pre, cx, H * .36, H * .05, '#5a4a3a', 'italic 500', 'center', `'Lora',${SERIF}`); ctx.globalAlpha = 1;
+      const nc = this.mf.n, nx = cx - nc.width / 2, ny = H * .5 - nc.height / 2; ctx.save(); ctx.shadowColor = 'rgba(90,60,20,.35)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2; pvWipe(nc, nx, ny, xEase((T - 1.6) / 1.6)); ctx.restore(); if (T > 4) pvSheen(nc, nx, ny, ((T - 4) % 4.5) / 1.4, .7);
+      const a2 = xEase((T - 3.2) / .8); ctx.globalAlpha = a2; ctx.strokeStyle = gg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(cx - W * .16 * a2, H * .62); ctx.lineTo(cx - u, H * .62); ctx.moveTo(cx + u, H * .62); ctx.lineTo(cx + W * .16 * a2, H * .62); ctx.stroke(); ctx.save(); ctx.translate(cx, H * .62); ctx.rotate(Math.PI / 4); ctx.fillStyle = gg; ctx.fillRect(-u * .3, -u * .3, u * .6, u * .6); ctx.restore();
+      pvTrack(o.cargo.toUpperCase(), cx, H * .69, Math.min(u * 1, W * .66 / (o.cargo.length * .72)), '#6a5848', 500, SANS, u * .22, 'center');
+      ctx.globalAlpha = xEase((T - 4) / .8); T2('com carinho, Equipe CyberGaeco', cx, H * .79, u * 1.45, '#8a6a2a', 'italic 500', 'center', `'Lora',${SERIF}`); ctx.globalAlpha = 1;
+      pvGrain(.04); },
+    // 7. CAPA DE REVISTA (edição especial)
+    fRevista(t, dt, o) { const T = xT(this, t), u = UU(), P = o.pal, bk = pvImg('bokeh'), d = new Date();
+      ctx.fillStyle = '#0a0608'; ctx.fillRect(0, 0, W, H); if (bk) { pvCover(bk, 0, 0, W, H, 1.2); ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = .5; ctx.fillStyle = P.tone; ctx.fillRect(0, 0, W, H); ctx.restore(); } ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, H);
+      const ch = H * .9, cw = ch * .76, k = xEase(T / 1.2), cx = W / 2, cy = H * .5 + (1 - k) * H * .08, x = cx - cw / 2, y = cy - ch / 2, rot = (1 - k) * -.04;
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.translate(-cx, -cy); ctx.globalAlpha = k;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; ctx.fillStyle = '#111'; ctx.fillRect(x, y, cw, ch); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, cw, ch); ctx.clip(); if (bk) pvCover(bk, x, y, cw, ch, 1.25 + T * .006, .6, .5); ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = .55; ctx.fillStyle = P.tone; ctx.fillRect(x, y, cw, ch); ctx.restore();
+      const g = ctx.createLinearGradient(0, y, 0, y + ch); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(.35, 'rgba(0,0,0,.05)'); g.addColorStop(.6, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); ctx.fillStyle = g; ctx.fillRect(x, y, cw, ch);
+      // título da revista
+      ctx.font = `800 ${cw * .2}px ${SANS}`; let ms = cw * .2; const mw = ctx.measureText('CYBERGAECO').width; if (mw > cw * .92) ms *= cw * .92 / mw; T2('CYBERGAECO', cx, y + ch * .1, ms, '#ffffff', 800, 'center', SANS);
+      pvTrack(`EDIÇÃO ESPECIAL · ${PV_MES[d.getMonth()].toUpperCase()} ${d.getFullYear()}`, cx, y + ch * .19, cw * .028, 'rgba(255,255,255,.85)', 600, SANS, cw * .008, 'center');
+      // faixa diagonal
+      ctx.save(); ctx.translate(x + cw * .86, y + ch * .3); ctx.rotate(.5); ctx.fillStyle = '#e8203f'; ctx.fillRect(-cw * .3, -cw * .045, cw * .6, cw * .09); pvTrack('HOMENAGEM', 0, 0, cw * .036, '#fff', 800, SANS, cw * .006, 'center'); ctx.restore();
+      // chamadas laterais
+      [['A EQUIPE FALA', 'Por que todo mundo admira'], ['BASTIDORES', 'Um ano de operações'], ['EXCLUSIVO', 'Recado de fim de ano']].forEach(([a, b], i) => { const yy = y + ch * (.34 + i * .1), kk = xEase((T - 1.4 - i * .25) / .6); ctx.globalAlpha = k * kk; T2(a, x + cw * .06, yy, cw * .03, '#ffd36b', 800, 'left', SANS); T2(b, x + cw * .06, yy + cw * .042, cw * .034, '#fff', 'italic 500', 'left', `'Lora',${SERIF}`); });
+      ctx.globalAlpha = k * xEase((T - 2) / .8); T2(o.pre.replace(',', ''), x + cw * .06, y + ch * .7, cw * .05, '#fff', 'italic 500', 'left', `'Lora',${SERIF}`);
+      if (!this.rv) { const L = pvSplit(o.nome); let s = cw * .13; const g0 = xCan(4, 4).getContext('2d'); g0.font = `800 ${s}px ${SANS}`; const m2 = Math.max(...L.map(l => g0.measureText(l.toUpperCase()).width)); if (m2 > cw * .88) s *= cw * .88 / m2; this.rv = { L: L.map(l => l.toUpperCase()), s }; }
+      this.rv.L.forEach((l, i) => { const kk = xEase((T - 2.4 - i * .3) / .7); ctx.globalAlpha = k * kk; T2(l, x + cw * .06 + (1 - kk) * cw * .05, y + ch * (.78 + i * .095), this.rv.s, i === this.rv.L.length - 1 ? '#ffd36b' : '#fff', 800, 'left', SANS); });
+      ctx.globalAlpha = k * xEase((T - 3.4) / .8); T2(o.cargo, x + cw * .06, y + ch * .95, njFit(o.cargo, cw * .62, cw * .028), 'rgba(255,255,255,.8)', 500, 'left', SANS);
+      // código de barras
+      const bx = x + cw * .74, by = y + ch * .9, bw = cw * .2, bh = ch * .065; ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw, bh); ctx.fillStyle = '#000'; let xx = bx + bw * .06; for (let i = 0; i < 30 && xx < bx + bw * .94; i++) { const w = (i * 7 % 3 + 1) * bw * .012; ctx.fillRect(xx, by + bh * .1, w, bh * .62); xx += w + bw * .015; } T2('7 891234 2026', bx + bw / 2, by + bh * .86, bh * .16, '#000', 600, 'center', MONO);
+      ctx.restore(); ctx.globalAlpha = 1;
+      // brilho de papel couché
+      if (T > 3) { const sw = ((T - 3) % 5) / 1.5; if (sw < 1) { ctx.save(); ctx.beginPath(); ctx.rect(x, y, cw, ch); ctx.clip(); ctx.globalCompositeOperation = 'screen'; const bx2 = x - cw * .3 + sw * cw * 1.6, gl = ctx.createLinearGradient(bx2 - cw * .15, y, bx2 + cw * .15, y + ch * .3); gl.addColorStop(0, 'rgba(255,255,255,0)'); gl.addColorStop(.5, 'rgba(255,255,255,.18)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(x, y, cw, ch); ctx.restore(); } }
+      ctx.restore(); pvGrain(.06); }
+  });
+
+  /* ---------- clima: janela com foto real do céu / editorial ---------- */
+  const CL_PRO = {
+    foto(kind, night) { return night ? 'noite' : kind === 'sol' || kind === 'parcial' ? 'goiania' : kind === 'nuvem' ? 'nublado' : kind === 'raio' ? 'raio' : 'chuva'; },
+    janela(T, dt, D, N) { const u = UU(), c = D && D.current, code = c ? c.weather_code : 1, night = c ? !c.is_day : 0, kind = CL_KIND(code), img = pvImg(this.foto(kind, night)), now = new Date();
+      ctx.fillStyle = '#0a1424'; ctx.fillRect(0, 0, W, H); if (img) pvCover(img, 0, 0, W, H, 1.1 + T * .005, .5 + Math.sin(T * .06) * .05, .45);
+      { const g = ctx.createLinearGradient(0, H * .3, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,6,16,.85)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); const g2 = ctx.createLinearGradient(0, 0, W * .6, 0); g2.addColorStop(0, 'rgba(0,6,16,.55)'); g2.addColorStop(1, 'rgba(0,6,16,0)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H); }
+      // gotas escorrendo no vidro quando chove
+      if (kind === 'chuva' || kind === 'raio') { if (!this.dr) this.dr = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .4 + Math.random(), v: .02 + Math.random() * .08 })); ctx.save(); this.dr.forEach(p => { p.y += p.v * dt * (p.r > 1 ? 2.5 : .4); if (p.y > 1.05) { p.y = -.05; p.x = Math.random(); } const x = p.x * W, y = p.y * H, r = u * .3 * p.r; const g = ctx.createRadialGradient(x - r * .3, y - r * .3, 0, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(200,220,240,.15)'); g.addColorStop(1, 'rgba(0,0,0,.25)'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, r * .8, r, 0, 0, TAU); ctx.fill(); if (p.r > 1) { ctx.strokeStyle = 'rgba(220,235,255,.12)'; ctx.lineWidth = r * .5; ctx.beginPath(); ctx.moveTo(x, y - r); ctx.lineTo(x, y - r - u * 3 * p.v * 10); ctx.stroke(); } }); ctx.restore(); }
+      if (kind === 'raio' && (T % 6) < .12) { ctx.fillStyle = 'rgba(220,230,255,.25)'; ctx.fillRect(0, 0, W, H); }
+      const x0 = W * .07, DS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], a0 = xEase(T / .8);
+      ctx.globalAlpha = a0; pvTrack(`GOIÂNIA · ${DS[now.getDay()].toUpperCase()}, ${now.getDate()} DE ${PV_MES[now.getMonth()].toUpperCase()}`, x0, H * .16, u * .95, 'rgba(255,255,255,.88)', 600, SANS, u * .3); ctx.globalAlpha = 1;
+      if (!c) { const hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`; T2(hh, x0, H * .5, H * .26, '#fff', 300, 'left', `'Fraunces',${SERIF}`); pvVig(.4); pvGrain(.05); return; }
+      const dd = D.daily, temp = Math.round(c.temperature_2m) + '°', k1 = xEase((T - .3) / 1); ctx.save(); ctx.globalAlpha = k1; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 20; T2(temp, x0 - u * .5, H * .44 + (1 - k1) * u * 2, H * .32, '#ffffff', 300, 'left', `'Fraunces',${SERIF}`); ctx.restore();
+      ctx.globalAlpha = xEase((T - .8) / .7); T2(CL_DESC(code), x0, H * .66, H * .055, '#fff', 'italic 500', 'left', `'Lora',${SERIF}`);
+      const mx = Math.round(dd.temperature_2m_max[0]), mn = Math.round(dd.temperature_2m_min[0]), pr = dd.precipitation_probability_max[0] || 0, chips = [`máx ${mx}°`, `mín ${mn}°`, `chuva ${pr}%`, `sensação ${Math.round(c.apparent_temperature)}°`];
+      let cx2 = x0; ctx.font = `600 ${u * 1.05}px ${SANS}`; chips.forEach(s => { const w = ctx.measureText(s).width + u * 2.2; ctx.fillStyle = 'rgba(255,255,255,.14)'; rr2(cx2, H * .73, w, u * 2.3, u * 1.15); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1; ctx.stroke(); T2(s, cx2 + u * 1.1, H * .73 + u * 1.15, u * 1.05, '#fff', 600, 'left', SANS); cx2 += w + u * .7; }); ctx.globalAlpha = 1;
+      // próximos dias (coluna da direita)
+      const px = W * .66, pw = W * .28, py = H * .2, rh = H * .1, DN = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']; let lo = 99, hi = -99; for (let i = 1; i <= 5; i++) { lo = Math.min(lo, dd.temperature_2m_min[i]); hi = Math.max(hi, dd.temperature_2m_max[i]); }
+      for (let i = 1; i <= 5; i++) { const kk = xEase((T - 1 - i * .12) / .6); if (kk <= 0) continue; const y = py + (i - 1) * rh, dt0 = new Date(dd.time[i] + 'T12:00:00'); ctx.globalAlpha = kk; ctx.fillStyle = 'rgba(8,16,30,.45)'; rr2(px, y, pw, rh - u * .6, u * 1); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.stroke();
+        T2(i === 1 ? 'amanhã' : DN[dt0.getDay()], px + u * 1.2, y + rh * .45, u * 1.15, '#fff', 600, 'left', SANS); clIcon(CL_KIND(dd.weather_code[i]), px + pw * .34, y + rh * .45, rh * .5, T + i, 0);
+        const a = dd.temperature_2m_min[i], b = dd.temperature_2m_max[i], bx = px + pw * .5, bw = pw * .3, x1 = bx + (a - lo) / (hi - lo || 1) * bw, x2 = bx + (b - lo) / (hi - lo || 1) * bw; T2(Math.round(a) + '°', bx - u * .6, y + rh * .45, u * 1, 'rgba(255,255,255,.7)', 600, 'right', SANS); ctx.fillStyle = 'rgba(255,255,255,.15)'; rr2(bx, y + rh * .45 - u * .25, bw, u * .5, u * .25); ctx.fill(); const tg = ctx.createLinearGradient(x1, 0, x2, 0); tg.addColorStop(0, '#7fd8ff'); tg.addColorStop(1, '#ffb44d'); ctx.fillStyle = tg; rr2(x1, y + rh * .45 - u * .25, Math.max(u * .5, x2 - x1), u * .5, u * .25); ctx.fill(); T2(Math.round(b) + '°', bx + bw + u * .6, y + rh * .45, u * 1, '#fff', 700, 'left', SANS); ctx.globalAlpha = 1; }
+      if (N && N[0]) { const it = N[0], ny = py + 5 * rh + u * .4, kk = xEase((T - 2) / .7); ctx.globalAlpha = kk; ctx.fillStyle = 'rgba(8,16,30,.55)'; rr2(px, ny, pw, H * .14, u); ctx.fill(); T2('📰 NOTÍCIA DA SEMANA', px + u * 1.2, ny + u * 1.4, u * .8, '#ffd36b', 800, 'left', SANS); wrapL(it.t || it.titulo || '', pw - u * 2.4, `600 ${u * 1.05}px ${SANS}`).slice(0, 2).forEach((l, j) => T2(l, px + u * 1.2, ny + u * (3.1 + j * 1.6), u * 1.05, '#fff', 600, 'left', SANS)); ctx.globalAlpha = 1; }
+      pvVig(.35); pvGrain(.05); },
+    editorial(T, dt, D, N) { const u = UU(), c = D && D.current, code = c ? c.weather_code : 1, night = c ? !c.is_day : 0, kind = CL_KIND(code), img = pvImg(this.foto(kind, night)), now = new Date();
+      ctx.fillStyle = '#07090f'; ctx.fillRect(0, 0, W, H); if (img) { ctx.globalAlpha = .55; pvCover(img, 0, 0, W, H, 1.15 + T * .004); ctx.globalAlpha = 1; ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = night ? '#1a2a5a' : '#2a4a6a'; ctx.globalAlpha = .6; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      ctx.fillStyle = 'rgba(5,7,12,.6)'; ctx.fillRect(0, 0, W, H);
+      const x0 = W * .08, DS = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+      ctx.globalAlpha = xEase(T / .8); ctx.fillStyle = '#d9b26a'; ctx.fillRect(x0, H * .15, W * .04, 2); pvTrack('O TEMPO EM GOIÂNIA', x0 + W * .055, H * .15, u * .9, '#e8c98a', 600, SANS, u * .3); T2(`${DS[now.getDay()]}, ${now.getDate()} de ${PV_MES[now.getMonth()]}`, x0, H * .23, H * .045, '#f4ece0', 'italic 500', 'left', `'Lora',${SERIF}`); ctx.globalAlpha = 1;
+      if (!c) { pvVig(.5); pvGrain(.06); return; }
+      const dd = D.daily, key = Math.round(c.temperature_2m); if (!this.gtC || this.gtC.k !== key) this.gtC = { k: key, c: pvGoldTxt([key + '°'], H * .34, `300 $px 'Fraunces',${SERIF}`, 1) };
+      pvWipe(this.gtC.c, x0 - H * .05, H * .47 - this.gtC.c.height / 2, xEase((T - .4) / 1.3)); if (T > 3) pvSheen(this.gtC.c, x0 - H * .05, H * .47 - this.gtC.c.height / 2, ((T - 3) % 5) / 1.4);
+      const mx = Math.round(dd.temperature_2m_max[0]), mn = Math.round(dd.temperature_2m_min[0]), pr = dd.precipitation_probability_max[0] || 0, rx = W * .52, a2 = xEase((T - 1.2) / .8);
+      ctx.globalAlpha = a2; T2(CL_DESC(code), rx, H * .36, H * .065, '#ffffff', 300, 'left', `'Fraunces',${SERIF}`);
+      const frase = `Máxima de ${mx}°, mínima de ${mn}° e ${pr}% de chance de chuva. Sensação de ${Math.round(c.apparent_temperature)}°, umidade em ${Math.round(c.relative_humidity_2m)}%.`; wrapL(frase, W * .4, `400 ${u * 1.35}px ${SANS}`).slice(0, 4).forEach((l, j) => T2(l, rx, H * (.45 + j * .05), u * 1.35, 'rgba(255,255,255,.8)', 400, 'left', SANS));
+      const dica = pr >= 60 ? 'Leve o guarda-chuva.' : mx >= 33 ? 'Dia quente: beba bastante água.' : c.relative_humidity_2m < 30 ? 'Ar seco: hidrate-se.' : mn <= 14 ? 'Manhã fria: leve um casaco.' : 'Bom dia para trabalhar.'; T2(dica, rx, H * .67, u * 1.4, '#e8c98a', 'italic 500', 'left', `'Lora',${SERIF}`); ctx.globalAlpha = 1;
+      // curva das próximas 12 horas
+      const hr = D.hourly; if (hr && hr.time) { const i0 = Math.max(0, hr.time.findIndex(s => new Date(s) >= now) - 1), n = 12, tt = hr.temperature_2m.slice(i0, i0 + n); if (tt.length > 2) { const gx = x0, gw = W * .84, gy = H * .76, gh = H * .09, lo = Math.min(...tt) - 1, hi = Math.max(...tt) + 1, P = tt.map((v, i) => [gx + i / (tt.length - 1) * gw, gy + gh - (v - lo) / (hi - lo) * gh]), kk = xEase((T - 1.8) / 1.4);
+        ctx.save(); ctx.beginPath(); ctx.rect(gx - 4, gy - gh, (gw + 8) * kk, gh * 3); ctx.clip(); ctx.beginPath(); P.forEach((p, i) => { if (!i) ctx.moveTo(p[0], p[1]); else { const q = P[i - 1], mxp = (q[0] + p[0]) / 2; ctx.bezierCurveTo(mxp, q[1], mxp, p[1], p[0], p[1]); } }); const fl = ctx.createLinearGradient(0, gy, 0, gy + gh); fl.addColorStop(0, 'rgba(232,201,138,.35)'); fl.addColorStop(1, 'rgba(232,201,138,0)'); ctx.save(); ctx.lineTo(gx + gw, gy + gh + 4); ctx.lineTo(gx, gy + gh + 4); ctx.closePath(); ctx.fillStyle = fl; ctx.fill(); ctx.restore();
+          ctx.beginPath(); P.forEach((p, i) => { if (!i) ctx.moveTo(p[0], p[1]); else { const q = P[i - 1], mxp = (q[0] + p[0]) / 2; ctx.bezierCurveTo(mxp, q[1], mxp, p[1], p[0], p[1]); } }); ctx.strokeStyle = '#e8c98a'; ctx.lineWidth = 2; ctx.stroke();
+          P.forEach((p, i) => { if (i % 3) return; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, TAU); ctx.fill(); T2(Math.round(tt[i]) + '°', p[0], p[1] - u * 1.1, u * .95, '#fff', 600, 'center', SANS); T2(String(new Date(hr.time[i0 + i]).getHours()).padStart(2, '0') + 'h', p[0], gy + gh + u * 1.6, u * .85, 'rgba(255,255,255,.55)', 600, 'center', SANS); }); ctx.restore(); } }
+      pvVig(.5); pvGrain(.06); }
+  };
+
+  /* ---------- hoje na história: jornal antigo / terminal retrô ---------- */
+  const HI_PRO = {
+    jornal(T, dt, f, k) { const u = UU(), [md, yr, em, tit, txt] = f, [m, d] = md.split('-').map(Number), tb = pvImg('table');
+      ctx.fillStyle = '#1a0f08'; ctx.fillRect(0, 0, W, H); if (tb) pvCover(tb, 0, 0, W, H, 1.06 + T * .003); { const g = ctx.createRadialGradient(W * .3, -H * .1, 0, W * .35, H * .2, W * .9); g.addColorStop(0, 'rgba(255,220,170,.3)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+      const kk = xEase(T / 1.3), pw = Math.min(W * .74, H * 1.3), ph = H * .84, rot = (-3 + 2 * kk) * Math.PI / 180; ctx.save(); pvPaper(W / 2, H * .5 + (1 - kk) * H * .7, pw, ph, rot, 'paper', 'rgba(250,244,228,.55)'); ctx.save(); ctx.globalCompositeOperation = 'multiply';
+      const L = -pw / 2 + pw * .05, R = pw / 2 - pw * .05, ink = '#1c1610'; let y = -ph / 2 + ph * .07;
+      pvTrack(`EDIÇÃO HISTÓRICA · ${d} DE ${PV_MES[m - 1].toUpperCase()} DE ${yr}`, 0, y, ph * .022, '#4a3a2a', 600, SANS, u * .2, 'center'); y += ph * .03; ctx.fillStyle = ink; ctx.fillRect(L, y, R - L, 2); y += ph * .075;
+      ctx.font = `700 ${ph * .085}px 'Lora',${SERIF}`; let ms = ph * .085; const mw = ctx.measureText('O Diário Digital').width; if (mw > (R - L)) ms *= (R - L) / mw; T2('O Diário Digital', 0, y, ms, ink, 700, 'center', `'Lora',${SERIF}`); y += ph * .065; ctx.fillRect(L, y, R - L, 1); ctx.fillRect(L, y + 4, R - L, 2.5); y += ph * .045;
+      pvTrack(k === 0 ? 'HOJE NA HISTÓRIA DA TECNOLOGIA' : (k < 0 ? `HÁ ${-k} ${-k === 1 ? 'DIA' : 'DIAS'}` : `DAQUI A ${k} ${k === 1 ? 'DIA' : 'DIAS'}`) + ' NA HISTÓRIA DA TECNOLOGIA', 0, y, ph * .022, '#8a2a1a', 700, SANS, u * .15, 'center'); y += ph * .08;
+      let fs = ph * .1, TL; for (let g = 0; g < 6; g++) { TL = wrapL(tit, R - L, `700 ${fs}px 'Lora',${SERIF}`); if (TL.length <= 2) break; fs *= .88; } const tw = xEase((T - 1) / 1.2); TL.forEach((l, j) => { ctx.globalAlpha = tw; T2(l, 0, y + j * fs * 1.08, fs, ink, 700, 'center', `'Lora',${SERIF}`); }); ctx.globalAlpha = 1; y += TL.length * fs * 1.08 + ph * .02;
+      ctx.fillRect(-pw * .1, y - ph * .01, pw * .2, 1); y += ph * .05; T2(String(yr), 0, y + ph * .14, ph * .28, 'rgba(138,42,26,.1)', 700, 'center', `'Lora',${SERIF}`); const cw = (R - L - pw * .04) / 2, BL = wrapL(txt, cw, `400 ${ph * .046}px 'Lora',${SERIF}`), half = Math.ceil(BL.length / 2), ta = xEase((T - 2) / 1);
+      ctx.globalAlpha = ta; const B1 = wrapL(txt, R - L, `400 ${ph * .046}px 'Lora',${SERIF}`); if (B1.length <= 3) { B1.forEach((l, j) => T2(l, 0, y + j * ph * .062, ph * .046, '#2a2018', 'italic 400', 'center', `'Lora',${SERIF}`)); } else BL.forEach((l, j) => { const col = j < half ? 0 : 1, jj = col ? j - half : j; T2(l, L + col * (cw + pw * .04), y + jj * ph * .062, ph * .046, '#2a2018', 400, 'left', `'Lora',${SERIF}`); }); if (B1.length > 3) { ctx.fillStyle = 'rgba(28,22,16,.4)'; ctx.fillRect(L + cw + pw * .02, y - ph * .02, 1, Math.max(1, half) * ph * .062); } ctx.globalAlpha = 1;
+      const yb = ph / 2 - ph * .12; ctx.fillRect(L, yb - ph * .03, R - L, 1); T2(String(yr), L, yb + ph * .03, ph * .07, '#8a2a1a', 700, 'left', `'Lora',${SERIF}`); T2('CyberGaeco · curiosidades da tecnologia', R, yb + ph * .03, ph * .028, '#4a3a2a', 'italic 500', 'right', `'Lora',${SERIF}`);
+      ctx.restore(); ctx.restore(); pvVig(.5, .3); pvGrain(.06); },
+    terminal(T, dt, f, k) { const u = UU(), [md, yr, em, tit, txt] = f, [m, d] = md.split('-').map(Number);
+      ctx.fillStyle = '#050605'; ctx.fillRect(0, 0, W, H); ga('#1a3a1a', W * .7, W / 2, H / 2, .5);
+      const bw = W * .86, bh = H * .78, bx = (W - bw) / 2, by = H * .1, col = '#7dff9a';
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.8)'; ctx.shadowBlur = 30; const fg = ctx.createLinearGradient(0, by - u * 2, 0, by + bh + u * 2); fg.addColorStop(0, '#3a3a36'); fg.addColorStop(1, '#1a1a18'); ctx.fillStyle = fg; rr2(bx - u * 2, by - u * 2, bw + u * 4, bh + u * 4, u * 2.2); ctx.fill(); ctx.restore();
+      const sg = ctx.createRadialGradient(W / 2, by + bh / 2, 0, W / 2, by + bh / 2, bw * .7); sg.addColorStop(0, '#0c2210'); sg.addColorStop(1, '#030803'); ctx.fillStyle = sg; rr2(bx, by, bw, bh, u * 1.6); ctx.fill();
+      ctx.save(); ctx.beginPath(); rr2(bx, by, bw, bh, u * 1.6); ctx.clip(); ctx.shadowColor = col; ctx.shadowBlur = 8; ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      const lines = [`> HOJE_NA_HISTORIA --data ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`, '', `  ANO ........ ${yr}`, `  EVENTO ..... ${tit.toUpperCase()}`, ''].concat(wrapL(txt, bw * .8, `500 ${u * 1.7}px ${MONO}`).map(l => '  ' + l)).concat(['', k === 0 ? '> aconteceu exatamente hoje.' : k < 0 ? `> aconteceu há ${-k} dia(s), em ${yr}.` : `> acontece daqui a ${k} dia(s), lá em ${yr}.`]);
+      let chars = Math.floor((T - .6) * 38), y = by + u * 3; for (const l of lines) { if (chars <= 0) break; const s = l.slice(0, chars); chars -= l.length + 4; const big = l.startsWith('  ANO'); ctx.font = `${big ? 700 : 500} ${u * (big ? 2.4 : 1.7)}px ${MONO}`; ctx.fillText(s, bx + u * 3, y); y += u * (big ? 3.6 : 2.7); }
+      if (Math.floor(T * 2) % 2) ctx.fillRect(bx + u * 3 + (chars < 0 ? 0 : 0), y - u * .7, u * .8, u * 1.4);
+      ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let yy = by; yy < by + bh; yy += 3) ctx.fillRect(bx, yy, bw, 1); const sy = by + ((T * .15) % 1) * bh, sl = ctx.createLinearGradient(0, sy - u * 4, 0, sy); sl.addColorStop(0, 'rgba(125,255,154,0)'); sl.addColorStop(1, 'rgba(125,255,154,.06)'); ctx.fillStyle = sl; ctx.fillRect(bx, sy - u * 4, bw, u * 4);
+      const gl = ctx.createRadialGradient(bx + bw * .3, by + bh * .2, 0, bx + bw * .3, by + bh * .2, bw * .6); gl.addColorStop(0, 'rgba(255,255,255,.06)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gl; ctx.fillRect(bx, by, bw, bh); ctx.restore();
+      T2('CYBERGAECO · TERMINAL 1983', bx + bw, by + bh + u * 3.2, u * .8, 'rgba(200,200,190,.4)', 700, 'right', MONO); ctx.fillStyle = Math.floor(T * 1.5) % 2 ? '#7dff9a' : '#2a5a32'; ctx.beginPath(); ctx.arc(bx + u, by + bh + u * 3.2, u * .35, 0, TAU); ctx.fill();
+      pvVig(.55); pvGrain(.06); }
+  };
+
+  /* ---------- contagem: luxo dourado / neve ---------- */
+  const CN_PRO = {
+    luxo(T, dt, A, v) { const u = UU(), im = pvImg('natal'); ctx.fillStyle = '#0a0406'; ctx.fillRect(0, 0, W, H); if (im) pvCover(im, 0, 0, W, H, 1.1 + T * .005, .5, .5); ctx.fillStyle = 'rgba(8,3,5,.62)'; ctx.fillRect(0, 0, W, H); pvDust(this, T, 50);
+      ctx.globalAlpha = xEase(T / .8); pvTrack(A.sub.toUpperCase(), W / 2, H * .15, u * 1, '#e8c98a', 600, SANS, u * .4, 'center'); ctx.globalAlpha = 1;
+      if (!this.gN || this.gN.t !== A.t) this.gN = { t: A.t, c: pvGoldTxt([A.t === 'NATAL' ? 'Natal' : A.t], H * .16, `300 $px 'Fraunces',${SERIF}`, 1, 'center') }; pvWipe(this.gN.c, W / 2 - this.gN.c.width / 2, H * .28 - this.gN.c.height / 2, xEase((T - .3) / 1.2)); if (T > 3) pvSheen(this.gN.c, W / 2 - this.gN.c.width / 2, H * .28 - this.gN.c.height / 2, ((T - 3) % 5) / 1.4);
+      const lb = ['DIAS', 'HORAS', 'MINUTOS', 'SEGUNDOS'], cw = Math.min(W * .16, H * .27), gap = cw * .14, x0 = W / 2 - (cw * 4 + gap * 3) / 2, y = H * .44, ch = cw * 1.1;
+      v.forEach((n, i) => { const x = x0 + i * (cw + gap), ap = xEase((T - .5 - i * .12) / .6); if (ap <= 0) return; ctx.globalAlpha = ap;
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8; const g = ctx.createLinearGradient(0, y, 0, y + ch); g.addColorStop(0, '#2a1a12'); g.addColorStop(.5, '#1a0e0a'); g.addColorStop(.5, '#120806'); g.addColorStop(1, '#1e120c'); ctx.fillStyle = g; rr2(x, y, cw, ch, u); ctx.fill(); ctx.restore();
+        const gg = ctx.createLinearGradient(x, y, x + cw, y + ch); [[0, '#f8e08e'], [.4, '#a87522'], [.6, '#f2d27a'], [1, '#9a6a1e']].forEach(([a, c]) => gg.addColorStop(a, c)); ctx.strokeStyle = gg; ctx.lineWidth = 1.5; rr2(x, y, cw, ch, u); ctx.stroke(); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(x, y + ch / 2 - 1, cw, 2);
+        const s = String(n).padStart(2, '0'); ctx.font = `300 ${cw * (s.length > 2 ? .44 : .58)}px 'Fraunces',${SERIF}`; ctx.fillStyle = gg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x + cw / 2, y + ch * .48);
+        pvTrack(lb[i], x + cw / 2, y + ch + u * 1.8, cw * .085, '#e8c98a', 600, SANS, u * .2, 'center'); ctx.globalAlpha = 1; });
+      const d = A.d, DS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado']; T2(`${DS[d.getDay()]}, ${d.getDate()} de ${PV_MES[d.getMonth()]}`, W / 2, H * .82, u * 1.4, 'rgba(244,236,224,.75)', 'italic 500', 'center', `'Lora',${SERIF}`);
+      pvVig(.5); pvGrain(.06); },
+    neve(T, dt, A, v) { const u = UU(), im = pvImg('neve'); ctx.fillStyle = '#06101e'; ctx.fillRect(0, 0, W, H); if (im) pvCover(im, 0, 0, W, H, 1.1 + T * .01, .5, .5 - T * .004);
+      if (!this.sf) this.sf = Array.from({ length: 120 }, () => ({ x: Math.random(), y: Math.random(), s: .3 + Math.random() * 1.4, v: .02 + Math.random() * .05, w: Math.random() * TAU })); const dot = pvDot(); ctx.save(); ctx.globalCompositeOperation = 'lighter'; this.sf.forEach(p => { p.y += p.v * dt * (.6 + p.s * .4); if (p.y > 1.03) p.y = -.03; const x = (p.x + Math.sin(T * .5 + p.w) * .015) * W, r = u * .35 * p.s; ctx.globalAlpha = .35 + p.s * .3; ctx.drawImage(dot, x - r, p.y * H - r, r * 2, r * 2); }); ctx.restore(); ctx.globalAlpha = 1;
+      ctx.fillStyle = 'rgba(4,10,24,.35)'; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = xEase(T / .8); pvTrack(A.sub.toUpperCase(), W / 2, H * .15, u * 1, 'rgba(230,240,255,.85)', 600, SANS, u * .4, 'center'); T2(A.t === 'NATAL' ? 'Natal' : A.t, W / 2, H * .28, H * .15, '#ffffff', 300, 'center', `'Fraunces',${SERIF}`); ctx.globalAlpha = 1;
+      const lb = ['dias', 'horas', 'minutos', 'segundos'], cw = Math.min(W * .17, H * .28), gap = cw * .12, x0 = W / 2 - (cw * 4 + gap * 3) / 2, y = H * .44, ch = cw;
+      v.forEach((n, i) => { const x = x0 + i * (cw + gap), ap = xEase((T - .5 - i * .12) / .6); if (ap <= 0) return; ctx.globalAlpha = ap; ctx.fillStyle = 'rgba(255,255,255,.12)'; rr2(x, y + (1 - ap) * u * 2, cw, ch, u * 1.6); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.stroke(); const hl = ctx.createLinearGradient(0, y, 0, y + ch * .5); hl.addColorStop(0, 'rgba(255,255,255,.18)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = hl; rr2(x, y, cw, ch * .5, u * 1.6); ctx.fill();
+        const s = String(n).padStart(2, '0'); T2(s, x + cw / 2, y + ch * .45, cw * (s.length > 2 ? .4 : .52), '#ffffff', 300, 'center', `'Fraunces',${SERIF}`); T2(lb[i], x + cw / 2, y + ch * .82, cw * .11, 'rgba(230,240,255,.8)', 'italic 500', 'center', `'Lora',${SERIF}`); ctx.globalAlpha = 1; });
+      pvVig(.45); pvGrain(.05); }
+  };
+
+  const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista'];
   const amorCarta = (id, o) => ({ id, name: 'nós amamos · ' + o.nome, el: $(`[data-scene=${id}]`),
     setup() { this.hp = []; this.sp = []; },
-    enter() { this.t0 = null; this.hp = []; this.sp = []; this.cf = []; this.boom = 0; this.gt = null; this.nc = null; this.wx = null; this.bul = null; this.du = null; const k = 'cgV_' + id, n = LS.get(k, Math.floor(Math.random() * AMOR_V.length)); this.st = (n + 1) % AMOR_V.length; LS.set(k, this.st); },
-    frame(t, dt) { return [amorPro.fCinema, amorPro.fCarta, amorPro.fPlaca, amorPro.fLetreiro][this.st || 0].call(this, t, dt, o); },
+    enter() { this.t0 = null; this.hp = []; this.sp = []; this.cf = []; this.boom = 0; this.gt = null; this.nc = null; this.wx = null; this.bul = null; this.du = null; this.ne = null; this.mf = null; this.rv = null; const k = 'cgV_' + id, n = LS.get(k, Math.floor(Math.random() * AMOR_V.length)); this.st = (n + 1) % AMOR_V.length; LS.set(k, this.st); },
+    frame(t, dt) { return [amorPro.fCinema, amorPro.fCarta, amorPro.fPlaca, amorPro.fLetreiro, amorPro.fNeon, amorPro.fMarmore, amorPro.fRevista][this.st || 0].call(this, t, dt, o); },
     fLetreiro(t, dt) { const T = xT(this, t), u = UU(), P = o.pal, cx = W / 2, cy = H * .44, bw = Math.min(W * .8, H * 1.4), bh = bw * .46, bx = cx - bw / 2, by = cy - bh / 2;
       ctx.fillStyle = '#07060c'; ctx.fillRect(0, 0, W, H);
       [[.12, -1], [.88, 1]].forEach(([x, s], i) => { const a = s * .35 + Math.sin(T * .7 + i * 2) * .22, L = H * 1.25; ctx.save(); ctx.translate(W * x, -10); ctx.rotate(a); const g = ctx.createLinearGradient(0, 0, 0, L); g.addColorStop(0, 'rgba(255,240,200,.26)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-W * .015, 0); ctx.lineTo(W * .015, 0); ctx.lineTo(W * .15, L); ctx.lineTo(-W * .15, L); ctx.closePath(); ctx.fill(); ctx.restore(); });
@@ -13264,9 +13435,9 @@ function H_medalha() {
         const sp = Math.min(1, Math.max(0, (T - 1.2) / .35)); if (sp < 1) { const r = eh * .16 * (1 + sp * .6); ctx.globalAlpha = 1 - sp; ctx.fillStyle = '#b3122e'; ctx.beginPath(); ctx.arc(cx, ey + eh * .5, r, 0, TAU); ctx.fill(); ctx.strokeStyle = '#7d0b1f'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, ey + eh * .5, r * .78, 0, TAU); ctx.stroke(); T2(o.ini, cx, ey + eh * .5, r * .9, '#ffd6dc', 700, 'center', SERIF); ctx.globalAlpha = 1; }
         if (T < 1.4) T2('para: ' + o.nome, ex + ew * .08, ey + eh * .82, eh * .075, shade(P.env, -.55), 700, 'left', SERIF); }
     } });
-  const amorGab = amorCarta('amorgab', { nome: 'Dra. Gabriella Clementino', ini: 'GC', pre: 'Nós amamos a coordenadora,', cargo: 'Coordenação-Geral do GAECO', area: 'MPGO / GAECO · RECADO DA EQUIPE', pal: { bg1: '#2a0a1c', bg2: '#4a1030', glow: '#ff7aa8', heart: '#ff5a8a', env: '#f2c9d4', line: '#d98aa6', ink: '#8a1a44', tone: '#c2185b', ink2: '#3a1830' } });
-  const amorFab = amorCarta('amorfab', { nome: 'Dr. Fabrício Lamas', ini: 'FL', pre: 'Nós amamos o coordenador,', cargo: 'Coordenação do CyberGAECO', area: 'MPGO / CYBERGAECO · RECADO DA EQUIPE', pal: { bg1: '#06122a', bg2: '#0e2a4a', glow: '#3dfcff', heart: '#ff5a7a', env: '#cfe0f2', line: '#7fa8d0', ink: '#123a6a', tone: '#1e5aa8', ink2: '#13284a' } });
-  const amorCar = amorCarta('amorcar', { nome: 'Dr. Carlos Wolff', ini: 'CW', pre: 'Nós amamos o coordenador,', cargo: 'Coordenação de Segurança Institucional e Inteligência', area: 'MPGO / CSI · RECADO DA EQUIPE', pal: { bg1: '#0a1a12', bg2: '#163a26', glow: '#f2c46a', heart: '#ff5a7a', env: '#e9dcbc', line: '#b89a5a', ink: '#1f4a30', tone: '#2e7d4f', ink2: '#1e2e22' } });
+  const amorGab = amorCarta('amorgab', { nome: 'Dra. Gabriella Clementino', ini: 'GC', pre: 'Nós amamos a coordenadora,', cargo: 'Coordenação-Geral do GAECO', area: 'MPGO / GAECO · RECADO DA EQUIPE', pal: { bg1: '#2a0a1c', bg2: '#4a1030', glow: '#ff7aa8', heart: '#ff5a8a', env: '#f2c9d4', line: '#d98aa6', ink: '#8a1a44', tone: '#c2185b', ink2: '#3a1830', neon: '#ff4fa3', neon2: '#7fe3ff' } });
+  const amorFab = amorCarta('amorfab', { nome: 'Dr. Fabrício Lamas', ini: 'FL', pre: 'Nós amamos o coordenador,', cargo: 'Coordenação do CyberGAECO', area: 'MPGO / CYBERGAECO · RECADO DA EQUIPE', pal: { bg1: '#06122a', bg2: '#0e2a4a', glow: '#3dfcff', heart: '#ff5a7a', env: '#cfe0f2', line: '#7fa8d0', ink: '#123a6a', tone: '#1e5aa8', ink2: '#13284a', neon: '#3dd9ff', neon2: '#ff5f9e' } });
+  const amorCar = amorCarta('amorcar', { nome: 'Dr. Carlos Wolff', ini: 'CW', pre: 'Nós amamos o coordenador,', cargo: 'Coordenação de Segurança Institucional e Inteligência', area: 'MPGO / CSI · RECADO DA EQUIPE', pal: { bg1: '#0a1a12', bg2: '#163a26', glow: '#f2c46a', heart: '#ff5a7a', env: '#e9dcbc', line: '#b89a5a', ink: '#1f4a30', tone: '#2e7d4f', ink2: '#1e2e22', neon: '#ffc93d', neon2: '#5dff9b' } });
 
   /* ---------- clima em Goiânia (Open-Meteo, grátis e sem chave) ---------- */
   const CL_URL = 'https://api.open-meteo.com/v1/forecast?latitude=-16.6869&longitude=-49.2648&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=6';
@@ -13301,9 +13472,10 @@ function H_medalha() {
   NT.load(); setTimeout(() => NT.fetch(), 3000); setInterval(() => NT.fetch(), 30 * 60 * 1000); window.__NT = NT;
   const clima = {
     id: 'clima', name: 'clima e notícia da semana', el: $('[data-scene=clima]'),
-    setup() {}, enter() { this.t0 = null; CL.fetch(); NT.fetch(); this.ni = (this.ni == null ? 0 : this.ni); },
+    setup() {}, enter() { this.t0 = null; CL.fetch(); NT.fetch(); this.ni = (this.ni == null ? 0 : this.ni); this.st = pvVar('clima', 3); this.dr = null; },
     skip() { return !CL.ok() && !(NT.data && NT.data.itens && NT.data.itens.length); },
-    frame(t, dt) {
+    frame(t, dt) { const gt = this.el.querySelector('.game-top'); if (gt) gt.style.visibility = this.st ? 'hidden' : ''; if (this.st) { const T = T3(this, t), D = CL.ok() ? CL.data : null, N = NT.data && NT.data.itens && NT.data.itens.length ? NT.data.itens : null; return CL_PRO[['', 'janela', 'editorial'][this.st]].call(Object.assign(this, { foto: CL_PRO.foto }), T, dt, D, N); } return this.fClassic(t, dt); },
+    fClassic(t, dt) {
       const T = T3(this, t), u = UU(), D = CL.ok() ? CL.data : null, N = NT.data && NT.data.itens && NT.data.itens.length ? NT.data.itens : null;
       const code = D ? D.current.weather_code : 2, night = D ? !D.current.is_day : 0, kind = CL_KIND(code);
       const bg = ctx.createLinearGradient(0, 0, W, H); const pal = night ? ['#0a1030', '#24204a'] : kind === 'sol' ? ['#1f63c8', '#6ab0f0'] : kind === 'parcial' ? ['#2a5aa8', '#86b4e0'] : kind === 'nuvem' ? ['#3a4a68', '#8a9ab4'] : ['#1a2238', '#46567a']; bg.addColorStop(0, pal[0]); bg.addColorStop(1, pal[1]); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -14512,7 +14684,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797215351';
+window.__VER = '1797216247';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
