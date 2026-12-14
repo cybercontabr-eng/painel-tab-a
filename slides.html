@@ -13752,6 +13752,19 @@ function H_medalha() {
     ctx.globalAlpha = xEase((T - 2.4) / .8); pvTrack(o.cargo.toUpperCase(), cx, H * .69, Math.min(u * 1, W * .7 / (o.cargo.length * .72)), 'rgba(255,255,255,.8)', 500, SANS, u * .22, 'center'); T2('com carinho, Equipe CyberGaeco', cx, H * .78, u * 1.45, '#e8c98a', 'italic 500', 'center', `'Lora',${SERIF}`); ctx.globalAlpha = 1;
     pvVig(.45); pvGrain(.06); };
 
+  /* ---------- lote 11: pódio da semana como placar de TV ---------- */
+  const PD_PRO = { placar(T, dt) { const u = UU(), R = (this.R || []).slice(0, 6), cu = pvImg('curtain'), bk = pvImg('bokehb'); ctx.fillStyle = '#04060c'; ctx.fillRect(0, 0, W, H); if (bk) { pvCover(bk, 0, 0, W, H, 1.12 + T * .004); ctx.fillStyle = 'rgba(3,5,12,.72)'; ctx.fillRect(0, 0, W, H); }
+      const x0 = W * .12, w = W * .76, top = H * .2, rh = H * .1; ctx.globalAlpha = xEase(T / .7); ctx.fillStyle = '#d9b26a'; ctx.fillRect(x0, H * .12, W * .04, 2); pvTrack('PÓDIO DA SEMANA · RANKING GERAL DOS JOGOS', x0 + W * .052, H * .12, u * .95, '#e8c98a', 600, SANS, u * .35); ctx.globalAlpha = 1;
+      const mx = Math.max(1, ...R.map(r => r.p)); R.forEach((r, i) => { const y = top + i * rh, k = xEase((T - .4 - i * .2) / .6), kb = xEase((T - .9 - i * .2) / 1.2); if (k <= 0) return; ctx.globalAlpha = k; const gx = x0 + (1 - k) * W * .1;
+        const g = ctx.createLinearGradient(gx, 0, gx + w, 0); g.addColorStop(0, i === 0 ? 'rgba(217,178,106,.35)' : 'rgba(255,255,255,.1)'); g.addColorStop(1, 'rgba(255,255,255,.02)'); ctx.fillStyle = g; ctx.fillRect(gx, y, w, rh - u * .6); ctx.fillStyle = i === 0 ? '#e8c98a' : i === 1 ? '#c8ced8' : i === 2 ? '#d09a64' : 'rgba(255,255,255,.25)'; ctx.fillRect(gx, y, u * .5, rh - u * .6);
+        ctx.font = `300 ${rh * .62}px 'Fraunces',${SERIF}`; ctx.fillStyle = i < 3 ? pvGoldFill(0, y + rh * .45, rh * .62) : 'rgba(255,255,255,.6)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), gx + u * 3.4, y + rh * .45);
+        T2(r.n, gx + u * 6.5, y + rh * .45, njFit(r.n, w * .4, rh * .38), '#fff', 600, 'left', `'Lora',${SERIF}`);
+        const bx = gx + w * .52, bw = w * .32; ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(bx, y + rh * .4, bw, u * .5); const bg = ctx.createLinearGradient(bx, 0, bx + bw, 0); bg.addColorStop(0, '#a87522'); bg.addColorStop(1, '#f6dc8a'); ctx.fillStyle = bg; ctx.fillRect(bx, y + rh * .4, bw * (r.p / mx) * kb, u * .5);
+        T2(Math.round(r.p * kb) + ' pts', gx + w - u * 1.2, y + rh * .45, rh * .3, '#fff', 700, 'right', SANS);
+        if (r.up != null && r.up > 0 && T > 2.5) T2('▲' + r.up, bx - u * .8, y + rh * .45, rh * .22, '#5dff9b', 800, 'right', SANS); ctx.globalAlpha = 1; });
+      if (this.hero && T > 3) { const a = xEase((T - 3) / .8), y = top + R.length * rh + u * 1.6; ctx.globalAlpha = a; T2(`⭐ Quem mais subiu: ${this.hero.n}`, x0, Math.min(H * .86, y), u * 1.4, '#e8c98a', 'italic 500', 'left', `'Lora',${SERIF}`); ctx.globalAlpha = 1; }
+      pvVig(.5); pvGrain(.06); } };
+
   const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista', 'fogos'];
   const amorCarta = (id, o) => ({ id, name: 'nós amamos · ' + o.nome, el: $(`[data-scene=${id}]`),
     setup() { this.hp = []; this.sp = []; },
@@ -14305,6 +14318,7 @@ function H_medalha() {
   pvMultiDom(desejos, 3, function (st, T, dt) { return DS_PRO[st === 1 ? 'lanternas' : 'marmore'].call(this, T, dt); });
   pvMulti(atuacao, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, ATU_F, ATU_N, 'Atuação do CyberGaeco'); });
   pvMulti(gaecofotos, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, GAECO_F, [[50, '', 'operações', ''], [591, '', 'mandados de busca', ''], [223, '', 'prisões', ''], [324, '', 'registros na imprensa', '']], 'Atuação do GAECO'); });
+  pvMulti(podio, 2, function (st, T, dt) { return PD_PRO.placar.call(this, T, dt); }, function () { return this.R && this.R.length >= 3; });
   pvMulti(gaeconum, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'numHolofote' : 'numRelatorio'].call(this, T, dt); });
   pvMulti(gaeco2026, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'creditos' : 'quadro'].call(this, T, dt); });
   pvMulti(gaeco15, 2, function (st, T, dt) { return GX_PRO.linha15.call(this, T, dt); });
@@ -15095,7 +15109,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797233212';
+window.__VER = '1797233412';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
