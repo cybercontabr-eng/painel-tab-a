@@ -12271,7 +12271,7 @@ function H_medalha() {
     id: 'aniver', name: 'aniversariantes do mês', el: $('[data-scene=aniver]'),
     setup() { this.sp = []; this.conf = []; },
     skip() { const C = CT.get(), m = new Date().getMonth(); return !anivDe(C.aniv, m).length; },
-    enter() { this.t0 = null; const C = CT.get(), now = new Date(); this.m = now.getMonth(); this.L = anivDe(C.aniv, this.m); this.today = this.m === now.getMonth() ? now.getDate() : -1; this.boom = 0; this.st = pvVar('aniver', 10); this.anN = null; this.gF = null; this.fw = null; },
+    enter() { this.t0 = null; const C = CT.get(), now = new Date(); this.m = now.getMonth(); this.L = anivDe(C.aniv, this.m); this.today = this.m === now.getMonth() ? now.getDate() : -1; this.boom = 0; this.st = pvVar('aniver', 8); this.anN = null; this.gF = null; this.fw = null; },
     load() { this.enter(); },
     festa(T, dt, u, a, fotos, L) {
       const k = sm(Math.min(1, T / .9)), now = new Date();
@@ -12304,7 +12304,7 @@ function H_medalha() {
     },
     frame(t, dt) { const L = this.L || [], fot = a => (a.f || []).map(id => FT.img(id)).filter(Boolean).length || ANIV_IMG[anivNome(a.n)], festa = L.some(a => +a.d === this.today && fot(a)), gt = this.el.querySelector('.game-top'), pro = this.st && !festa;
       if (gt) gt.style.visibility = pro ? 'hidden' : ''; if (!pro) return this.fClassic(t, dt); const T = T3(this, t);
-      ANV_PRO[['', 'baloes', 'bolo', 'calendario', 'neon', 'fogos', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st]].call(this, T, dt, L, MESES[this.m], this.today); },
+      ANV_PRO[['', 'baloes', 'bolo', 'calendario', 'neon', 'fogos', 'g_lousa', 'g_kraft'][this.st]].call(this, T, dt, L, MESES[this.m], this.today); },
     fClassic(t, dt) {
       const T = T3(this, t), u = Math.min(W / 88, H / 50), L = this.L || [];
       const fotosDe = a => { const P = (a.f || []).map(id => FT.img(id)).filter(Boolean); return P.length ? P : ANIV_IMG[anivNome(a.n)] || null; };
@@ -12390,11 +12390,11 @@ function H_medalha() {
     id: 'avisos', name: 'avisos', el: $('[data-scene=avisos]'), k: -1, PER: 9,
     setup() {},
     skip() { return !avAtivos().length; },
-    enter() { this.t0 = null; this.L = avAtivos(); this.k = (this.k + 1) % Math.max(1, this.L.length); this.st = pvVar('avisos', 10); },
+    enter() { this.t0 = null; this.L = avAtivos(); this.k = (this.k + 1) % Math.max(1, this.L.length); this.st = pvVar('avisos', 8); },
     load() { this.L = avAtivos(); },
     frame(t, dt) { if (!this.st) return this.fClassic(t, dt); const T = T3(this, t), L = this.L || []; if (!L.length) return;
       const n = Math.floor(T / this.PER), i = (this.k + n) % L.length, a = L[i], lt = T - n * this.PER, k = Math.max(0, sm(Math.min(1, lt / .7)) * Math.min(1, (this.PER - lt) / .5 + (L.length < 2 ? 9 : 0))), im = a.foto ? FT.img(a.foto) : null;
-      AV_PRO[['', 'cortica', 'comunicado', 'painel', 'neon', 'manchete', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st]].call(this, T, a, i, lt, k, im); },
+      AV_PRO[['', 'cortica', 'comunicado', 'painel', 'neon', 'manchete', 'g_lousa', 'g_kraft'][this.st]].call(this, T, a, i, lt, k, im); },
     fClassic(t, dt) {
       const T = T3(this, t), u = Math.min(W / 88, H / 50), L = this.L || []; if (!L.length) return;
       const n = Math.floor(T / this.PER), i = (this.k + n) % L.length, a = L[i], lt = T - n * this.PER, k = sm(Math.min(1, lt / .7)) * Math.min(1, (this.PER - lt) / .5 + (L.length < 2 ? 9 : 0));
@@ -12453,8 +12453,8 @@ function H_medalha() {
   const contaNatal = { id: 'contanatal', name: 'contagem regressiva · Natal e Ano-Novo', el: $('[data-scene=contanatal]'),
     setup() { const r = seedR(9); this.sn = Array.from({ length: 140 }, () => ({ x: r(), y: r(), s: .5 + r() * 1.6, v: .015 + r() * .04, w: r() * TAU })); },
     skip() { const n = new Date(); return !(n.getMonth() === 11 || (n.getMonth() === 10 && n.getDate() >= 25)); },
-    enter() { this.t0 = null; this.lv = []; this.ch = []; this.st = pvVar('contanatal', 8); },
-    frame(t, dt) { if (this.st) { const T = xT(this, t), A = contAlvo(), sec = Math.floor(Math.max(0, A.d - Date.now()) / 1000), v = [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60]; return CN_PRO[['', 'luxo', 'neve', 'cinema', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st]].call(this, T, dt, A, v); } return this.fClassic(t, dt); },
+    enter() { this.t0 = null; this.lv = []; this.ch = []; this.st = pvVar('contanatal', 6); },
+    frame(t, dt) { if (this.st) { const T = xT(this, t), A = contAlvo(), sec = Math.floor(Math.max(0, A.d - Date.now()) / 1000), v = [Math.floor(sec / 86400), Math.floor(sec / 3600) % 24, Math.floor(sec / 60) % 60, sec % 60]; return CN_PRO[['', 'luxo', 'neve', 'cinema', 'g_lousa', 'g_kraft'][this.st]].call(this, T, dt, A, v); } return this.fClassic(t, dt); },
     fClassic(t, dt) { const T = xT(this, t), u = UU(), A = contAlvo(), ms = Math.max(0, A.d - Date.now()), sec = Math.floor(ms / 1000);
       xBg('#06122a', '#1b0a2e'); const gl = ctx.createRadialGradient(W / 2, H * .55, 10, W / 2, H * .55, W * .6); gl.addColorStop(0, A.t === 'NATAL' ? 'rgba(255,80,80,.18)' : 'rgba(255,211,107,.18)'); gl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#fff'; this.sn.forEach(p => { p.y += p.v * dt * (1 + p.s * .3); if (p.y > 1.02) { p.y = -.02; } const x = (p.x + Math.sin(T * .6 + p.w) * .01) * W; ctx.globalAlpha = .35 + p.s * .25; ctx.beginPath(); ctx.arc(x, p.y * H, p.s * u * .18, 0, TAU); ctx.fill(); }); ctx.globalAlpha = 1;
@@ -12521,8 +12521,8 @@ function H_medalha() {
     pick() { const n = new Date(), y = n.getFullYear(), doy = (m, d) => (Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5, td = doy(n.getMonth() + 1, n.getDate()); let bd = 1e9, cand = [];
       TECH_H.forEach(f => { const [m, d] = f[0].split('-').map(Number); let k = doy(m, d) - td; if (k > 182) k -= 365; if (k < -182) k += 365; const sc = Math.abs(k) + (k > 0 ? .5 : 0); if (sc < bd - .01) { bd = sc; cand = [{ f, k }]; } else if (Math.abs(sc - bd) < .01) cand.push({ f, k }); });
       const c = cand[Math.floor(Math.random() * cand.length)]; this.f = c.f; this.k = c.k; const mm = c.f[0].slice(0, 2); this.mes = TECH_H.filter(f => f[0].slice(0, 2) === mm); },
-    enter() { this.t0 = null; this.pick(); this.st = pvVar('historia', 8); },
-    frame(t, dt) { if (this.st) { const T = xT(this, t); return HI_PRO[['', 'jornal', 'terminal', 'museu', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st]].call(this, T, dt, this.f, this.k); } return this.fClassic(t, dt); },
+    enter() { this.t0 = null; this.pick(); this.st = pvVar('historia', 6); },
+    frame(t, dt) { if (this.st) { const T = xT(this, t); return HI_PRO[['', 'jornal', 'terminal', 'museu', 'g_lousa', 'g_kraft'][this.st]].call(this, T, dt, this.f, this.k); } return this.fClassic(t, dt); },
     fClassic(t, dt) { const T = xT(this, t), u = UU(), [md, yr, em, tit, txt] = this.f, [m, d] = md.split('-').map(Number), k = this.k, now = new Date();
       xBg('#0a0f24', '#140a28'); ctx.strokeStyle = 'rgba(120,180,255,.06)'; ctx.lineWidth = 1; for (let x = (T * 12) % 40; x < W; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
       const hd = k === 0 ? 'HOJE NA HISTÓRIA DA TECNOLOGIA' : Math.abs(k) <= 7 ? (k < 0 ? `HÁ ${-k} ${-k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA` : `DAQUI A ${k} ${k === 1 ? 'DIA' : 'DIAS'}, NA HISTÓRIA DA TECNOLOGIA`) : 'NESTA ÉPOCA, NA HISTÓRIA DA TECNOLOGIA';
@@ -13372,8 +13372,8 @@ function H_medalha() {
   const pvIco = (x, y, r, ok) => { ctx.save(); if (ok) { ctx.fillStyle = '#2fbf71'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = r * .28; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x - r * .45, y + r * .02); ctx.lineTo(x - r * .1, y + r * .38); ctx.lineTo(x + r * .5, y - r * .35); ctx.stroke(); }
     else { ctx.fillStyle = '#f0a020'; ctx.beginPath(); ctx.moveTo(x, y - r * 1.05); ctx.lineTo(x + r * 1.05, y + r * .85); ctx.lineTo(x - r * 1.05, y + r * .85); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#1a1206'; ctx.fillRect(x - r * .11, y - r * .45, r * .22, r * .7); ctx.beginPath(); ctx.arc(x, y + r * .48, r * .13, 0, TAU); ctx.fill(); } ctx.restore(); };
   const dicaPro = { id: 'dicapro', name: 'dicas de segurança · novo visual', el: $('[data-scene=dicapro]'),
-    setup() {}, enter() { this.t0 = null; this.di = pvVar('dicapro_d', DICA_PRO.length); this.st = pvVar('dicapro_s', 8); },
-    frame(t, dt) { const T = xT(this, t), D = DICA_PRO[this.di]; if (this.st > 3) return dicaPro[['g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st - 4]](T, D); return this.st === 3 ? this.neon(T, D) : this.st === 2 ? this.manchete(T, D) : this.st ? this.dossie(T, D) : this.alerta(T, D); },
+    setup() {}, enter() { this.t0 = null; this.di = pvVar('dicapro_d', DICA_PRO.length); this.st = pvVar('dicapro_s', 6); },
+    frame(t, dt) { const T = xT(this, t), D = DICA_PRO[this.di]; if (this.st > 3) return dicaPro[['g_lousa', 'g_kraft'][this.st - 4]](T, D); return this.st === 3 ? this.neon(T, D) : this.st === 2 ? this.manchete(T, D) : this.st ? this.dossie(T, D) : this.alerta(T, D); },
     alerta(T, D) { const u = UU(), im = pvImg('chuva'); ctx.fillStyle = '#05070c'; ctx.fillRect(0, 0, W, H); if (im) { pvCover(im, 0, 0, W, H, 1.15 + T * .005); ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.globalAlpha = .55; ctx.fillStyle = '#6a1020'; ctx.fillRect(0, 0, W, H); ctx.restore(); } ctx.fillStyle = 'rgba(5,4,8,.72)'; ctx.fillRect(0, 0, W, H);
       const x0 = W * .07, a0 = xEase(T / .7); ctx.globalAlpha = a0; ctx.font = `800 ${u * .95}px ${SANS}`; const tw = ctx.measureText(D.tag).width + D.tag.length * u * .25 + u * 2.4; ctx.fillStyle = '#e8203f'; rr2(x0, H * .13 - u * 1.2, tw, u * 2.4, u * 1.2); ctx.fill(); pvTrack(D.tag, x0 + u * 1.2, H * .13, u * .95, '#fff', 800, SANS, u * .25); pvTrack('SEGURANÇA DIGITAL · CYBERGAECO', x0 + tw + u * 1.2, H * .13, u * .85, 'rgba(255,255,255,.6)', 600, SANS, u * .25); ctx.globalAlpha = 1;
       let fs = H * .1; ctx.font = `300 ${fs}px 'Fraunces',${SERIF}`; const mw = ctx.measureText(D.tit).width; if (mw > W * .86) fs *= W * .86 / mw; const k1 = xEase((T - .3) / .9); ctx.globalAlpha = k1; T2(D.tit, x0, H * .27 + (1 - k1) * u * 1.5, fs, '#ffffff', 300, 'left', `'Fraunces',${SERIF}`); ctx.globalAlpha = 1;
@@ -13901,7 +13901,7 @@ function H_medalha() {
   /* ---------- foto do dia: Goiânia e Goiás ---------- */
   const GO_FOTOS = [["as/b674a4692864.jpg", "Parque Vaca Brava", "Setor Bueno · Goiânia", "romilsondequeiroz"], ["as/48b197759ef6.jpg", "Reflexos no lago", "Goiânia", "LucianoMasan"], ["as/d86ecc6b999c.jpg", "Coreto em art déco", "Goiânia", "lucasgbotelho0"], ["as/bcee9cdb837a.jpg", "Fachada de teatro em art déco", "Goiânia", "lucasgbotelho0"], ["as/24f227fe21fe.jpg", "Viaduto Latif Sebba", "Goiânia", "romilsondequeiroz"], ["as/e25a11508fae.jpg", "Goiânia vista do alto", "fim de tarde", "brauliofrancorj"], ["as/60bce8896769.jpg", "Setor Bueno visto do alto", "Goiânia", "romilsondequeiroz"], ["as/b413b4ed37a3.jpg", "Aparecida de Goiânia", "região metropolitana", "AquinoeBrito"], ["as/75b4d5043736.jpg", "Santuário em Trindade", "Goiás", "Ilanreste"], ["as/665791025296.jpg", "Chapada dos Veadeiros", "Goiás", "InaeMiranda"], ["as/7bfc6c53b748.jpg", "Pôr do sol no Rio Araguaia", "Goiás", "SarahMarciano"], ["as/7d4b57d554f4.jpg", "Cerrado goiano", "Goiás", "RosarioXavier"], ["as/9a9d80b92020.jpg", "Carros de boi em Pirenópolis", "Goiás", "Elida"], ["as/679553171d88.jpg", "Igreja Matriz de Pirenópolis", "Goiás", "samirnegreiros"], ["as/47c68cbdecdb.jpg", "Ponte em Pirenópolis", "Goiás", "ericadoura"], ["as/a38bb8a03d31.jpg", "Trilha em Pirenópolis", "Goiás", "diegoavi"], ["as/3593cd087971.jpg", "Caminho entre as árvores", "Pirenópolis · Goiás", "lilianknapp"], ["as/57b8a801baec.jpg", "Jardim de Maytrea", "Chapada dos Veadeiros · Goiás", "InaeMiranda"], ["as/5ac2de009489.jpg", "Ipê-amarelo", "flor do cerrado", "dianesgomes"], ["as/17d9bfad1209.jpg", "Ipê sob a lua", "cerrado goiano", "gerardom"], ["as/ee82b7a213fc.jpg", "Ipê-amarelo em flor", "primavera no cerrado", "dianesgomes"], ["as/bfb203028d2a.jpg", "Ipês no campo", "Goiás", "tuttisilveira"], ["as/0420c4d9c1d8.jpg", "Tamanduá-bandeira", "cerrado goiano", "wictorrosenthal_face"], ["as/59a9eae36c5c.jpg", "Campos do cerrado", "Goiás", "Silao"]];
   const fotoGo = { id: 'fotogo', name: 'foto do dia · Goiânia e Goiás', el: $('[data-scene=fotogo]'),
-    setup() {}, enter() { this.t0 = null; this.i = pvVar('fotogo_i', GO_FOTOS.length); this.st = pvVar('fotogo', 4); this.bl = null; },
+    setup() {}, enter() { this.t0 = null; this.i = pvVar('fotogo_i', GO_FOTOS.length); this.st = pvVar('fotogo', 3); this.bl = null; },
     frame(t, dt) { const T = xT(this, t), u = UU(), [src, tit, sub, cred] = GO_FOTOS[this.i], im = pvSrc(src), now = new Date(), D = CL.ok() ? CL.data : null, c = D && D.current;
       const hh = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`, DS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'], dia = `${DS[now.getDay()]}, ${now.getDate()} de ${PV_MES[now.getMonth()]}`;
       ctx.fillStyle = '#05070a'; ctx.fillRect(0, 0, W, H);
@@ -14058,11 +14058,11 @@ function H_medalha() {
       pvGen(sk, T, { kick: 'Tempo agora em Goiânia', big: Math.round(c.temperature_2m) + '°', bigH: H * .3, tit: CL_DESC(c.weather_code), titH: H * .075, lines: [`máx ${Math.round(dd.temperature_2m_max[0])}° · mín ${Math.round(dd.temperature_2m_min[0])}° · chuva ${dd.precipitation_probability_max[0] || 0}%`], lineH: UU() * 1.6, list: L, cols: 2 }); };
     IN_PRO['g_' + sk] = function (T, dt) { pvGen(sk, T, { kick: 'MPGO · GAECO · Ato PGJ nº 98/2023', pre: 'CyberGaeco', tit: 'Combate ao crime cibernético', titH: H * .1, lines: ['14 operações desde 2023 · 2× Prêmio CNMP com o MEDI', 'Perícia digital · Investigação · Inteligência · Cooperação'], lineH: UU() * 1.6, foot: 'Coordenação: Dr. Fabrício Lamas' }); };
   });
-  const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista', 'fogos', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'];
+  const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista', 'fogos', 'g_lousa', 'g_kraft'];
   const amorCarta = (id, o) => ({ id, name: 'nós amamos · ' + o.nome, el: $(`[data-scene=${id}]`),
     setup() { this.hp = []; this.sp = []; },
     enter() { this.t0 = null; this.hp = []; this.sp = []; this.cf = []; this.boom = 0; this.gt = null; this.nc = null; this.wx = null; this.bul = null; this.du = null; this.ne = null; this.mf = null; this.rv = null; this.gFo = null; this.fw = null; this.st = pvVar(id, AMOR_V.length); },
-    frame(t, dt) { return [amorPro.fCinema, amorPro.fCarta, amorPro.fPlaca, amorPro.fLetreiro, amorPro.fNeon, amorPro.fMarmore, amorPro.fRevista, amorPro.fFogos, amorPro.g_lousa, amorPro.g_kraft, amorPro.g_negro, amorPro.g_concreto][this.st || 0].call(this, t, dt, o); },
+    frame(t, dt) { return [amorPro.fCinema, amorPro.fCarta, amorPro.fPlaca, amorPro.fLetreiro, amorPro.fNeon, amorPro.fMarmore, amorPro.fRevista, amorPro.fFogos, amorPro.g_lousa, amorPro.g_kraft][this.st || 0].call(this, t, dt, o); },
     fLetreiro(t, dt) { const T = xT(this, t), u = UU(), P = o.pal, cx = W / 2, cy = H * .44, bw = Math.min(W * .8, H * 1.4), bh = bw * .46, bx = cx - bw / 2, by = cy - bh / 2;
       ctx.fillStyle = '#07060c'; ctx.fillRect(0, 0, W, H);
       [[.12, -1], [.88, 1]].forEach(([x, s], i) => { const a = s * .35 + Math.sin(T * .7 + i * 2) * .22, L = H * 1.25; ctx.save(); ctx.translate(W * x, -10); ctx.rotate(a); const g = ctx.createLinearGradient(0, 0, 0, L); g.addColorStop(0, 'rgba(255,240,200,.26)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-W * .015, 0); ctx.lineTo(W * .015, 0); ctx.lineTo(W * .15, L); ctx.lineTo(-W * .15, L); ctx.closePath(); ctx.fill(); ctx.restore(); });
@@ -14177,9 +14177,9 @@ function H_medalha() {
   NT.load(); setTimeout(() => NT.fetch(), 3000); setInterval(() => NT.fetch(), 30 * 60 * 1000); window.__NT = NT;
   const clima = {
     id: 'clima', name: 'clima e notícia da semana', el: $('[data-scene=clima]'),
-    setup() {}, enter() { this.t0 = null; CL.fetch(); NT.fetch(); this.ni = (this.ni == null ? 0 : this.ni); this.st = pvVar('clima', 8); this.dr = null; this.bl = null; },
+    setup() {}, enter() { this.t0 = null; CL.fetch(); NT.fetch(); this.ni = (this.ni == null ? 0 : this.ni); this.st = pvVar('clima', 6); this.dr = null; this.bl = null; },
     skip() { return !CL.ok() && !(NT.data && NT.data.itens && NT.data.itens.length); },
-    frame(t, dt) { const gt = this.el.querySelector('.game-top'); if (gt) gt.style.visibility = this.st ? 'hidden' : ''; if (this.st) { const T = T3(this, t), D = CL.ok() ? CL.data : null, N = NT.data && NT.data.itens && NT.data.itens.length ? NT.data.itens : null; return CL_PRO[['', 'janela', 'editorial', 'vidro', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][this.st]].call(Object.assign(this, { foto: CL_PRO.foto }), T, dt, D, N); } return this.fClassic(t, dt); },
+    frame(t, dt) { const gt = this.el.querySelector('.game-top'); if (gt) gt.style.visibility = this.st ? 'hidden' : ''; if (this.st) { const T = T3(this, t), D = CL.ok() ? CL.data : null, N = NT.data && NT.data.itens && NT.data.itens.length ? NT.data.itens : null; return CL_PRO[['', 'janela', 'editorial', 'vidro', 'g_lousa', 'g_kraft'][this.st]].call(Object.assign(this, { foto: CL_PRO.foto }), T, dt, D, N); } return this.fClassic(t, dt); },
     fClassic(t, dt) {
       const T = T3(this, t), u = UU(), D = CL.ok() ? CL.data : null, N = NT.data && NT.data.itens && NT.data.itens.length ? NT.data.itens : null;
       const code = D ? D.current.weather_code : 2, night = D ? !D.current.is_day : 0, kind = CL_KIND(code);
@@ -14608,16 +14608,16 @@ function H_medalha() {
   pvMulti(frentes, 3, function (st, T, dt) { return FR_PRO[st === 1 ? 'triptico' : 'capitulos'].call(this, T, dt); });
   pvMulti(medibr, 2, function (st, T, dt) { return MB_PRO.postais.call(this, T, dt); });
   pvMultiDom(galeria, 4, function (st, T, dt) { return GL_PRO[['', 'museu', 'cortica', 'cinema'][st]].call(this, T, dt); });
-  pvMultiDom(desejos, 8, function (st, T, dt) { return DS_PRO[['', 'lanternas', 'marmore', 'neon', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][st]].call(this, T, dt); });
+  pvMultiDom(desejos, 6, function (st, T, dt) { return DS_PRO[['', 'lanternas', 'marmore', 'neon', 'g_lousa', 'g_kraft'][st]].call(this, T, dt); });
   pvMulti(atuacao, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, ATU_F, ATU_N, 'Atuação do CyberGaeco'); });
   pvMulti(gaecofotos, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, GAECO_F, [[50, '', 'operações', ''], [591, '', 'mandados de busca', ''], [223, '', 'prisões', ''], [324, '', 'registros na imprensa', '']], 'Atuação do GAECO'); });
   pvMulti(podio, 3, function (st, T, dt) { return PD_PRO[st === 1 ? 'placar' : 'palco'].call(this, T, dt); }, function () { return this.R && this.R.length >= 3; });
-  pvMultiDom(inst, 7, function (st, T, dt) { return IN_PRO[['', 'manifesto', 'marmore', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][st]].call(this, T, dt); });
+  pvMultiDom(inst, 5, function (st, T, dt) { return IN_PRO[['', 'manifesto', 'marmore', 'g_lousa', 'g_kraft'][st]].call(this, T, dt); });
   pvMultiDom(ops, 2, function (st, T, dt) { return OP_PRO.pastas.call(this, T, dt); });
   pvMultiDom(medi, 3, function (st, T, dt) { return MD_PRO[st === 1 ? 'fluxo' : 'laudo'].call(this, T, dt); });
   [[logoLuzes, 'luzes'], [logoHolo, 'holo'], [logoCodigo, 'codigo'], [logoRadar, 'radar'], [logoNeon, 'neon'], [logoMoeda, 'moeda']].forEach(([sc, k]) => pvMulti(sc, 2, function (st, T, dt) { return LG_PRO[k].call(this, T, dt); }));
   [binaria, chuva, espiral, warp, particulas, pisca, decripta, floco].forEach(pvFinish);
-  pvMulti(gaeconum, 8, function (st, T, dt) { return GX_PRO[['', 'numHolofote', 'numRelatorio', 'numMarmore', 'g_lousa', 'g_kraft', 'g_negro', 'g_concreto'][st]].call(this, T, dt); });
+  pvMulti(gaeconum, 6, function (st, T, dt) { return GX_PRO[['', 'numHolofote', 'numRelatorio', 'numMarmore', 'g_lousa', 'g_kraft'][st]].call(this, T, dt); });
   pvMulti(gaeco2026, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'creditos' : 'quadro'].call(this, T, dt); });
   pvMulti(gaeco15, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'linha15' : 'placas15'].call(this, T, dt); });
   pvMulti(recordes, 3, function (st, T, dt) { return st === 1 ? HF_PRO.palco.call(this, T, dt, this.top) : RC_PRO.placas.call(this, T, dt); }, function () { return this.top && this.top.length >= 2; });
@@ -15429,7 +15429,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797251618';
+window.__VER = '1797252425';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
