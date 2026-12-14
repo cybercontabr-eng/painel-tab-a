@@ -12266,7 +12266,7 @@ function H_medalha() {
     id: 'aniver', name: 'aniversariantes do mês', el: $('[data-scene=aniver]'),
     setup() { this.sp = []; this.conf = []; },
     skip() { const C = CT.get(), m = new Date().getMonth(); return !anivDe(C.aniv, m).length; },
-    enter() { this.t0 = null; const C = CT.get(), now = new Date(); this.m = now.getMonth(); this.L = anivDe(C.aniv, this.m); this.today = this.m === now.getMonth() ? now.getDate() : -1; this.boom = 0; this.st = pvVar('aniver', 4); },
+    enter() { this.t0 = null; const C = CT.get(), now = new Date(); this.m = now.getMonth(); this.L = anivDe(C.aniv, this.m); this.today = this.m === now.getMonth() ? now.getDate() : -1; this.boom = 0; this.st = pvVar('aniver', 6); this.anN = null; this.gF = null; this.fw = null; },
     load() { this.enter(); },
     festa(T, dt, u, a, fotos, L) {
       const k = sm(Math.min(1, T / .9)), now = new Date();
@@ -12299,7 +12299,7 @@ function H_medalha() {
     },
     frame(t, dt) { const L = this.L || [], fot = a => (a.f || []).map(id => FT.img(id)).filter(Boolean).length || ANIV_IMG[anivNome(a.n)], festa = L.some(a => +a.d === this.today && fot(a)), gt = this.el.querySelector('.game-top'), pro = this.st && !festa;
       if (gt) gt.style.visibility = pro ? 'hidden' : ''; if (!pro) return this.fClassic(t, dt); const T = T3(this, t);
-      ANV_PRO[['', 'baloes', 'bolo', 'calendario'][this.st]].call(this, T, dt, L, MESES[this.m], this.today); },
+      ANV_PRO[['', 'baloes', 'bolo', 'calendario', 'neon', 'fogos'][this.st]].call(this, T, dt, L, MESES[this.m], this.today); },
     fClassic(t, dt) {
       const T = T3(this, t), u = Math.min(W / 88, H / 50), L = this.L || [];
       const fotosDe = a => { const P = (a.f || []).map(id => FT.img(id)).filter(Boolean); return P.length ? P : ANIV_IMG[anivNome(a.n)] || null; };
@@ -12385,11 +12385,11 @@ function H_medalha() {
     id: 'avisos', name: 'avisos', el: $('[data-scene=avisos]'), k: -1, PER: 9,
     setup() {},
     skip() { return !avAtivos().length; },
-    enter() { this.t0 = null; this.L = avAtivos(); this.k = (this.k + 1) % Math.max(1, this.L.length); this.st = pvVar('avisos', 4); },
+    enter() { this.t0 = null; this.L = avAtivos(); this.k = (this.k + 1) % Math.max(1, this.L.length); this.st = pvVar('avisos', 6); },
     load() { this.L = avAtivos(); },
     frame(t, dt) { if (!this.st) return this.fClassic(t, dt); const T = T3(this, t), L = this.L || []; if (!L.length) return;
       const n = Math.floor(T / this.PER), i = (this.k + n) % L.length, a = L[i], lt = T - n * this.PER, k = Math.max(0, sm(Math.min(1, lt / .7)) * Math.min(1, (this.PER - lt) / .5 + (L.length < 2 ? 9 : 0))), im = a.foto ? FT.img(a.foto) : null;
-      AV_PRO[['', 'cortica', 'comunicado', 'painel'][this.st]].call(this, T, a, i, lt, k, im); },
+      AV_PRO[['', 'cortica', 'comunicado', 'painel', 'neon', 'manchete'][this.st]].call(this, T, a, i, lt, k, im); },
     fClassic(t, dt) {
       const T = T3(this, t), u = Math.min(W / 88, H / 50), L = this.L || []; if (!L.length) return;
       const n = Math.floor(T / this.PER), i = (this.k + n) % L.length, a = L[i], lt = T - n * this.PER, k = sm(Math.min(1, lt / .7)) * Math.min(1, (this.PER - lt) / .5 + (L.length < 2 ? 9 : 0));
@@ -13502,6 +13502,60 @@ function H_medalha() {
       pvVig(.45, .3); pvGrain(.05); }
   };
 
+
+  /* ---------- lote 5: mais modelos para avisos, aniversariantes e 2026 ---------- */
+  Object.assign(AV_PRO, {
+    // aviso em letreiro neon numa parede de tijolos
+    neon(T, a, i, lt, k, im) { const u = UU(), br = pvImg('brick'); ctx.fillStyle = '#0a0808'; ctx.fillRect(0, 0, W, H); if (br) pvCover(br, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(6,4,8,.66)'; ctx.fillRect(0, 0, W, H);
+      const key = a.t + '|' + W; if (!this.avN || this.avN.k !== key) { let s = H * .1; const L = wrapL(a.t, W * .78, `700 ${s}px ${SANS}`); if (L.length > 3) s *= .8; const L2 = wrapL(a.t, W * .8, `700 ${s}px ${SANS}`).slice(0, 3); this.avN = { k: key, s, L: L2.map(l => pvNeon(l, s, `700 $px ${SANS}`, '#ff4fa3')), tag: pvNeon('AVISO', H * .05, `800 $px ${SANS}`, '#3dd9ff') }; }
+      const on = pvFlick(lt, .3, 1.7), on2 = pvFlick(lt, .9, 2.9), cx = W / 2; { const g = ctx.createRadialGradient(cx, H * .45, 0, cx, H * .45, W * .55); g.addColorStop(0, 'rgba(255,79,163,.35)'); g.addColorStop(1, 'rgba(255,79,163,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = (.3 + .7 * on2) * k; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      ctx.globalAlpha = k; const tg = this.avN.tag; ctx.drawImage(on ? tg.on : tg.off, cx - tg.on.width / 2, H * .17 - tg.on.height / 2); const n = this.avN.L.length, s = this.avN.s; this.avN.L.forEach((c, j) => { const y = H * .44 + (j - (n - 1) / 2) * s * 1.15; ctx.drawImage(on2 ? c.on : c.off, cx - c.on.width / 2, y - c.on.height / 2); });
+      const XL = a.x ? wrapL(a.x, W * .7, `500 ${u * 1.4}px ${SANS}`).slice(0, 3) : []; let y = H * .44 + (n / 2) * s * 1.15 + u * 2.4; ctx.globalAlpha = k * xEase((lt - 1.4) / .7); XL.forEach(l => { T2(l, cx, y, u * 1.4, 'rgba(255,255,255,.8)', 500, 'center', SANS); y += u * 2; }); if (a.fim) pvTrack(`VÁLIDO ATÉ ${pvFim(a)}`, cx, Math.min(H * .86, y + u), u * .95, '#3dd9ff', 700, SANS, u * .3, 'center'); ctx.globalAlpha = 1;
+      pvVig(.6); pvGrain(.07); },
+    // edição extra de jornal sobre a mesa
+    manchete(T, a, i, lt, k, im) { const u = UU(), tb = pvImg('table'), d = new Date(); ctx.fillStyle = '#1a0f08'; ctx.fillRect(0, 0, W, H); if (tb) pvCover(tb, 0, 0, W, H, 1.06 + T * .003, .3, .5); { const g = ctx.createRadialGradient(W * .3, -H * .1, 0, W * .35, H * .2, W * .9); g.addColorStop(0, 'rgba(255,220,170,.3)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+      const has = !!(im && im.complete && im.naturalWidth), pw = Math.min(W * .8, H * 1.42), ph = H * .86; ctx.save(); ctx.globalAlpha = k; pvPaper(W / 2, H * .5 + (1 - k) * H * .3, pw, ph, (i % 2 ? 1 : -1) * Math.PI / 180, 'paper', 'rgba(250,246,234,.6)'); ctx.save(); ctx.globalCompositeOperation = 'multiply';
+      const L = -pw / 2 + pw * .05, R = pw / 2 - pw * .05, ink = '#1c1610'; let y = -ph / 2 + ph * .07; const DS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+      pvTrack(`GOIÂNIA, ${DS[d.getDay()].toUpperCase()}, ${d.getDate()} DE ${PV_MES[d.getMonth()].toUpperCase()} DE ${d.getFullYear()}`, L, y, ph * .02, '#4a3a2a', 600, SANS, u * .15); pvTrack('EDIÇÃO EXTRA', R, y, ph * .022, '#a8102a', 800, SANS, u * .2, 'right'); y += ph * .03; ctx.fillStyle = ink; ctx.fillRect(L, y, R - L, 2); y += ph * .075;
+      T2('Gazeta do CyberGaeco', 0, y, njFit('Gazeta do CyberGaeco', R - L, ph * .085), ink, 700, 'center', `'Lora',${SERIF}`); y += ph * .06; ctx.fillRect(L, y, R - L, 1); ctx.fillRect(L, y + 4, R - L, 2.5); y += ph * .1;
+      const cw = has ? (R - L) * .58 : R - L; let fs = ph * .1, TL; for (let g = 0; g < 6; g++) { TL = wrapL(a.t, cw, `700 ${fs}px 'Lora',${SERIF}`); if (TL.length <= 3) break; fs *= .87; } TL.forEach((l, j) => T2(l, L, y + j * fs * 1.1, fs, ink, 700, 'left', `'Lora',${SERIF}`)); y += TL.length * fs * 1.1 + ph * .02;
+      if (a.x) wrapL(a.x, cw, `400 ${ph * .036}px 'Lora',${SERIF}`).slice(0, 5).forEach((l, j) => T2(l, L, y + j * ph * .05, ph * .036, '#2a2018', 400, 'left', `'Lora',${SERIF}`));
+      if (a.fim) T2(`Válido até ${pvFim(a)}.`, L, ph / 2 - ph * .08, ph * .032, '#8a2a1a', 'italic 500', 'left', `'Lora',${SERIF}`); ctx.restore();
+      if (has) { const fx = L + cw + pw * .03, fw = R - fx, fy = -ph / 2 + ph * .3, fh = fw * .8; ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip(); ctx.filter = 'grayscale(1) contrast(1.1)'; pvCover(im, fx, fy, fw, fh); ctx.filter = 'none'; ctx.restore(); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(240,230,200,.35)'; ctx.fillRect(fx, fy, fw, fh); ctx.restore(); }
+      ctx.restore(); pvVig(.5, .3); pvGrain(.06); }
+  });
+  Object.assign(ANV_PRO, {
+    // parabéns em neon
+    neon(T, dt, L, mes, today) { const u = UU(), br = pvImg('brick'), cx = W / 2; ctx.fillStyle = '#0a0808'; ctx.fillRect(0, 0, W, H); if (br) pvCover(br, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(6,4,8,.64)'; ctx.fillRect(0, 0, W, H);
+      if (!this.anN) this.anN = { t: pvNeon('Parabéns!', H * .15, `italic 400 $px 'Fraunces',${SERIF}`, '#ffc93d'), m: pvNeon('aniversariantes de ' + mes, H * .045, `600 $px ${SANS}`, '#3dd9ff') };
+      const on = pvFlick(T, .4, 1.1), on2 = pvFlick(T, 1.1, 2.3); { const g = ctx.createRadialGradient(cx, H * .22, 0, cx, H * .22, W * .5); g.addColorStop(0, 'rgba(255,201,61,.35)'); g.addColorStop(1, 'rgba(255,201,61,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .3 + .7 * on; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+      const t1 = this.anN.t, t2 = this.anN.m; ctx.drawImage(on ? t1.on : t1.off, cx - t1.on.width / 2, H * .22 - t1.on.height / 2); ctx.drawImage(on2 ? t2.on : t2.off, cx - t2.on.width / 2, H * .37 - t2.on.height / 2);
+      const n = L.length, cols = n > 5 ? 2 : 1, rows = Math.ceil(n / cols), cw = W * (cols > 1 ? .36 : .5), rh = Math.min(H * .085, H * .4 / Math.max(1, rows)), x0 = cx - (cols * cw) / 2;
+      L.forEach((p, j) => { const c = Math.floor(j / rows), r = j % rows, x = x0 + c * cw + cw / 2, y = H * .49 + r * rh, kk = xEase((T - 1.6 - j * .15) / .5), hoje = +p.d === today, passou = today > 0 && +p.d < today; if (kk <= 0) return; ctx.globalAlpha = kk * (passou ? .45 : 1);
+        const s = `${String(p.d).padStart(2, '0')} · ${p.n}`; let fs = rh * .5; ctx.font = `600 ${fs}px ${SANS}`; const w = ctx.measureText(s).width; if (w > cw * .9) fs *= cw * .9 / w; ctx.save(); if (hoje) { ctx.shadowColor = '#ff4fa3'; ctx.shadowBlur = 16; } T2(s, x, y, fs, hoje ? '#ffd0e6' : 'rgba(255,255,255,.88)', 600, 'center', SANS); ctx.restore(); ctx.globalAlpha = 1; });
+      pvVig(.6); pvGrain(.07); },
+    // fogos de artifício no céu estrelado
+    fogos(T, dt, L, mes, today) { const u = UU(), nt = pvImg('noite'); ctx.fillStyle = '#02030a'; ctx.fillRect(0, 0, W, H); if (nt) { pvCover(nt, 0, 0, W, H, 1.1 + T * .004); ctx.fillStyle = 'rgba(2,3,10,.45)'; ctx.fillRect(0, 0, W, H); }
+      if (!this.fw) this.fw = []; if (Math.random() < dt * 1.3) { const x = W * (.15 + Math.random() * .7), y = H * (.12 + Math.random() * .3), c = ['#ffd36b', '#ff5f7e', '#7fd8ff', '#c9a0ff', '#8dffc4'][Math.floor(Math.random() * 5)]; for (let q = 0; q < 70; q++) { const a = q / 70 * TAU, v = H * (.18 + Math.random() * .1); this.fw.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, c, life: 0, m: 1.4 + Math.random() * .6 }); } }
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const dot = pvDot(); for (let q = this.fw.length - 1; q >= 0; q--) { const p = this.fw[q]; p.life += dt; if (p.life > p.m) { this.fw.splice(q, 1); continue; } p.vx *= Math.pow(.25, dt); p.vy = p.vy * Math.pow(.25, dt) + H * .12 * dt; p.x += p.vx * dt; p.y += p.vy * dt; const a = 1 - p.life / p.m, r = u * .5 * a + 1; ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, r * .5, 0, TAU); ctx.fill(); ctx.globalAlpha = a * .5; ctx.drawImage(dot, p.x - r * 2, p.y - r * 2, r * 4, r * 4); } ctx.restore(); ctx.globalAlpha = 1;
+      const g2 = ctx.createLinearGradient(0, H * .45, 0, H); g2.addColorStop(0, 'rgba(2,3,10,0)'); g2.addColorStop(1, 'rgba(2,3,10,.85)'); ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+      if (!this.gF) this.gF = pvGoldTxt(['Feliz aniversário'], H * .11, `italic 300 $px 'Fraunces',${SERIF}`, 1, 'center'); pvWipe(this.gF, W / 2 - this.gF.width / 2, H * .5 - this.gF.height / 2, xEase((T - .4) / 1.4));
+      ctx.globalAlpha = xEase((T - 1.2) / .7); pvTrack('ANIVERSARIANTES DE ' + mes.toUpperCase(), W / 2, H * .6, u * .95, '#e8c98a', 600, SANS, u * .35, 'center'); ctx.globalAlpha = 1;
+      const s = L.map(p => `${String(p.d).padStart(2, '0')} · ${p.n}`), per = Math.max(1, Math.ceil(s.length / 2)), lines = [s.slice(0, per).join('     '), s.slice(per).join('     ')].filter(Boolean);
+      lines.forEach((l, j) => { const kk = xEase((T - 1.6 - j * .3) / .7); ctx.globalAlpha = kk; T2(l, W / 2, H * (.69 + j * .07), njFit(l, W * .88, H * .045), '#fff', 'italic 500', 'center', `'Lora',${SERIF}`); }); ctx.globalAlpha = 1;
+      pvVig(.45); pvGrain(.06); }
+  });
+  // 2026 no quadro de investigação (cortiça + barbante vermelho)
+  GX_PRO.quadro = function (T, dt) { const u = UU(), ck = pvImg('cork'); ctx.fillStyle = '#6b4a2a'; ctx.fillRect(0, 0, W, H); if (ck) pvCover(ck, 0, 0, W, H, 1.05); { const g = ctx.createRadialGradient(W * .5, -H * .1, 0, W * .5, H * .4, W * .9); g.addColorStop(0, 'rgba(255,235,200,.25)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    const n = G26.length, cols = 6, rows = Math.ceil(n / cols), cw = W * .145, ch = H * .17, gx = (W - cols * cw - (cols - 1) * W * .012) / 2, P = G26.map((o, j) => { const c = j % cols, r = Math.floor(j / cols); return [gx + c * (cw + W * .012) + cw / 2 + ((j * 13) % 7 - 3) * u * .25, H * .23 + r * (ch + H * .028) + ch / 2 + ((j * 17) % 5 - 2) * u * .25]; });
+    // barbante ligando as operações na ordem
+    const sh = Math.min(n - 1, (T - 1) * 2.2); if (sh > 0) { ctx.save(); ctx.strokeStyle = 'rgba(190,20,30,.85)'; ctx.lineWidth = 2; ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 3; ctx.shadowOffsetY = 2; ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1] - ch * .47); for (let j = 1; j <= Math.floor(sh); j++) { const q = P[j - 1], p = P[j]; ctx.quadraticCurveTo((q[0] + p[0]) / 2, Math.max(q[1], p[1]) - ch * .3, p[0], p[1] - ch * .47); } const f = sh % 1, jn = Math.floor(sh) + 1; if (f > 0 && jn < n) { const q = P[jn - 1], p = P[jn]; ctx.lineTo(q[0] + (p[0] - q[0]) * f, q[1] - ch * .47 + (p[1] - q[1]) * f); } ctx.stroke(); ctx.restore(); }
+    G26.forEach(([d, nm, ar, ds], j) => { const k = xEase((T - .2 - j * .07) / .5); if (k <= 0) return; const [x, y] = P[j], rot = ((j * 7) % 5 - 2) * Math.PI / 180; ctx.save(); ctx.globalAlpha = k; pvPaper(x, y, cw, ch, rot, 'paper', j % 3 === 0 ? 'rgba(255,240,170,.5)' : 'rgba(255,252,244,.6)'); ctx.save(); ctx.globalCompositeOperation = 'multiply';
+      T2(d, -cw * .42, -ch * .28, ch * .1, '#a8102a', 800, 'left', MONO); T2(ar.toUpperCase(), cw * .42, -ch * .28, njFit(ar.toUpperCase(), cw * .5, ch * .075), '#6a5a4a', 700, 'right', SANS); wrapL(nm, cw * .86, `700 ${ch * .13}px 'Lora',${SERIF}`).slice(0, 2).forEach((l, q) => T2(l, -cw * .42, -ch * .06 + q * ch * .15, njFit(l, cw * .86, ch * .13), '#1c1610', 700, 'left', `'Lora',${SERIF}`)); T2(ds, -cw * .42, ch * .32, njFit(ds, cw * .86, ch * .075), '#4a3a2c', 'italic 400', 'left', `'Lora',${SERIF}`);
+      ctx.restore(); ctx.restore(); pvPin(x, y - ch * .47, u * .55, ['#d8233c', '#1f6fd1', '#2fbf71', '#f0a020'][j % 4]); });
+    ctx.save(); pvPaper(W / 2, H * .1, W * .4, H * .1, -1 * Math.PI / 180, 'paper', 'rgba(255,252,244,.7)'); ctx.save(); ctx.globalCompositeOperation = 'multiply'; T2('Operações do GAECO · 2026', 0, 0, H * .045, '#1c1610', 'italic 400', 'center', `'Fraunces',${SERIF}`); ctx.restore(); ctx.restore();
+    pvVig(.45, .3); pvGrain(.05); };
+
   const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista'];
   const amorCarta = (id, o) => ({ id, name: 'nós amamos · ' + o.nome, el: $(`[data-scene=${id}]`),
     setup() { this.hp = []; this.sp = []; },
@@ -14050,7 +14104,7 @@ function H_medalha() {
   pvMultiDom(retro, 3, function (st, T, dt) { return RT_PRO[st === 1 ? 'doc' : 'album'].call(this, T, dt); });
   pvMultiDom(obrigado, 3, function (st, T, dt) { return OB_PRO[st === 1 ? 'pelicula' : 'mural'].call(this, T, dt); });
   pvMulti(gaeconum, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'numHolofote' : 'numRelatorio'].call(this, T, dt); });
-  pvMulti(gaeco2026, 2, function (st, T, dt) { return GX_PRO.creditos.call(this, T, dt); });
+  pvMulti(gaeco2026, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'creditos' : 'quadro'].call(this, T, dt); });
   pvMulti(gaeco15, 2, function (st, T, dt) { return GX_PRO.linha15.call(this, T, dt); });
   pvMulti(recordes, 2, function (st, T, dt) { return HF_PRO.palco.call(this, T, dt, this.top); }, function () { return this.top && this.top.length >= 2; });
   window.__RODDEF = { binaria: 'A', pisca: 'A', guirlanda: 'A', globoneve: 'A', chuva: 'A', senha: 'A', hash: 'A', teclado: 'A', warp: 'B', decripta: 'B', floco: 'B', particulas: 'B', espiral: 'B', phishing: 'B', golpe: 'B', terminal2: 'C', estrela: 'C', presentes: 'C', consulta3: 'C' };
@@ -14839,7 +14893,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797232315';
+window.__VER = '1797232453';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
