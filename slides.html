@@ -13843,6 +13843,32 @@ function H_medalha() {
     ctx.restore(); const nx = W * .84, ny = H * .42 + (1 - xEase((T - .6) / 1.2)) * H * .6; ctx.save(); pvPaper(nx, ny, W * .2, H * .3, 4 * Math.PI / 180, 'paper', 'rgba(255,235,150,.6)'); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ['Qualquer', 'alteração muda', 'o hash.', '', 'É assim que a', 'prova se mantém', 'confiável.'].forEach((l, j) => T2(l, 0, -H * .085 + j * H * .034, H * .03, '#2a1a10', 'italic 400', 'center', `'Fraunces',${SERIF}`)); ctx.restore(); ctx.restore(); pvPin(nx, ny - H * .15 + u, u * .9, '#1f6fd1');
     pvVig(.5, .3); pvGrain(.05); };
 
+
+  /* ---------- lote 14: terceiras versões ---------- */
+  OB_PRO.neon = function (T, dt) { const u = UU(), br = pvImg('brick'), cx = W / 2; ctx.fillStyle = '#0a0808'; ctx.fillRect(0, 0, W, H); if (br) pvCover(br, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(6,4,8,.62)'; ctx.fillRect(0, 0, W, H);
+    if (!this.obN) this.obN = { a: pvNeon('Obrigado,', H * .13, `italic 400 $px 'Fraunces',${SERIF}`, '#ffc93d'), b: pvNeon('equipe!', H * .17, `italic 400 $px 'Fraunces',${SERIF}`, '#ff4fa3'), c: pvNeon('2026 · CYBERGAECO', H * .04, `700 $px ${SANS}`, '#3dd9ff') };
+    const on1 = pvFlick(T, .4, 1.2), on2 = pvFlick(T, 1.1, 2.6), on3 = pvFlick(T, 1.8, 3.3); { const g = ctx.createRadialGradient(cx, H * .42, 0, cx, H * .42, W * .55); g.addColorStop(0, 'rgba(255,120,160,.3)'); g.addColorStop(1, 'rgba(255,120,160,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .3 + .7 * on2; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    const N = this.obN; ctx.drawImage(on3 ? N.c.on : N.c.off, cx - N.c.on.width / 2, H * .15 - N.c.on.height / 2); ctx.drawImage(on1 ? N.a.on : N.a.off, cx - N.a.on.width / 2, H * .34 - N.a.on.height / 2); ctx.drawImage(on2 ? N.b.on : N.b.off, cx - N.b.on.width / 2, H * .55 - N.b.on.height / 2);
+    ctx.globalAlpha = xEase((T - 2.6) / .8); T2('Por mais um ano de trabalho juntos. Boas festas!', cx, H * .78, njFit('Por mais um ano de trabalho juntos. Boas festas!', W * .7, u * 1.6), 'rgba(255,255,255,.8)', 'italic 500', 'center', `'Lora',${SERIF}`); ctx.globalAlpha = 1; pvVig(.6); pvGrain(.07); };
+  GL_PRO.cinema = function (T, dt) { const u = UU(), L = this.L || []; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); if (!L.length) return; const per = this.PER, n = Math.floor(T / per), lt = T - n * per, draw = (m, a, l2) => { const g0 = L[(this.base + m) % L.length], im = FT.img(g0.f); if (!im || !(im.complete && im.naturalWidth)) return; ctx.globalAlpha = a; pvCover(im, 0, 0, W, H, (m % 2 ? 1.14 - l2 * .02 : 1.04 + l2 * .02), m % 3 ? .4 + l2 * .02 : .6 - l2 * .02, .45); ctx.globalAlpha = 1; };
+    const fd = Math.min(1, lt / .9); if (fd < 1 && n > 0) draw(n - 1, 1, per + lt); draw(n, fd, lt); { const g = ctx.createLinearGradient(0, H * .5, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.85)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+    const bh = H * .07; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, bh); ctx.fillRect(0, H - bh, W, bh); const g0 = L[(this.base + n) % L.length]; pvTrack('GALERIA · CYBERGAECO', W * .93, bh + u * 2.2, u * .9, 'rgba(255,255,255,.85)', 600, SANS, u * .35, 'right');
+    if (g0.c) { const a = xEase((lt - .4) / .8); ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14; T2(g0.c, W * .07, H * .8, njFit(g0.c, W * .8, H * .07), '#fff', 300, 'left', `'Fraunces',${SERIF}`); ctx.restore(); }
+    pvGrain(.07); };
+  DS_PRO.neon = function (T, dt) { const u = UU(), br = pvImg('brick'), cx = W / 2; ctx.fillStyle = '#0a0808'; ctx.fillRect(0, 0, W, H); if (br) pvCover(br, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(6,4,8,.64)'; ctx.fillRect(0, 0, W, H);
+    if (!this.dsN) { const cols = ['#ff4fa3', '#3dd9ff', '#ffc93d', '#5dff9b']; this.dsN = { y: pvNeon('2027', H * .24, `700 $px ${SANS}`, '#ffc93d'), w: WISH3.map((w, i) => pvNeon(w, H * .045, `700 $px ${SANS}`, cols[i % 4])) }; }
+    const on = pvFlick(T, .4, 1.4); { const g = ctx.createRadialGradient(cx, H * .3, 0, cx, H * .3, W * .5); g.addColorStop(0, 'rgba(255,201,61,.32)'); g.addColorStop(1, 'rgba(255,201,61,0)'); ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .3 + .7 * on; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+    T2('Nossos desejos para', cx, H * .13, H * .045, 'rgba(255,255,255,.75)', 'italic 500', 'center', `'Lora',${SERIF}`); const Y = this.dsN.y; ctx.drawImage(on ? Y.on : Y.off, cx - Y.on.width / 2, H * .33 - Y.on.height / 2);
+    this.dsN.w.forEach((c, i) => { const col = i % 4, row = Math.floor(i / 4), x = W * (.17 + col * .22), y = H * (.62 + row * .12), o = pvFlick(T, 1.6 + i * .35, 3 + i); ctx.drawImage(o ? c.on : c.off, x - c.on.width / 2, y - c.on.height / 2); });
+    pvVig(.6); pvGrain(.07); };
+  const RC_PRO = { placas(T, dt) { const u = UU(), wd = pvImg('wood'), gd = pvImg('gold'), G = (this.G || []).slice(0, 12); ctx.fillStyle = '#120a06'; ctx.fillRect(0, 0, W, H); if (wd) { pvCover(wd, 0, 0, W, H, 1.06); ctx.fillStyle = 'rgba(10,5,2,.6)'; ctx.fillRect(0, 0, W, H); }
+      ctx.globalAlpha = xEase(T / .8); pvTrack('HALL DA FAMA · RECORDES DOS JOGOS DO PAINEL', W / 2, H * .1, u * .95, '#e8c98a', 600, SANS, u * .35, 'center'); ctx.globalAlpha = 1;
+      const cols = 4, rows = Math.ceil(G.length / cols), pw = W * .2, ph = Math.min(H * .2, H * .66 / Math.max(1, rows) - H * .025), gx = (W - cols * pw - (cols - 1) * W * .02) / 2;
+      G.forEach((g, i) => { const c = i % cols, r = Math.floor(i / cols), x = gx + c * (pw + W * .02), y = Math.max(H * .18, H * .5 - (rows * (ph + H * .025) - H * .025) / 2) + r * (ph + H * .025), k = xEase((T - .3 - i * .18) / .6); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6; ctx.fillStyle = '#b8862b'; ctx.fillRect(x, y, pw, ph); ctx.restore(); if (gd) { ctx.save(); ctx.beginPath(); ctx.rect(x, y, pw, ph); ctx.clip(); pvCover(gd, x, y, pw, ph, 1.4, (i % 4) * .3, .5); const gg = ctx.createLinearGradient(x, y, x, y + ph); gg.addColorStop(0, 'rgba(255,250,220,.3)'); gg.addColorStop(1, 'rgba(60,30,0,.35)'); ctx.fillStyle = gg; ctx.fillRect(x, y, pw, ph); ctx.restore(); }
+        ctx.strokeStyle = 'rgba(255,248,215,.8)'; ctx.lineWidth = 1; ctx.strokeRect(x + .5, y + .5, pw - 1, ph - 1); const eng = (s, yy, sz, wt, font) => { T2(s, x + pw / 2, yy + 1, sz, 'rgba(255,248,220,.8)', wt, 'center', font); T2(s, x + pw / 2, yy, sz, 'rgba(40,22,2,.95)', wt, 'center', font); };
+        const top = g.L[0]; eng(g.nome.toUpperCase(), y + ph * .2, njFit(g.nome.toUpperCase(), pw * .9, ph * .1), 700, SANS); eng(top.n, y + ph * .5, njFit(top.n, pw * .88, ph * .2), 700, `'Lora',${SERIF}`); eng('recordista', y + ph * .76, ph * .09, 'italic 500', `'Lora',${SERIF}`); ctx.restore(); });
+      pvVig(.5); pvGrain(.06); } };
+
   const AMOR_V = ['cinema', 'carta', 'placa', 'letreiro', 'neon', 'marmore', 'revista', 'fogos'];
   const amorCarta = (id, o) => ({ id, name: 'nós amamos · ' + o.nome, el: $(`[data-scene=${id}]`),
     setup() { this.hp = []; this.sp = []; },
@@ -14389,11 +14415,11 @@ function H_medalha() {
   window.__mergeOrd = (orig, saved) => { const set = new Set(orig), r = (saved || []).filter((id, i, a) => set.has(id) && a.indexOf(id) === i); orig.forEach((id, i) => { if (r.includes(id)) return; const prev = orig.slice(0, i).reverse().find(x => r.includes(x)); r.splice(prev ? r.indexOf(prev) + 1 : 0, 0, id); }); return r; };
   // rodízio semanal: slides em grupos A, B e C; a cada semana (troca na segunda) só o grupo da vez entra na rotação. 'F' ou sem grupo = sempre.
   pvMultiDom(retro, 3, function (st, T, dt) { return RT_PRO[st === 1 ? 'doc' : 'album'].call(this, T, dt); });
-  pvMultiDom(obrigado, 3, function (st, T, dt) { return OB_PRO[st === 1 ? 'pelicula' : 'mural'].call(this, T, dt); });
+  pvMultiDom(obrigado, 4, function (st, T, dt) { return OB_PRO[['', 'pelicula', 'mural', 'neon'][st]].call(this, T, dt); });
   pvMulti(frentes, 3, function (st, T, dt) { return FR_PRO[st === 1 ? 'triptico' : 'capitulos'].call(this, T, dt); });
   pvMulti(medibr, 2, function (st, T, dt) { return MB_PRO.postais.call(this, T, dt); });
-  pvMultiDom(galeria, 3, function (st, T, dt) { return GL_PRO[st === 1 ? 'museu' : 'cortica'].call(this, T, dt); });
-  pvMultiDom(desejos, 3, function (st, T, dt) { return DS_PRO[st === 1 ? 'lanternas' : 'marmore'].call(this, T, dt); });
+  pvMultiDom(galeria, 4, function (st, T, dt) { return GL_PRO[['', 'museu', 'cortica', 'cinema'][st]].call(this, T, dt); });
+  pvMultiDom(desejos, 4, function (st, T, dt) { return DS_PRO[['', 'lanternas', 'marmore', 'neon'][st]].call(this, T, dt); });
   pvMulti(atuacao, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, ATU_F, ATU_N, 'Atuação do CyberGaeco'); });
   pvMulti(gaecofotos, 3, function (st, T, dt) { return AT_PRO[st === 1 ? 'doc' : 'parede'].call(this, T, GAECO_F, [[50, '', 'operações', ''], [591, '', 'mandados de busca', ''], [223, '', 'prisões', ''], [324, '', 'registros na imprensa', '']], 'Atuação do GAECO'); });
   pvMulti(podio, 2, function (st, T, dt) { return PD_PRO.placar.call(this, T, dt); }, function () { return this.R && this.R.length >= 3; });
@@ -14403,7 +14429,7 @@ function H_medalha() {
   pvMulti(gaeconum, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'numHolofote' : 'numRelatorio'].call(this, T, dt); });
   pvMulti(gaeco2026, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'creditos' : 'quadro'].call(this, T, dt); });
   pvMulti(gaeco15, 3, function (st, T, dt) { return GX_PRO[st === 1 ? 'linha15' : 'placas15'].call(this, T, dt); });
-  pvMulti(recordes, 2, function (st, T, dt) { return HF_PRO.palco.call(this, T, dt, this.top); }, function () { return this.top && this.top.length >= 2; });
+  pvMulti(recordes, 3, function (st, T, dt) { return st === 1 ? HF_PRO.palco.call(this, T, dt, this.top) : RC_PRO.placas.call(this, T, dt); }, function () { return this.top && this.top.length >= 2; });
   window.__RODDEF = { binaria: 'A', pisca: 'A', guirlanda: 'A', globoneve: 'A', chuva: 'A', senha: 'A', hash: 'A', teclado: 'A', warp: 'B', decripta: 'B', floco: 'B', particulas: 'B', espiral: 'B', phishing: 'B', golpe: 'B', terminal2: 'C', estrela: 'C', presentes: 'C', consulta3: 'C' };
   window.__rodW = () => 'ABC'[(((Math.floor((Date.now() - new Date(2026, 0, 5).getTime()) / 6048e5)) % 3) + 3) % 3];
   window.__rod = { on: true, g: Object.assign({}, window.__RODDEF) };
@@ -15190,7 +15216,7 @@ function H_medalha() {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
   setTimeout(warm, 8000); })();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/[?&]mostrar=/.test(location.search)) navigator.serviceWorker.register('sw.js').catch(function () {});
-window.__VER = '1797233729';
+window.__VER = '1797233980';
 var __T0 = Date.now();
 setInterval(function () { var h = new Date().getHours(); if (h >= 3 && h < 6 && Date.now() - __T0 > 6 * 3600000 && navigator.onLine && !(window.__NE && window.__NE.on)) location.reload(); }, 60000);
 </script>
