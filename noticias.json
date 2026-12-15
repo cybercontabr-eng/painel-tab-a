@@ -1,30 +1,12 @@
 {
- "atualizado": "2026-12-14T01:54:17Z",
+ "atualizado": "2026-12-15T07:39:21Z",
  "itens": [
-  {
-   "t": "CyberGaeco faz buscas após postagem criminosa em rede social",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdko4eWJ6M1pyNkl1NmNLWHAtMHVud1BIcGxHTmI4S21JeTlWTG1XTlJsdFU2TUhqMkVWRlRXOERMd1NCX1d1djVvOWZ3eU9kS0hDWHE3b09XOXpGNGpZVEMyMlpnUlhUdkNwTUpFNUdZdWJoOENuNUJnVjBKdEZpT1FJUmNySnVsUjVIY2ZxR25YTEFtMVdxaUFUYkItQVNnNFE?oc=5",
-   "sum": "",
-   "d": "2026-12-07",
-   "src": "Guararema News",
-   "tag": "CYBERGAECO",
-   "img": ""
-  },
   {
    "t": "MPGO recomenda suspensão de operação voltada à população em situação de rua em Formosa",
    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPLXpTSkNyeFREblVPZWRnN0hfRmwxZkl3Vnp5czhBUUtqcHdfNDhSVkg1UUduZjdYUV84MHFtb0FQc3VkVTNheFFhTHVaUWhQc2x0MjN6ZEFKM190X1FYS3NteGhIZGVXVEsteno2MXJydE1Jd094X0ZoZUx3cHozdTNwa0JDdEoxdkdfSEdRVS05WUtPbEZ1aWlLb21mVlVnXzk3U3RMRTBmOVQ5ZHczTEI2SmhLWTh6?oc=5",
    "sum": "",
    "d": "2026-12-10",
    "src": "Foca Lá",
-   "tag": "MPGO",
-   "img": ""
-  },
-  {
-   "t": "Operação para abordar pessoas em situação de rua é suspensa após intervenção do MPGO",
-   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNN3l0OFlpVnROUVhhakJ1cm00ZkxaZDNJakxyNDZiWkZpMnpSZk8xSVpmSzRYczBXWGcxSnlKMzJDelZzNTZUbHQwanFueEo0YnRoVFp4NVhkb09zemhHbUZ0VXpPc0JaR2xRSE9tR19wdnZhcDgtLXVSSFNiR0RnM1ZRUWNVUS1VbWYtZnktUjhfaXlwSml0WmhDcTMyVU5yX1dXdnhQSDA5ZlE5VUxKb0NoQkMyQmJMbW1acHA3MG5aSGI0Y1dCcjhteFZqRFdRc2htdTZ2Tk0?oc=5",
-   "sum": "",
-   "d": "2026-12-07",
-   "src": "Jornal Opção",
    "tag": "MPGO",
    "img": ""
   },
@@ -38,12 +20,39 @@
    "img": ""
   },
   {
+   "t": "CyberGaeco faz buscas após postagem criminosa em rede social",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdko4eWJ6M1pyNkl1NmNLWHAtMHVud1BIcGxHTmI4S21JeTlWTG1XTlJsdFU2TUhqMkVWRlRXOERMd1NCX1d1djVvOWZ3eU9kS0hDWHE3b09XOXpGNGpZVEMyMlpnUlhUdkNwTUpFNUdZdWJoOENuNUJnVjBKdEZpT1FJUmNySnVsUjVIY2ZxR25YTEFtMVdxaUFUYkItQVNnNFE?oc=5",
+   "sum": "",
+   "d": "2026-12-07",
+   "src": "Guararema News",
+   "tag": "CYBERGAECO",
+   "img": ""
+  },
+  {
    "t": "Membro do CyberGAECO recebe Medalha do Centenário do Batalhão Tobias de Aguiar",
    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV1ZGc3NQdjJ2U21TNElYcU4xV0dYd2NMRnM5ZWFWUnJlRHAyaDEtYWk2blhJaF9yRDdpQzEwVmtUc3g5UTFOUnY1VU1QMWI3eUVjeWNKZ0tUczNHWGhNZkx5ZmJNUmh0clhyQ1JfaTFFajlncDk2NmRrejFvaDNIWk1nc1Zjazh0eXdnV01qMEVMSUJwN0N2TXZURW1iSzQ4RXBvUGd5cUN5RnZYYllnVWZDYzZtU1k?oc=5",
    "sum": "",
    "d": "2026-12-01",
    "src": "Ministério Público do Estado de São Paulo",
    "tag": "CYBERGAECO",
+   "img": ""
+  },
+  {
+   "t": "Operação para abordar pessoas em situação de rua é suspensa após intervenção do MPGO",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNN3l0OFlpVnROUVhhakJ1cm00ZkxaZDNJakxyNDZiWkZpMnpSZk8xSVpmSzRYczBXWGcxSnlKMzJDelZzNTZUbHQwanFueEo0YnRoVFp4NVhkb09zemhHbUZ0VXpPc0JaR2xRSE9tR19wdnZhcDgtLXVSSFNiR0RnM1ZRUWNVUS1VbWYtZnktUjhfaXlwSml0WmhDcTMyVU5yX1dXdnhQSDA5ZlE5VUxKb0NoQkMyQmJMbW1acHA3MG5aSGI0Y1dCcjhteFZqRFdRc2htdTZ2Tk0?oc=5",
+   "sum": "",
+   "d": "2026-12-07",
+   "src": "Jornal Opção",
+   "tag": "MPGO",
+   "img": ""
+  },
+  {
+   "t": "'Pablo Escobar de Goiás': aliados foram presos na Bolívia ao montar operação para resgatá-lo do hospital em que está internado, diz PF",
+   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxNUmU4XzdmdGwyZmtzZTdBWE41WjQ4ZXZZTzFWTTZab2F1dnFoOEtBczM2T05oTml5TVVWY3FoVG1kcWY1ZFpqTUF5eWlNSjdHbEhIWjFGSUd1aF9jb2tSNmFZTnJyUWFoRVRyR3NwWUdGVEJoQjFDYUdDQjJSUUV3dm90VFM3NHRlRGdiaVc0LUQ5ZWhoT256aWRZMG9tTm1OcEFvTzRld1hFRkhnZ05Wcl8zNThtNEJ5U0JKOU0wbXM0a2RNS0FDWjltcUVfTHVnSEtvZ24yVWVXSGlJMlZySjM0TTA5SlhEcW9vMWRYcWdWWWRjYm1ZWmZQeldhb2FUQTJMdFJQUGc2b1R3bmlsRTlacmFBOFXSAaYCQVVfeXFMTm5PRnMtUkNvWlY4RENGOHBfbGsxZFdzTS1QZk1SbUZhWmNwUWpwSFZNQTFMaDZYRUd0Q0RvZjMzazkzWnM5TzJUSC1VYmJmanY1SGx0YkQ4dFdQU3pSV0h3dGY5U0RIQ0FHemFWd3NMdUI1dDFQeVhtZ1J0TlZvRUM5WGVGUzFqeWtJQVJIZVlKTVo5M3dWaTJNaE0ySHlFWENTTkltWkZDUk92S3hPc2NKeEdHM2dzcDFlTWQ0SkQwWEEwS1FxMkxVbWtSeUFmQl90RkRHazBaNUtJLUZyODVVRDlvX29LMnl0MEM1Q1lKYWFnLUlfVHIzS2xhQzIxT0t3NWpvZmpUaXR0OExpNUl5MHA3S1ZRdDF3Zk85QWhpTHZmSDJ3?oc=5",
+   "sum": "",
+   "d": "2026-12-03",
+   "src": "G1",
+   "tag": "MPGO",
    "img": ""
   },
   {
@@ -61,15 +70,6 @@
    "sum": "",
    "d": "2026-12-01",
    "src": "Instagram",
-   "tag": "MPGO",
-   "img": ""
-  },
-  {
-   "t": "MPGO apreende 5,6 toneladas de carne clandestina em operação em Mineiros",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPaVk0RGdzaV9WZnhWSTlNbTBpT3BYYlM0RzdYUnVrZl9WMTZKemNvN3dmZ2JENlUySUd5QXhLZHp2RU52Um1TQWVYemQ0c192M0RZMllDRGMyUmhjdDZWZ2g5S3lRcEJZejhzNmMySXUtWDFzQ0xuUnBJUFNqNVdaSHpCNFdYU3pETld4TzZ3aUg1TWNaUlBqTndHb3EwcWM1b3hfazJlUzdkblA4X2JHTkp3TW9KTVVE?oc=5",
-   "sum": "",
-   "d": "2026-11-27",
-   "src": "Jornal Somos",
    "tag": "MPGO",
    "img": ""
   }
